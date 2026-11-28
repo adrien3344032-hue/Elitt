@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.40 Export Bases OF</title>
+<title>ELITT - Suivi OF - V11.41 Charge par personne</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -2716,7 +2716,7 @@ const USERS_ROLES = {
   'julien@elitt.com': 'user',
   'david@elitt.com': 'user',
   'dimitri@elitt.com': 'user',
-  'priscilla@elitt.com': 'user',
+  'priscilla@elitt.com': 'admin',
   'pierre@elitt.com': 'user',
   'maël@elitt.com': 'user',
   'lucas@elitt.com': 'user'
@@ -6821,15 +6821,15 @@ function dashboardTimeDistributionV1134(vehicles) {
 }
 
 function dashboardPeopleLoadV1134(vehicles) {
-  const activeVehicleIds = new Set(vehicles.map(vehicle => vehicle.id));
   const now = new Date();
   const monday = new Date(now);
   const day = (now.getDay() + 6) % 7;
   monday.setDate(now.getDate() - day);
   monday.setHours(0, 0, 0, 0);
 
-  // Index des OF actuels, utilisé uniquement comme fallback pour les événements
-  // enregistrés avant V11.36 qui ne stockaient pas encore plannedUnitHoursV1136.
+  // Index de tous les OF, véhicules actifs ET archivés.
+  // Un véhicule archivé pendant la semaine ne doit pas faire disparaître
+  // les heures déjà réalisées par une personne.
   const ofIndex = new Map();
   (state.vehicles || []).forEach(vehicle => {
     (vehicle.ofs || []).forEach(of => {
@@ -6837,8 +6837,8 @@ function dashboardPeopleLoadV1134(vehicles) {
     });
   });
 
-  // On rejoue les validations par OF. Une correction -1 retire la dernière
-  // réalisation correspondante, ce qui évite de conserver une charge annulée.
+  // Rejoue les validations par OF. Une correction -1 retire la dernière
+  // réalisation correspondante afin de conserver un total exact.
   const stacks = new Map();
   const events = progressEvents()
     .filter(event => event?.vehicleId && event?.ofId && Number(event?.qtyDelta))
@@ -6868,9 +6868,11 @@ function dashboardPeopleLoadV1134(vehicles) {
       : Math.max(0, Number(currentOF?.time) || 0);
 
     const eventTime = Date.parse(event.at || '') || 0;
+    const person = matchingPersonNameV1116(event.person);
+
     for (let i = 0; i < delta; i++) {
       stack.push({
-        person: event.person,
+        person,
         vehicleId: event.vehicleId,
         at: eventTime,
         minutes: Math.round(unitHours * 60)
@@ -6878,24 +6880,33 @@ function dashboardPeopleLoadV1134(vehicles) {
     }
   });
 
+  // Initialise toutes les personnes de la page Personnes à 0 h pour que personne
+  // ne disparaisse du graphique simplement parce qu'il n'a encore rien validé.
   const totals = new Map();
+  (state.people || []).forEach(person => {
+    const name = String(personName(person) || '').trim();
+    if (name) totals.set(name, 0);
+  });
+
   stacks.forEach(units => {
     units.forEach(unit => {
-      if (!activeVehicleIds.has(unit.vehicleId) || !unit.person) return;
+      if (!unit.person) return;
       if (!unit.at || unit.at < monday.getTime() || unit.at > now.getTime()) return;
-      totals.set(unit.person, (totals.get(unit.person) || 0) + Math.max(0, unit.minutes || 0));
+
+      const person = matchingPersonNameV1116(unit.person);
+      totals.set(person, (totals.get(person) || 0) + Math.max(0, unit.minutes || 0));
     });
   });
 
+  // V11.41 : plus de limite artificielle à 5 personnes.
+  // Toutes les personnes sont affichées, triées par charge décroissante puis par nom.
   const rows = [...totals.entries()]
     .map(([person, minutes]) => ({ person, minutes }))
-    .filter(row => row.minutes > 0)
-    .sort((a, b) => b.minutes - a.minutes)
-    .slice(0, 5);
+    .sort((a, b) => (b.minutes - a.minutes) || a.person.localeCompare(b.person, 'fr'));
 
   if (!rows.length) {
     return `<div class="dashEmptyChartV1134">
-      Aucune heure OF validée cette semaine pour calculer la charge par personne.
+      Aucune personne configurée pour afficher la charge de la semaine.
     </div>`;
   }
 
@@ -6903,7 +6914,9 @@ function dashboardPeopleLoadV1134(vehicles) {
   return `<div class="dashPeopleLoadV1134">${rows.map(row => `
     <div class="dashPersonRowV1134">
       <div class="dashPersonNameV1134" title="${escHtml(row.person)}">${escHtml(row.person)}</div>
-      <div class="dashPersonTrackV1134"><div class="dashPersonFillV1134" style="width:${Math.round(row.minutes / max * 100)}%"></div></div>
+      <div class="dashPersonTrackV1134">
+        <div class="dashPersonFillV1134" style="width:${row.minutes > 0 ? Math.max(2, Math.round(row.minutes / max * 100)) : 0}%"></div>
+      </div>
       <div class="dashPersonHoursV1134">${escHtml(workMinutesLabelV1112(row.minutes))}</div>
     </div>`).join('')}</div>`;
 }
@@ -7104,7 +7117,7 @@ function dash() {
       </div>
 
       <div class="dashPanelV1134">
-        <div class="dashPanelTitleV1134"><span>♟ Charge par personne</span><small>heures OF validées • semaine en cours</small></div>
+        <div class="dashPanelTitleV1134"><span>♟ Charge par personne</span><small>toutes les personnes • heures OF validées • semaine en cours</small></div>
         ${dashboardPeopleLoadV1134(vehicles)}
       </div>
     </div>
@@ -9685,7 +9698,7 @@ initApp();
     const stable = stableDataFromCurrent();
     return {
       app: 'ELITT Suivi OF Web Firebase',
-      version: 11.40,
+      version: 11.41,
       updatedAt: new Date().toISOString(),
       state: stable.state,
       basesExcel: stable.basesExcel
