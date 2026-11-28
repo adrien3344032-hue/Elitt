@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.41 Charge par personne</title>
+<title>ELITT - Suivi OF - V11.43 Graphiques Temps + Infobulles</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -1108,7 +1108,17 @@ main>header.dashboardHeaderV1134{
   stroke-linejoin:round;
 }
 .dashTrendAreaV1134{fill:url(#dashTrendGradientV1134)}
-.dashTrendPointV1134{fill:#73cbff;stroke:#0b1d34;stroke-width:2}
+.dashTrendPointV1134{
+  fill:#73cbff;
+  stroke:#0b1d34;
+  stroke-width:2;
+  cursor:help;
+  transition:r .12s ease,filter .12s ease;
+}
+.dashTrendPointV1134:hover{
+  r:6px;
+  filter:drop-shadow(0 0 5px rgba(115,203,255,.55));
+}
 .dashTrendTextV1134{fill:#7892ae;font-size:10px}
 .dashTrendValueV1134{fill:#e9f6ff;font-size:10px;font-weight:850}
 .dashEmptyChartV1134{
@@ -1137,6 +1147,37 @@ main>header.dashboardHeaderV1134{
   position:relative;
   display:grid;
   place-items:center;
+}
+.dashTimeDonutSvgV1143{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.dashTimeDonutTrackV1143{
+  fill:none;
+  stroke:#203a58;
+  stroke-width:22;
+}
+.dashTimeDonutSegmentV1143{
+  fill:none;
+  stroke-width:22;
+  stroke-linecap:butt;
+  cursor:help;
+  transition:stroke-width .12s ease,filter .12s ease,opacity .12s ease;
+}
+.dashTimeDonutSegmentV1143:hover{
+  stroke-width:25;
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.18));
+}
+.dashTimeDonutV1134::after{
+  pointer-events:none;
+  z-index:1;
+}
+.dashTimeDonutCenterV1134{
+  z-index:2;
+  pointer-events:none;
 }
 .dashTimeDonutV1134::after{
   content:"";
@@ -1180,6 +1221,10 @@ main>header.dashboardHeaderV1134{
   border-radius:50%;
 }
 .dashTimeLegendRowV1134 b{color:#edf6ff}
+.dashTimeLegendRowV1134[title]{cursor:help}
+.dashTimeDonutV1134::after{pointer-events:none;z-index:1}
+.dashTimeDonutCenterV1134{z-index:2;pointer-events:none}
+
 
 /* Charge par personne */
 .dashPeopleLoadV1134{
@@ -2716,7 +2761,7 @@ const USERS_ROLES = {
   'julien@elitt.com': 'user',
   'david@elitt.com': 'user',
   'dimitri@elitt.com': 'user',
-  'priscilla@elitt.com': 'admin',
+  'priscilla@elitt.com': 'user',
   'pierre@elitt.com': 'user',
   'maël@elitt.com': 'user',
   'lucas@elitt.com': 'user'
@@ -6732,11 +6777,17 @@ function dashboardTrendHtmlV1134(vehicles) {
     labels.push(`<text x="${x}" y="174" text-anchor="middle" class="dashTrendTextV1134">${escHtml(row.label)}</text>`);
     if (row.value === null) return;
 
-    const y = top + height - (Math.max(0, Math.min(100, row.value)) / 100 * height);
+    const value = progressPercentValueV1137(row.value);
+    const y = top + height - (Math.max(0, Math.min(100, value)) / 100 * height);
     points.push(`${x},${y}`);
-    circles.push(`<circle cx="${x}" cy="${y}" r="4" class="dashTrendPointV1134"></circle>`);
+
+    const tooltip = `${row.label} • Avancement global : ${formatProgressPercentV1137(value)}`;
+    circles.push(`<circle cx="${x}" cy="${y}" r="4" class="dashTrendPointV1134" tabindex="0">
+      <title>${escHtml(tooltip)}</title>
+    </circle>`);
+
     if (index === data.length - 1) {
-      valueLabels.push(`<text x="${Math.min(580, x + 8)}" y="${Math.max(18, y - 9)}" class="dashTrendValueV1134">${formatProgressPercentV1137(row.value)}</text>`);
+      valueLabels.push(`<text x="${Math.min(580, x + 8)}" y="${Math.max(18, y - 9)}" class="dashTrendValueV1134">${formatProgressPercentV1137(value)}</text>`);
     }
   });
 
@@ -6767,56 +6818,152 @@ function dashboardTrendHtmlV1134(vehicles) {
 }
 
 function dashboardTimeDistributionV1134(vehicles) {
-  const ids = new Set(vehicles.map(vehicle => vehicle.id));
-  const rows = workTimesV1112().filter(item => ids.has(item.vehicleId));
-
+  const categories = ['Fabrication','Prémontage','Pose','Essais'];
   const colors = {
     'Fabrication': '#22c55e',
     'Prémontage': '#38bdf8',
     'Pose': '#f59e0b',
     'Essais': '#a855f7'
   };
-  const categories = ['Fabrication','Prémontage','Pose','Essais'];
-  const totals = categories.map(category => ({
-    category,
-    minutes: rows
-      .filter(item => item.category === category)
-      .reduce((sum, item) => sum + Math.max(0, Number(item.durationMinutes) || 0), 0),
-    color: colors[category]
-  }));
 
+  const workRows = workTimesV1112();
+  const workIndex = new Map();
+
+  // Indexe les temps chronométrés par OF et par numéro de réalisation.
+  // Si une réalisation a été chronométrée plusieurs fois après correction,
+  // on conserve le temps le plus récent pour ce numéro de quantité.
+  workRows.forEach(row => {
+    if (!row?.vehicleId || !row?.ofId) return;
+    const key = `${row.vehicleId}||${row.ofId}`;
+    if (!workIndex.has(key)) workIndex.set(key, { numbered: new Map(), fallback: [] });
+    const bucket = workIndex.get(key);
+    const qtyNumber = Math.max(0, Math.trunc(Number(row.quantityNumber) || 0));
+
+    if (qtyNumber > 0) {
+      const current = bucket.numbered.get(qtyNumber);
+      const currentTime = Date.parse(current?.finishedAt || '') || 0;
+      const rowTime = Date.parse(row.finishedAt || '') || 0;
+      if (!current || rowTime >= currentTime) bucket.numbered.set(qtyNumber, row);
+    } else {
+      bucket.fallback.push(row);
+    }
+  });
+
+  workIndex.forEach(bucket => {
+    bucket.fallback.sort((a,b) => (Date.parse(a.finishedAt || '') || 0) - (Date.parse(b.finishedAt || '') || 0));
+  });
+
+  const totalsMap = new Map(categories.map(category => [category, {
+    category,
+    minutes: 0,
+    chronoMinutes: 0,
+    directMinutes: 0,
+    color: colors[category]
+  }]));
+
+  vehicles.forEach(vehicle => {
+    (vehicle.ofs || []).forEach(of => {
+      const category = String(of.category || '');
+      if (!totalsMap.has(category)) return;
+
+      const done = Math.max(0, qtyDoneV5(of));
+      if (!done) return;
+
+      const plannedMinutes = Math.max(0, Math.round((Number(of.time) || 0) * 60));
+      const key = `${vehicle.id}||${of.id}`;
+      const bucket = workIndex.get(key);
+      const usedFallback = new Set();
+
+      for (let quantityNumber = 1; quantityNumber <= done; quantityNumber++) {
+        let work = bucket?.numbered.get(quantityNumber) || null;
+
+        if (!work && bucket?.fallback?.length) {
+          const index = bucket.fallback.findIndex((_, idx) => !usedFallback.has(idx));
+          if (index >= 0) {
+            usedFallback.add(index);
+            work = bucket.fallback[index];
+          }
+        }
+
+        const target = totalsMap.get(category);
+        if (work) {
+          const actual = Math.max(0, Number(work.durationMinutes) || 0);
+          target.minutes += actual;
+          target.chronoMinutes += actual;
+        } else {
+          target.minutes += plannedMinutes;
+          target.directMinutes += plannedMinutes;
+        }
+      }
+    });
+  });
+
+  const totals = categories.map(category => totalsMap.get(category));
   const total = totals.reduce((sum, item) => sum + item.minutes, 0);
+
   if (!total) {
     return `<div class="dashEmptyChartV1134">
-      Aucun temps chronométré disponible pour la répartition par phase.
+      Aucun temps réalisé disponible pour la répartition par phase.
     </div>`;
   }
 
   let cursor = 0;
   const segments = totals.filter(item => item.minutes > 0).map(item => {
-    const start = cursor;
     const share = item.minutes / total * 100;
+    const start = cursor;
     cursor += share;
-    return `${item.color} ${start.toFixed(2)}% ${cursor.toFixed(2)}%`;
-  });
+
+    const tooltip = [
+      item.category,
+      `${formatProgressPercentV1137(share)} du temps réalisé`,
+      workMinutesLabelV1112(item.minutes),
+      `Chronométré : ${workMinutesLabelV1112(item.chronoMinutes)}`,
+      `Validation directe : ${workMinutesLabelV1112(item.directMinutes)}`
+    ].join(' • ');
+
+    return `<circle
+      class="dashTimeDonutSegmentV1143"
+      cx="64" cy="64" r="48"
+      pathLength="100"
+      stroke="${item.color}"
+      stroke-dasharray="${share.toFixed(4)} ${(100-share).toFixed(4)}"
+      stroke-dashoffset="${(-start).toFixed(4)}"
+      transform="rotate(-90 64 64)"
+      tabindex="0">
+      <title>${escHtml(tooltip)}</title>
+    </circle>`;
+  }).join('');
 
   const legend = totals.map(item => {
-    const share = total ? Math.round(item.minutes / total * 100) : 0;
-    return `<div class="dashTimeLegendRowV1134">
+    const share = total ? item.minutes / total * 100 : 0;
+    const tooltip = `${item.category} • ${formatProgressPercentV1137(share)} • ${workMinutesLabelV1112(item.minutes)} • Chronométré ${workMinutesLabelV1112(item.chronoMinutes)} • Direct ${workMinutesLabelV1112(item.directMinutes)}`;
+    return `<div class="dashTimeLegendRowV1134" title="${escHtml(tooltip)}">
       <span class="dashTimeLegendDotV1134" style="background:${item.color}"></span>
       <span>${escHtml(item.category)}</span>
-      <b>${share}% • ${escHtml(workMinutesLabelV1112(item.minutes))}</b>
+      <b>${formatProgressPercentV1137(share)} • ${escHtml(workMinutesLabelV1112(item.minutes))}</b>
     </div>`;
   }).join('');
 
+  const chronoTotal = totals.reduce((sum,item) => sum + item.chronoMinutes, 0);
+  const directTotal = totals.reduce((sum,item) => sum + item.directMinutes, 0);
+
   return `<div class="dashTimeDonutWrapV1134">
-    <div class="dashTimeDonutV1134" style="background:conic-gradient(${segments.join(',')})">
+    <div class="dashTimeDonutV1134">
+      <svg class="dashTimeDonutSvgV1143" viewBox="0 0 128 128" aria-label="Répartition des temps réalisés par phase">
+        <circle class="dashTimeDonutTrackV1143" cx="64" cy="64" r="48"></circle>
+        ${segments}
+      </svg>
       <div class="dashTimeDonutCenterV1134">
         ${escHtml(workMinutesLabelV1112(total))}
         <small>réalisées</small>
       </div>
     </div>
-    <div class="dashTimeLegendV1134">${legend}</div>
+    <div class="dashTimeLegendV1134">
+      ${legend}
+      <div class="muted" style="font-size:8px;line-height:1.35;margin-top:3px">
+        Chrono : ${escHtml(workMinutesLabelV1112(chronoTotal))} • Direct : ${escHtml(workMinutesLabelV1112(directTotal))}
+      </div>
+    </div>
   </div>`;
 }
 
@@ -7112,7 +7259,7 @@ function dash() {
       </div>
 
       <div class="dashPanelV1134">
-        <div class="dashPanelTitleV1134"><span>◉ Répartition des temps réalisés</span><small>temps chronométrés</small></div>
+        <div class="dashPanelTitleV1134"><span>◉ Répartition des temps réalisés</span><small>chrono + validations directes</small></div>
         ${dashboardTimeDistributionV1134(vehicles)}
       </div>
 
@@ -9698,7 +9845,7 @@ initApp();
     const stable = stableDataFromCurrent();
     return {
       app: 'ELITT Suivi OF Web Firebase',
-      version: 11.41,
+      version: 11.43,
       updatedAt: new Date().toISOString(),
       state: stable.state,
       basesExcel: stable.basesExcel
