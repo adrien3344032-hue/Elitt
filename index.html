@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.55 Menu administration simplifié</title>
+<title>ELITT - Suivi OF - V11.56 Performances Firebase</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -5168,7 +5168,7 @@ function buildPublicVinPayloadV116(vehicle, estimatedEnd) {
   });
   return {
     publicVersion: 1,
-    siteVersion: 11.55,
+    siteVersion: 11.56,
     publicId: vehicle.publicIdV116 || '',
     vin: String(vehicle.vin || ''),
     phases,
@@ -5266,7 +5266,7 @@ function buildPublicGlobalPayloadV117(estimates = {}) {
     });
   return {
     publicVersion: 2,
-    siteVersion: 11.55,
+    siteVersion: 11.56,
     vehicles,
     inProgressTotal: vehicles.reduce((sum, vehicle) => sum + (Number(vehicle.inProgressCount) || 0), 0),
     updatedAt: new Date().toISOString()
@@ -10579,10 +10579,85 @@ initApp();
     return true;
   }
 
+  // V11.56 — Mesures locales et publication QR découplée, gardée par le commit serveur.
+  let perfRowsV1156=[], perfReadV1156=null, perfQRLastV1156=null;
+  let qrCommitV1156=null, qrJobV1156=null, qrTimerV1156=null, qrBusyV1156=false, qrWaitCommitV1156=null;
+  function perfNowV1156(){return performance.now();}
+  function perfAddV1156(row){perfRowsV1156=[...perfRowsV1156,{...row,at:new Date().toISOString()}].slice(-60);}
+  function qrOwnerV1156(){return currentUser?.uid||'';}
+  function qrMarkV1156(value){try{const uid=qrOwnerV1156();if(uid){const key='ELITT_QR_PENDING_V1156_'+uid;if(value)localStorage.setItem(key,'1');else localStorage.removeItem(key);}}catch(e){}}
+  function qrMarkedV1156(){try{return !!qrOwnerV1156()&&localStorage.getItem('ELITT_QR_PENDING_V1156_'+qrOwnerV1156())==='1';}catch(e){return false;}}
+  function qrCaptureV1156(commit,force=false){
+    if(!commit||!currentUser)throw new Error('Révision serveur QR indisponible. Actualise le site.');
+    const estimated=typeof estimateVehiclesActive==='function'?estimateVehiclesActive():{}, rows=[];
+    for(const v of state.vehicles||[]){if(!isSAV(v)&&v.publicIdV116)rows.push({id:v.publicIdV116,payload:buildPublicVinPayloadV116(v,estimated[v.id]||null)});}
+    rows.push({id:FIREBASE_PUBLIC_GLOBAL_DOC_ID,payload:buildPublicGlobalPayloadV117(estimated)});
+    // Les objets publics sont indépendants de state : aucun calcul sur un état local futur.
+    return {commit,force,rows:JSON.parse(JSON.stringify(rows)),uid:currentUser.uid,authGen:authSessionGenerationV1125,tries:0};
+  }
+  function qrStableV1156(payload){const copy={...payload};delete copy.updatedAt;return canonicalBaseV1148(copy);}
+  async function qrPublishV1156(job){
+    const sameSession=()=>currentUser?.uid===job.uid&&authSessionGenerationV1125===job.authGen;
+    if(!sameSession())return {status:'session'};
+    const rootRef=db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_DOC_ID);
+    return db.runTransaction(async tx=>{
+      const root=await tx.get(rootRef);
+      if(!sameSession())return {status:'session'};
+      if(!root.exists||root.data()?.layoutV1154?.commit!==job.commit)return {status:'superseded'};
+      const refs=job.rows.map(row=>db.collection(FIREBASE_PUBLIC_VINS_COLLECTION).doc(row.id));
+      const snapshots=await Promise.all(refs.map(ref=>tx.get(ref)));
+      if(!sameSession())return {status:'session'};
+      let writes=0;
+      job.rows.forEach((row,i)=>{const prev=snapshots[i];if(job.force||!prev.exists||qrStableV1156(prev.data())!==qrStableV1156(row.payload)){tx.set(refs[i],{...row.payload,updatedAt:new Date().toISOString()});writes++;}});
+      return {status:'ok',reads:1+refs.length,writes};
+    });
+  }
+  function qrScheduleV1156(delay=250){clearTimeout(qrTimerV1156);if(qrJobV1156)qrTimerV1156=setTimeout(()=>qrDrainV1156(),delay);}
+  function qrQueueV1156(commit){
+    qrMarkV1156(true);qrWaitCommitV1156=null;
+    qrJobV1156=qrCaptureV1156(commit);qrScheduleV1156();
+  }
+  function qrRecoverV1156(){
+    if(!qrMarkedV1156()||!qrCommitV1156||qrJobV1156||qrBusyV1156||window.SUIVI_OF_LOCAL_PENDING_V1118||restoringV1149||conflictV1149||updateV1149||tabBlockedV1149||qrCommitV1156===qrWaitCommitV1156)return;
+    try{qrQueueV1156(qrCommitV1156);}catch(e){diagErrorV1153('QR',e);}
+  }
+  async function qrDrainV1156(){
+    if(qrBusyV1156||!qrJobV1156||navigator.onLine===false)return;
+    const job=qrJobV1156, start=perfNowV1156();qrBusyV1156=true;
+    let delay=250;
+    try{
+      const result=await qrPublishV1156(job);
+      if(job.authGen!==authSessionGenerationV1125)return;
+      perfQRLastV1156={...result,ms:perfNowV1156()-start,at:new Date().toISOString()};
+      if(qrJobV1156===job){
+        qrJobV1156=null;
+        if(result.status==='ok'){qrMarkV1156(false);qrWaitCommitV1156=null;}
+        else if(result.status==='superseded'){qrWaitCommitV1156=job.commit;}
+      }
+    }catch(error){
+      if(job.authGen!==authSessionGenerationV1125)return;
+      perfQRLastV1156={status:'error',ms:perfNowV1156()-start,at:new Date().toISOString()};
+      diagErrorV1153('QR',error);console.warn('Production enregistrée ; QR en attente.',error);
+      if(qrJobV1156===job){job.tries++;delay=Math.min(30000,1000*Math.pow(2,Math.min(5,job.tries-1)));}
+    }finally{
+      if(job.authGen===authSessionGenerationV1125){qrBusyV1156=false;if(qrJobV1156)qrScheduleV1156(delay);else qrRecoverV1156();}
+    }
+  }
+  function perfResetV1156(){clearTimeout(qrTimerV1156);qrJobV1156=null;qrBusyV1156=false;qrCommitV1156=null;qrWaitCommitV1156=null;perfRowsV1156=[];perfReadV1156=null;perfQRLastV1156=null;}
+  function perfHtmlV1156(){
+    const ok=perfRowsV1156.filter(r=>r.ok),last=ok.at(-1),fmt=v=>Number.isFinite(v)?Math.round(v)+' ms':'—',avg=ok.length?ok.reduce((a,r)=>a+r.total,0)/ok.length:NaN;
+    const sorted=ok.map(r=>r.total).sort((a,b)=>a-b),p95=sorted.length?sorted[Math.ceil(sorted.length*.95)-1]:NaN;
+    const metric=(label,value)=>`<div class="card"><div class="muted">${label}</div><div class="kpi">${value}</div></div>`;
+    const qr=perfQRLastV1156, qrStatus=qrJobV1156||qrBusyV1156||qrMarkedV1156()?'EN ATTENTE':qr?.status==='ok'?'CONFIRMÉ':qr?.status==='error'?'ERREUR':'NON MESURÉ';
+    return `<div class="card"><h3>PERFORMANCES FIREBASE — CE POSTE</h3><div class="diagMetricsV1153">${metric('Dernière sauvegarde',fmt(last?.total))}${metric('Moyenne',fmt(avg))}${metric('95e percentile',fmt(p95))}${metric('Transaction complète',fmt(last?.transaction))}${metric('Lecture et reconstitution',fmt(last?.read))}${metric('Traitement local transaction',fmt(last?.compute))}${metric('Lectures / écritures dernière tentative',last?last.reads+' / '+last.writes:'—')}${metric('Tentatives dernière sauvegarde',last?.attempts??'—')}${metric('Dernier diagnostic lecture complète',fmt(perfReadV1156))}${metric('Publication QR séparée',fmt(qr?.ms))}${metric('État QR',qrStatus)}${metric('Sauvegardes mesurées / échecs',ok.length+' / '+(perfRowsV1156.length-ok.length))}</div><p class="muted">Mesures locales réelles depuis la connexion (60 dernières sauvegardes maximum). La transaction inclut les reprises et la confirmation serveur ; lecture et calcul sont ceux de la dernière tentative, pas une mesure réseau pure. Écritures = documents programmés, suppressions incluses. Le diagnostic effectue une lecture serveur sans modifier la production.</p><div style="max-height:230px;overflow:auto"><table><thead><tr><th>Heure</th><th>Total</th><th>Transaction</th><th>Lectures</th><th>Écritures</th><th>Tentatives</th><th>État</th></tr></thead><tbody>${perfRowsV1156.slice().reverse().map(r=>`<tr><td>${diagEscapeV1153(diagDateV1153(r.at))}</td><td>${fmt(r.total)}</td><td>${fmt(r.transaction)}</td><td>${r.reads}</td><td>${r.writes}</td><td>${r.attempts}</td><td>${r.ok?'CONFIRMÉ':'ÉCHEC'}</td></tr>`).join('')||'<tr><td colspan="7">Aucune sauvegarde mesurée.</td></tr>'}</tbody></table></div></div>`;
+  }
   // Met à jour uniquement les pages QR publiques, sans réécrire le document privé principal.
   // force=true republie même si le contenu semble identique.
   window.requestPublicSyncV1120 = function requestPublicSyncV1120(force = false){
-    return syncPublicVinDocumentsV116(force);
+    if(!window.SUIVI_OF_SPLIT_V1154)return syncPublicVinDocumentsV116(force);
+    if(window.SUIVI_OF_LOCAL_PENDING_V1118||restoringV1149||!baselineV1149) return Promise.reject(new Error('Attends la confirmation des données de production.'));
+    const job=qrCaptureV1156(qrCommitV1156,force),start=perfNowV1156();
+    return qrPublishV1156(job).then(result=>{if(result.status!=='ok')throw new Error('La production a changé. Réessaie après synchronisation.');if(job.authGen===authSessionGenerationV1125)perfQRLastV1156={...result,ms:perfNowV1156()-start};return true;});
   };
 
   // Supprime la fiche VIN publique lorsqu'un véhicule ayant un QR est supprimé du logiciel.
@@ -10654,7 +10729,7 @@ initApp();
     if(Date.now()-session.attempt<60000)return;
     session.attempt=Date.now();diagBusyV1153=true;
     const latest=diagErrorsV1153.at(-1);
-    const doc={uid:user.uid,email:user.email||'',version:11.55,session:session.id,
+    const doc={uid:user.uid,email:user.email||'',version:11.56,session:session.id,
       lastSeen:firebase.firestore.FieldValue.serverTimestamp(),pending:diagPendingV1153(),
       status:conflictV1149?'conflit':updateV1149?'mise_a_jour':tabBlockedV1149?'onglet_bloque':diagStatusV1153,
       lastSave:diagLastSaveV1153||'',lastError:latest?latest.kind+': '+latest.code:'',
@@ -10775,7 +10850,7 @@ initApp();
   function storageReadServerV1154(){return db.runTransaction(tx=>storageReadTxV1154(tx,db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_DOC_ID),db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_PROGRESS_DOC_ID_V1139)));}
   function storageWriteTxV1154(tx,reference,progressReference,old,main,progress,forceGeneration=null){
     const generation=forceGeneration||old.root?.layoutV1154?.generation;
-    if(!generation){storageCheckSizeV1154('suivi_of/donnees_principales',main);storageCheckSizeV1154('suivi_of/progress_events_v1139',progress);tx.set(reference,main);tx.set(progressReference,progress);return;}
+    if(!generation){storageCheckSizeV1154('suivi_of/donnees_principales',main);storageCheckSizeV1154('suivi_of/progress_events_v1139',progress);tx.set(reference,main);tx.set(progressReference,progress);return {commit:null,writes:2};}
     const split=storageSplitV1154(main,progress,generation,storageTokenV1154());
     const joined=storageJoinV1154(split.root,split.progress,split.docs);
     if(canonicalBaseV1148(joined.mainPayload)!==canonicalBaseV1148(main)||canonicalBaseV1148(joined.progressPayload)!==canonicalBaseV1148(progress))storageFailV1154('contrôle d’intégrité avant écriture échoué');
@@ -10788,6 +10863,7 @@ initApp();
     for(const [id,d] of changed)tx.set(db.collection(STORAGE_COLLECTION_V1154).doc(id),{...d,commit:split.root.layoutV1154.commit});
     // Suppression atomique uniquement des fragments retirés du manifeste.
     for(const id of removed)tx.delete(db.collection(STORAGE_COLLECTION_V1154).doc(id));
+    return {commit:split.root.layoutV1154.commit,writes:2+changed.length+removed.length};
   }
   function storageBackupV1154(bundle){
     const main=bundle.mainPayload,progress=bundle.progressPayload;
@@ -10838,7 +10914,7 @@ initApp();
     document.getElementById('adminGearV1151')?.removeAttribute('open');
     document.getElementById('diagOverlayV1153')?.remove();
     const root=document.createElement('div');root.id='diagOverlayV1153';root.className='diagOverlayV1153';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Diagnostic ELITT');
-    root.innerHTML='<section class="diagDialogV1153"><div class="diagHeaderV1153"><div><h2 style="margin:0">DIAGNOSTIC ELITT — V11.55</h2><p>Surveillance indépendante des données de production</p></div><div class="toolbar"><button class="alt" id="diagRefreshV1153">Lancer le diagnostic</button><button class="alt" id="diagCloseV1153">Fermer</button></div></div><div id="diagBodyV1153" aria-live="polite"></div></section>';
+    root.innerHTML='<section class="diagDialogV1153"><div class="diagHeaderV1153"><div><h2 style="margin:0">DIAGNOSTIC ELITT — V11.56</h2><p>Surveillance indépendante des données de production</p></div><div class="toolbar"><button class="alt" id="diagRefreshV1153">Lancer le diagnostic</button><button class="alt" id="diagCloseV1153">Fermer</button></div></div><div id="diagBodyV1153" aria-live="polite"></div></section>';
     document.body.appendChild(root);root.querySelector('#diagCloseV1153').onclick=()=>{diagReportRunV1153++;root.remove();};root.querySelector('#diagRefreshV1153').onclick=()=>runDiagnosticV1153(root);runDiagnosticV1153(root);
   }
   async function runDiagnosticV1153(root){
@@ -10847,7 +10923,8 @@ initApp();
     button.disabled=true;body.textContent='Lecture directe du serveur Firebase…';
     const timed=p=>new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(new Error('Délai de réponse dépassé')),12000);Promise.resolve(p).then(v=>{clearTimeout(t);resolve(v);},err=>{clearTimeout(t);reject(err);});});
     try{
-      const bundleRead=timed(storageReadServerV1154());
+      const readStart=perfNowV1156();
+      const bundleRead=timed(storageReadServerV1154()).then(b=>{if(generation===authSessionGenerationV1125)perfReadV1156=perfNowV1156()-readStart;return b;});
       const snapOf=v=>({exists:!!v,data:()=>v});
       const reads=await Promise.allSettled([
         bundleRead,
@@ -10861,7 +10938,7 @@ initApp();
       const rows=sessions?sessions.docs.map(d=>({...d.data(),id:d.id})):[];
       const recent=rows.filter(r=>diagAgeV1153(r.lastSeen?.toMillis?.(),now)==='signal récent');
       const recentPending=recent.filter(r=>r.pending>0).length;
-      const old=recent.filter(r=>Number(r.version)<Math.max(11.55,Number(data?.version)||0)).length;
+      const old=recent.filter(r=>Number(r.version)<Math.max(11.56,Number(data?.version)||0)).length;
       const metric=(label,value)=>`<div class="card"><div class="muted">${e(label)}</div><div class="kpi">${e(value)}</div></div>`;
       const sizes=[[main,'suivi_of/donnees_principales','Données principales'],[progress,'suivi_of/progress_events_v1139','Index historique graphique'],[qr,'public_vins/global_dashboard_v117','QR global']];
       const shardSizes=bundle?[...bundle.docs].map(([id,d])=>({id,d,size:diagDocSizeV1153(STORAGE_COLLECTION_V1154+'/'+id,d)})).sort((a,b)=>b.size-a.size):[];
@@ -10871,9 +10948,10 @@ initApp();
       const bases=data?diagBaseRowsV1153(data,state.customTemplates,state.partsCatalogV8):[];
       const table=(headers,trs)=>`<div class="diagTableV1153"><table><thead><tr>${headers.map(h=>'<th>'+e(h)+'</th>').join('')}</tr></thead><tbody>${trs}</tbody></table></div>`;
       const baseHtml=bases.length?table(['Marque','Version Excel','OF','Pièces','Contenu local / serveur','Compteurs import','SHA fichier','Import'],bases.map(b=>`<tr><td>${e(b.brand)}</td><td>${e(b.version)}</td><td>${b.ofs}</td><td>${b.parts}</td><td>${b.same?'IDENTIQUE':'DIFFÉRENT'}</td><td>${b.countOK?'Pas d’écart détecté':'ÉCART'}</td><td>${b.hash?'Présent':'Absent'}</td><td>${e(diagDateV1153(b.imported))}</td></tr>`).join('')):'Lecture serveur impossible ou données absentes.';
-      const sessionHtml=sessions?table(['Compte','Session','Version','Dernier signal','État','Attente','Dernière sauvegarde','Dernière erreur'],rows.map(r=>`<tr><td>${e(r.email)}</td><td>${e(String(r.session||'').slice(0,8))}${r.id===diagSessionV1153?.key?' (ici)':''}</td><td>V${e(Number(r.version).toFixed(2))}${Number(r.version)<Math.max(11.55,Number(data?.version)||0)?' — À ACTUALISER':''}</td><td>${e(diagDateV1153(r.lastSeen?.toMillis?.()))}</td><td>${e(diagAgeV1153(r.lastSeen?.toMillis?.(),now))} / ${e(r.status)}</td><td>${e(r.pending)}</td><td>${e(diagDateV1153(r.lastSave))}</td><td>${e(r.lastError||'—')}</td></tr>`).join('')||'<tr><td colspan="8">Aucun signal reçu.</td></tr>'):`<p style="color:#fbbf24">Télémétrie inaccessible : ${e(reads[2].reason?.code||reads[2].reason?.message||'erreur')}. Vérifier les règles V11.54.</p>`;
+      const sessionHtml=sessions?table(['Compte','Session','Version','Dernier signal','État','Attente','Dernière sauvegarde','Dernière erreur'],rows.map(r=>`<tr><td>${e(r.email)}</td><td>${e(String(r.session||'').slice(0,8))}${r.id===diagSessionV1153?.key?' (ici)':''}</td><td>V${e(Number(r.version).toFixed(2))}${Number(r.version)<Math.max(11.56,Number(data?.version)||0)?' — À ACTUALISER':''}</td><td>${e(diagDateV1153(r.lastSeen?.toMillis?.()))}</td><td>${e(diagAgeV1153(r.lastSeen?.toMillis?.(),now))} / ${e(r.status)}</td><td>${e(r.pending)}</td><td>${e(diagDateV1153(r.lastSave))}</td><td>${e(r.lastError||'—')}</td></tr>`).join('')||'<tr><td colspan="8">Aucun signal reçu.</td></tr>'):`<p style="color:#fbbf24">Télémétrie inaccessible : ${e(reads[2].reason?.code||reads[2].reason?.message||'erreur')}. Vérifier les règles V11.54.</p>`;
       const epochOK=data&&progress?.exists?(data.state?.restoreEpochV1146||'')===(progress.data()?.restoreEpochV1149||''):null;
       body.innerHTML=`<p class="muted">Contrôle effectué le ${e(diagDateV1153(now))}. Aucune écriture métier déclenchée.</p><div class="diagMetricsV1153">${metric('Lecture Firebase',main?'Serveur OK':'Échec')}${metric('Sessions signal récent',sessions?recent.length:'?')}${metric('Sessions avec attente',sessions?recentPending:'?')}${metric('Versions à actualiser',sessions?old:'?')}${metric('Attente de ce poste',diagPendingV1153())}${metric('Version données Firebase',data?.version?'V'+Number(data.version).toFixed(2):'?')}</div><div class="card"><h3>ÉTAT DU POSTE ACTUEL</h3><p>Dernière lecture confirmée : ${e(diagDateV1153(diagLastReadV1153))} · Dernière sauvegarde confirmée de cette session : ${e(diagDateV1153(diagLastSaveV1153))}</p><p>Dernière écriture indiquée dans le document : ${e(diagDateV1153(data?.updatedAt))} (heure du poste émetteur).</p><p>Génération restauration / historique : ${epochOK===null?'Non vérifiable':epochOK?'COHÉRENTE':'DIFFÉRENTE — À CONTRÔLER'}</p><p>QR global : ${qr?.exists?'Présent':qr?'Absent':'Lecture impossible'}. Télémétrie locale : ${diagSessionV1153?.reported?'signal confirmé':e(diagSessionV1153?.telemetryError||'en attente du premier signal')}.</p></div><div class="card"><h3>SESSIONS ET POSTES</h3><p class="muted">Signal toutes les 3 min. Récent = moins de 10 min. Un poste hors ligne ou suspendu ne peut pas transmettre ses attentes ; les versions antérieures à V11.53 sont invisibles. Identifiant de session, pas identifiant matériel. Maximum 200 derniers signaux${rows.length===200?' — limite atteinte':''}.</p>${sessionHtml}</div><div class="card"><h3>INTÉGRITÉ DES BASES OF</h3>${baseHtml}<p class="muted">Comparaison du contenu de ce poste au serveur ; la SHA-256 est l’empreinte du fichier importé, pas une preuve indépendante de l’intégrité du contenu actuel.</p></div><div class="card"><h3>TAILLE DES DOCUMENTS FIREBASE</h3><p>${storageSummary}</p>${sizesHtml}<p class="muted">Estimation selon les types de champs, hors index ; limite 1 Mio par document. Les QR individuels ne sont pas mesurés.</p></div><div class="card"><h3>ERREURS LOCALES DEPUIS LA CONNEXION</h3>${diagErrorsV1153.length?table(['Date','Type','Code'],diagErrorsV1153.slice().reverse().map(x=>`<tr><td>${e(diagDateV1153(x.at))}</td><td>${e(x.kind)}</td><td>${e(x.code)}</td></tr>`).join('')):'<p>Aucune erreur capturée dans cette session.</p>'}<p class="muted">30 dernières erreurs capturées ; aucun journal exhaustif ni données métier transmis.</p></div>`;
+      body.insertAdjacentHTML("afterbegin",perfHtmlV1156());
     }catch(err){if(run===diagReportRunV1153&&root.isConnected)body.textContent='Diagnostic impossible : '+String(err?.message||err);}
     finally{if(run===diagReportRunV1153&&root.isConnected)button.disabled=false;}
   }
@@ -11283,6 +11361,7 @@ initApp();
 
     const saveUserUid = currentUser.uid;
     const saveGeneration = authSessionGenerationV1125;
+    const perfStart=perfNowV1156(), perf={attempts:0,reads:0,writes:0,read:0,compute:0,transaction:0};
 
     // La file persistante garde volontairement l'état complet. La séparation se
     // fait seulement au moment de l'écriture Firestore.
@@ -11313,9 +11392,12 @@ initApp();
         basesExcel: stableSource.basesExcel
       };
 
+      const txStart=perfNowV1156();
       const committed = await db.runTransaction(async transaction => {
+        perf.attempts++;perf.writes=0;const readStart=perfNowV1156();
         // Les deux lectures ont lieu avant toute écriture, comme l'exige une transaction Firestore.
         const storage = await storageReadTxV1154(transaction,reference,progressReference);
+        perf.read=perfNowV1156()-readStart;perf.reads=3+storage.docs.size;const computeStart=perfNowV1156();
         if(storage.control?.mode==='rollback')throw conflictErrorV1149('ELITT_CONFLIT: Retour V11.53 activé. Utilise le site V11.53.');
 
         if(saveGeneration !== authSessionGenerationV1125 || !currentUser || currentUser.uid !== saveUserUid){
@@ -11329,7 +11411,7 @@ initApp();
         if(options.fullRestoreV1146 && String(currentUser.email || '').trim().toLowerCase() !== 'olivier@elitt.com')
           throw conflictErrorV1149('ELITT_CONFLIT: Restauration réservée à Olivier.');
         if (Number(remotePayload?.version) > 11.54) throw conflictErrorV1149('ELITT_CONFLIT: Une version plus récente du site est requise.');
-        if (receipt && (remotePayload?.saveReceiptsV1149 || []).includes(receipt)) return {mainPayload:remotePayload,progressPayload:remoteProgressPayload || {progressEventsV6:[]},removedPublicIdsV1146:[]};
+        if (receipt && (remotePayload?.saveReceiptsV1149 || []).includes(receipt)) return {mainPayload:remotePayload,progressPayload:remoteProgressPayload || {progressEventsV6:[]},removedPublicIdsV1146:[],qrCommit:storage.root?.layoutV1154?.commit||null};
         if(options.importGuardV1152 && baselineImportV1152(remotePayload||{},options.importGuardV1152.brands)!==options.importGuardV1152.signature)
           throw conflictErrorV1149('ELITT_CONFLIT: Les bases ont changé après le contrôle Excel. Aucun fichier du lot ne sera importé. Actualise puis relance le contrôle.');
         const referenceBaseline = payloadOverride ? options.baselineV1149 : baselineV1149;
@@ -11399,11 +11481,12 @@ initApp();
 
         // Ecriture complète du principal : indispensable pour supprimer réellement
         // l'ancien champ state.progressEventsV6 qui faisait dépasser 1 MiB.
-        storageWriteTxV1154(transaction,reference,progressReference,storage,mainPayload,progressPayload);
-
-        return { mainPayload, progressPayload, removedPublicIdsV1146 };
+        const written=storageWriteTxV1154(transaction,reference,progressReference,storage,mainPayload,progressPayload);
+        perf.writes=written.writes;perf.compute=perfNowV1156()-computeStart;
+        return { mainPayload, progressPayload, removedPublicIdsV1146,qrCommit:written.commit };
       });
 
+      perf.transaction=perfNowV1156()-txStart;
       if(saveGeneration !== authSessionGenerationV1125 || !currentUser || currentUser.uid !== saveUserUid){
         return null;
       }
@@ -11431,6 +11514,7 @@ initApp();
 
       if(!newerPersistentVersion && committedPayload?.state) {
         applyRemotePayload(committedPayload, true);
+        qrCommitV1156=committed.qrCommit||null;
       }
 
       deferredRemotePayloadV1118 = null;
@@ -11442,7 +11526,10 @@ initApp();
               db.collection(FIREBASE_PUBLIC_VINS_COLLECTION).doc(publicId).delete()
             ));
           }
-          await syncPublicVinDocumentsV116();
+          if(committed.qrCommit){
+            // Restauration : les suppressions de QR restent attendues ; seul le rafraîchissement est différé.
+            qrQueueV1156(committed.qrCommit);
+          }else await syncPublicVinDocumentsV116();
         } catch (publicSyncError) {
           diagErrorV1153('QR',publicSyncError);
           console.warn('Sauvegarde principale OK, synchronisation QR publique impossible :', publicSyncError);
@@ -11466,8 +11553,10 @@ initApp();
           setStatus('Sauvegardé Firebase', 'ok');
         }
       }
+      perfAddV1156({...perf,total:perfNowV1156()-perfStart,ok:true});
       return committedPayload;
     }catch(e){
+      if(saveGeneration===authSessionGenerationV1125)perfAddV1156({...perf,total:perfNowV1156()-perfStart,ok:false});
       console.error(e);
       if(saveGeneration===authSessionGenerationV1125)diagErrorV1153('sauvegarde',e);
       setStatus('Erreur sauvegarde Firebase', 'bad');
@@ -11542,7 +11631,7 @@ initApp();
     bar.innerHTML = `
       <div class="fbStatus">
         <span id="fbDot" class="fbDot"></span>
-        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.55</span>
+        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.56</span>
         <span class="connectedPersonBadgeV1116" id="fbConnectedPersonV1116" style="display:none">👤 <strong></strong></span>
         <span class="adminRoleBadgeV1117" id="adminRoleBadgeV1117" style="display:none">👑 ADMIN</span>
       </div>
@@ -11716,7 +11805,7 @@ initApp();
   // Nettoie tout ce qui appartient à l'ancienne session Firebase.
   // Appelé dès que l'utilisateur Firebase change.
   function resetFirebaseAccountSessionV1125(){
-    diagStopV1153();
+    diagStopV1153();perfResetV1156();
     clearTimeout(storageReadTimerV1154);storageReadSeqV1154++;storageLayoutSeenV1154=false;window.SUIVI_OF_SPLIT_V1154=false;
     authSessionGenerationV1125 += 1;
     if(releaseTabV1149){releaseTabV1149();releaseTabV1149=null;}
@@ -11833,6 +11922,7 @@ initApp();
             remoteProgressEventsV1139=bundle.progressPayload?.progressEventsV6||[];
             observeBaseChangesV1148(lastMainPayloadV1139);
             applyRemotePayload(lastMainPayloadV1139);
+            if(!window.SUIVI_OF_LOCAL_PENDING_V1118&&!restoringV1149){qrCommitV1156=bundle.root?.layoutV1154?.commit||null;qrRecoverV1156();}
             if(!bundle.root?.layoutV1154)scheduleLegacyProgressSplitV1139(lastMainPayloadV1139);
           }else{
             lastMainPayloadV1139=null;baselineV1149=productionBaselineV1149(state);saveGateV1149();
@@ -11989,11 +12079,12 @@ initApp();
   async function checkSiteVersionV1149(){
     if(!currentUser || location.protocol==='file:') return;
     try {const response=await fetch(new URL('elitt-version.json',location.href),{cache:'no-store'}); if(!response.ok)return;
-      const manifest=await response.json(); if(Number(manifest.version)>11.55){updateV1149='V'+Number(manifest.version).toFixed(2);saveGateV1149();}
+      const manifest=await response.json(); if(Number(manifest.version)>11.56){updateV1149='V'+Number(manifest.version).toFixed(2);saveGateV1149();}
     }catch(e){} // Firebase reste la seconde source de version.
   }
   setInterval(checkSiteVersionV1149,120000);
-  window.addEventListener('online',()=>diagHeartbeatV1153().catch(()=>{}));
+  window.addEventListener('online',()=>{diagHeartbeatV1153().catch(()=>{});qrRecoverV1156();qrScheduleV1156();});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){qrRecoverV1156();qrScheduleV1156();}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')diagHeartbeatV1153().catch(()=>{});});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkSiteVersionV1149();});
   window.addEventListener('load', initFirebase);
