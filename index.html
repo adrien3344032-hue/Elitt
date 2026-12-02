@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.53 Centre de diagnostic</title>
+<title>ELITT - Suivi OF - V11.54 Optimisation Firebase</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -2061,7 +2061,7 @@ main>header.workshopHeaderV1135{
 .excelDialogV1152{width:min(980px,100%);max-height:94vh;max-height:94dvh;background:#0d1f38;border:1px solid #385579;border-radius:18px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;box-shadow:0 20px 70px #0009}
 .excelHeadV1152,.excelFootV1152{padding:16px 20px;background:#102440}.excelHeadV1152 h2{margin:0 0 8px;font-size:20px}.excelBodyV1152{overflow:auto;padding:16px;display:grid;gap:12px}.excelBodyV1152 h3,.excelBodyV1152 h4{margin:0 0 10px}.excelBodyV1152 h4{margin-top:16px}.excelCountsV1152{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.excelCountsV1152 span{background:#18375f;border:1px solid #385579;border-radius:8px;padding:7px 10px;font-weight:800;font-size:12px}.excelIssueV1152{padding:12px;margin-top:12px;border-radius:10px;overflow-wrap:anywhere}.excelIssueV1152.error{background:#421c2b;color:#fecaca}.excelIssueV1152.warning{background:#473510;color:#fde68a}.excelBodyV1152 ul{padding-left:22px;margin:8px 0;overflow-wrap:anywhere}.excelBodyV1152 li{margin:5px 0}.excelBodyV1152 details{padding:8px;border-bottom:1px solid #284262}.excelBodyV1152 summary{cursor:pointer;font-weight:700}.excelFootV1152{display:grid;gap:10px}.excelFootV1152 button:disabled{opacity:.45;cursor:not-allowed}.excelFootV1152 .actions{justify-content:flex-end}.excelFootV1152 .checkrow{font-size:13px}.excelFootV1152 .checkrow input{flex-shrink:0}@media(max-width:600px){.excelPreviewV1152{padding:6px}.excelHeadV1152,.excelFootV1152,.excelBodyV1152{padding:10px}.excelHeadV1152 h2{font-size:16px}}
 
-/* V11.53 diagnostic */
+/* V11.54 diagnostic */
 .diagOverlayV1153{position:fixed;inset:0;z-index:8400;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px}.diagDialogV1153{background:var(--bg);border:1px solid var(--line);border-radius:18px;width:min(1450px,98vw);max-height:94vh;overflow:auto;padding:20px}.diagHeaderV1153{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.diagMetricsV1153{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.diagMetricsV1153 .kpi{font-size:23px}#diagBodyV1153{display:grid;gap:12px}#diagBodyV1153 h3{margin:0 0 10px}#diagBodyV1153 p{line-height:1.55}.diagTableV1153{overflow:auto;max-height:420px;margin:10px 0}.diagTableV1153 table{min-width:800px}.diagTableV1153 th{position:sticky;top:0}.diagSizeV1153{display:grid;grid-template-columns:minmax(0,1fr) 160px 120px;gap:12px;align-items:center;margin:10px 0}.diagSizeV1153 progress{width:100%;accent-color:#38bdf8}@media(max-width:700px){.diagSizeV1153{grid-template-columns:1fr}.diagDialogV1153{padding:12px}}
 </style>
 </head>
@@ -2581,7 +2581,7 @@ function addWorkTimeRecordV1112(vehicle, of, session, finishedAt, quantityNumber
     interruptedV1149: interrupted
   });
 
-  if (state.workTimesV1112.length > 10000) {
+  if (!window.SUIVI_OF_SPLIT_V1154 && state.workTimesV1112.length > 10000) {
     state.workTimesV1112 = state.workTimesV1112.slice(-10000);
   }
 }
@@ -4897,7 +4897,7 @@ function logAction(action, vehicle, of, detail = '') {
     detail
   });
 
-  state.history = state.history.slice(0, 500);
+  if (!window.SUIVI_OF_SPLIT_V1154) state.history = state.history.slice(0, 500);
 
   // Seules les actions importantes reconnues sont envoyées vers la cloche.
   createNotificationV1115(action, vehicle, of, detail, person);
@@ -5168,7 +5168,7 @@ function buildPublicVinPayloadV116(vehicle, estimatedEnd) {
   });
   return {
     publicVersion: 1,
-    siteVersion: 11.53,
+    siteVersion: 11.54,
     publicId: vehicle.publicIdV116 || '',
     vin: String(vehicle.vin || ''),
     phases,
@@ -5266,7 +5266,7 @@ function buildPublicGlobalPayloadV117(estimates = {}) {
     });
   return {
     publicVersion: 2,
-    siteVersion: 11.53,
+    siteVersion: 11.54,
     vehicles,
     inProgressTotal: vehicles.reduce((sum, vehicle) => sum + (Number(vehicle.inProgressCount) || 0), 0),
     updatedAt: new Date().toISOString()
@@ -8082,7 +8082,7 @@ function recordProgressEvent(vehicle, of, delta, person, kind = 'realisation', n
     kind, note, at: when, progress: progressSnapshot(vehicle)
   });
   // Évite que l'historique graphique grossisse indéfiniment : on garde jusqu'à 10 000 événements globaux.
-  if (state.progressEventsV6.length > 10000) state.progressEventsV6 = state.progressEventsV6.slice(-10000);
+  if (!window.SUIVI_OF_SPLIT_V1154 && state.progressEventsV6.length > 10000) state.progressEventsV6 = state.progressEventsV6.slice(-10000);
 }
 
 // Expose l'enregistrement d'événement pour les fonctions de blocage et les éventuelles évolutions futures.
@@ -10488,13 +10488,13 @@ initApp();
     const first = mergeArrayByIdV1118(
       Array.isArray(legacyEvents) ? legacyEvents : [],
       Array.isArray(separateEvents) ? separateEvents : [],
-      10000,
+      window.SUIVI_OF_SPLIT_V1154 ? Infinity : 10000,
       'at'
     );
     return mergeArrayByIdV1118(
       first,
       Array.isArray(localEvents) ? localEvents : [],
-      10000,
+      window.SUIVI_OF_SPLIT_V1154 ? Infinity : 10000,
       'at'
     );
   }
@@ -10513,7 +10513,7 @@ initApp();
     const stable = stableDataFromCurrent();
     return {
       app: 'ELITT Suivi OF Web Firebase',
-      version: 11.53,
+      version: 11.54,
       updatedAt: new Date().toISOString(),
       state: stable.state,
       basesExcel: stable.basesExcel
@@ -10632,7 +10632,7 @@ initApp();
     });
   }
 
-  // V11.53 : télémétrie indépendante, non bloquante, sans données métier.
+  // V11.54 : télémétrie indépendante, non bloquante, sans données métier.
   const DIAG_COLLECTION_V1153 = 'elitt_diagnostic_sessions';
   const DIAG_INTERVAL_V1153 = 180000;
   let diagSessionV1153 = null, diagTimerV1153 = null, diagBusyV1153 = false;
@@ -10654,7 +10654,7 @@ initApp();
     if(Date.now()-session.attempt<60000)return;
     session.attempt=Date.now();diagBusyV1153=true;
     const latest=diagErrorsV1153.at(-1);
-    const doc={uid:user.uid,email:user.email||'',version:11.53,session:session.id,
+    const doc={uid:user.uid,email:user.email||'',version:11.54,session:session.id,
       lastSeen:firebase.firestore.FieldValue.serverTimestamp(),pending:diagPendingV1153(),
       status:conflictV1149?'conflit':updateV1149?'mise_a_jour':tabBlockedV1149?'onglet_bloque':diagStatusV1153,
       lastSave:diagLastSaveV1153||'',lastError:latest?latest.kind+': '+latest.code:'',
@@ -10693,12 +10693,152 @@ initApp();
       return {brand:b,version:m.version||'Inconnue',imported:m.importedAt||'',ofs:ofs.length,parts:p.length,same,countOK,hash:!!m.fileSha256V1152,revision:baseRevisionV1148(bases,b)};
     });
   }
+  // V11.54 — stockage fractionné, migration explicite, documents métier atomiques.
+  const STORAGE_COLLECTION_V1154 = 'elitt_storage_v1154';
+  const STORAGE_CONTROL_V1154 = 'elitt_storage_control_v1154';
+  const STORAGE_FIELDS_V1154 = {history:'history',notifications:'notificationsV1115',times:'workTimesV1112'};
+  const STORAGE_GROUPS_V1154 = ['vehicles','bases','history','notifications','times','progress'];
+  let storageReadSeqV1154=0, storageReadTimerV1154=null, storageLayoutSeenV1154=false;
+  function storageCloneV1154(v){return JSON.parse(JSON.stringify(v));}
+  function storageOwnV1154(v,k){return Object.prototype.hasOwnProperty.call(v||{},k);}
+  function storageTokenV1154(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');}
+  function storageIdV1154(v){return Array.from(new TextEncoder().encode(String(v)),x=>x.toString(16).padStart(2,'0')).join('');}
+  function storageFailV1154(msg){throw new Error('Stockage ELITT : '+msg);}
+  function storageCheckSizeV1154(path,value,max=850*1024){const bytes=diagDocSizeV1153(path,value);if(bytes>max)storageFailV1154(path+' dépasse la marge de sécurité ('+Math.round(bytes/1024)+' Kio). Aucun lot enregistré.');return bytes;}
+  function storageSplitV1154(main,progress,generation,commit){
+    if(!/^[a-f0-9]{32}$/.test(generation)||!/^[a-f0-9]{32}$/.test(commit))storageFailV1154('identifiant de stockage invalide');
+    if(!main?.state||!Array.isArray(main.state.vehicles)||!progress||!Array.isArray(progress.progressEventsV6))storageFailV1154('données sources incomplètes');
+    const root=storageCloneV1154(main), pr=storageCloneV1154(progress), docs=new Map();
+    const layout={generation,commit,vehicles:[],bases:[],history:[],notifications:[],times:[],progress:[],present:[]};
+    const add=(group,kind,suffix,value)=>{
+      const id=generation+'_'+kind+'_'+suffix;
+      if(id.length>1400||docs.has(id))storageFailV1154('identifiant de document dupliqué ou trop long : '+kind);
+      const d={generation,kind,value:storageCloneV1154(value)};
+      storageCheckSizeV1154(STORAGE_COLLECTION_V1154+'/'+id,{...d,commit},700*1024);
+      docs.set(id,d);layout[group].push(id);
+    };
+    for(const v of root.state.vehicles){if(!v||typeof v.id!=='string'||!v.id)storageFailV1154('VIN/SAV sans identifiant');add('vehicles',v.archived?'archive':'vehicle',storageIdV1154(v.id),v);}
+    // Un même identifiant ne peut figurer dans deux catégories (actif/archivé).
+    if(new Set(root.state.vehicles.map(v=>v.id)).size!==root.state.vehicles.length)storageFailV1154('identifiants de véhicules en double');
+    delete root.state.vehicles;
+    for(const b of [...BASES_BRANDS_V1144,'Autre']){
+      const value={brand:b};
+      if(storageOwnV1154(root.basesExcel,b)){value.of=root.basesExcel[b];delete root.basesExcel[b];}
+      if(storageOwnV1154(root.state.partsCatalogV8,b)){value.parts=root.state.partsCatalogV8[b];delete root.state.partsCatalogV8[b];}
+      if(storageOwnV1154(value,'of')||storageOwnV1154(value,'parts'))add('bases','base',storageIdV1154(b),value);
+    }
+    function chunks(group,items){
+      if(!Array.isArray(items))storageFailV1154('historique '+group+' non valide');
+      let rows=[],bytes=0,index=0;
+      const flush=()=>{if(rows.length){add(group,group,String(index++),rows);rows=[];bytes=0;}};
+      for(const row of items){const n=diagValueSizeV1153(row);if(rows.length&&(rows.length>=200||bytes+n>350*1024))flush();rows.push(row);bytes+=n;}
+      flush();
+    }
+    for(const [group,field] of Object.entries(STORAGE_FIELDS_V1154))if(storageOwnV1154(root.state,field)){layout.present.push(group);chunks(group,root.state[field]);delete root.state[field];}
+    chunks('progress',pr.progressEventsV6);pr.progressEventsV6=[];
+    root.layoutV1154=layout;
+    storageCheckSizeV1154('suivi_of/donnees_principales',root);
+    storageCheckSizeV1154('suivi_of/progress_events_v1139',pr);
+    if(docs.size>400)storageFailV1154('plus de 400 fragments : migration par serveur nécessaire');
+    return {root,progress:pr,docs};
+  }
+  function storageRefsV1154(root){
+    const l=root?.layoutV1154;if(!l)return [];
+    if(!/^[a-f0-9]{32}$/.test(l.generation)||!/^[a-f0-9]{32}$/.test(l.commit)||!Array.isArray(l.present)||l.present.some(x=>!Object.hasOwn(STORAGE_FIELDS_V1154,x)))storageFailV1154('manifeste invalide');
+    const all=[];
+    for(const group of STORAGE_GROUPS_V1154){if(!Array.isArray(l[group]))storageFailV1154('manifeste incomplet : '+group);for(const id of l[group]){if(typeof id!=='string'||!id.startsWith(l.generation+'_')||!/^([a-f0-9]{32})_(vehicle|archive|base|history|notifications|times|progress)_[a-f0-9]+$/.test(id))storageFailV1154('référence invalide');all.push(id);}}
+    if(new Set(all).size!==all.length||all.length>400)storageFailV1154('références dupliquées ou limite de fragments dépassée');return all;
+  }
+  function storageJoinV1154(root,progress,docs){
+    if(!root?.layoutV1154)return {mainPayload:root,progressPayload:progress};
+    const l=root.layoutV1154;storageRefsV1154(root);
+    if(!progress||!Array.isArray(progress.progressEventsV6)||progress.progressEventsV6.length||progress.restoreEpochV1149!==(root.state?.restoreEpochV1146||''))storageFailV1154('document de progression incohérent');
+    const main=storageCloneV1154(root),pr=storageCloneV1154(progress);delete main.layoutV1154;
+    function read(id,kinds){const d=docs.get(id);if(!d||d.generation!==l.generation||!kinds.includes(d.kind)||!id.startsWith(l.generation+'_'+d.kind+'_')||!storageOwnV1154(d,'value'))storageFailV1154('fragment manquant ou incohérent : '+id);return storageCloneV1154(d.value);}
+    main.state.vehicles=l.vehicles.map(id=>{const v=read(id,['vehicle','archive']);if(!v||typeof v.id!=='string'||!v.id||id!==l.generation+'_'+(v.archived?'archive':'vehicle')+'_'+storageIdV1154(v.id))storageFailV1154('véhicule incohérent');return v;});
+    if(new Set(main.state.vehicles.map(v=>v.id)).size!==main.state.vehicles.length)storageFailV1154('véhicule dupliqué');
+    for(const id of l.bases){const b=read(id,['base']);if(![...BASES_BRANDS_V1144,'Autre'].includes(b.brand)||id!==l.generation+'_base_'+storageIdV1154(b.brand))storageFailV1154('marque incohérente');if(storageOwnV1154(b,'of'))main.basesExcel[b.brand]=b.of;if(storageOwnV1154(b,'parts')){if(!main.state.partsCatalogV8)storageFailV1154('catalogue principal absent');main.state.partsCatalogV8[b.brand]=b.parts;}}
+    function join(group){return l[group].flatMap((id,i)=>{if(id!==l.generation+'_'+group+'_'+i)storageFailV1154('ordre de fragment incohérent');const rows=read(id,[group]);if(!Array.isArray(rows))storageFailV1154('historique invalide');return rows;});}
+    for(const [group,field] of Object.entries(STORAGE_FIELDS_V1154)){if(l.present.includes(group))main.state[field]=join(group);else if(l[group].length)storageFailV1154('historique non déclaré');}
+    pr.progressEventsV6=join('progress');return {mainPayload:main,progressPayload:pr};
+  }
+  function storageControlRefV1154(){return db.collection(STORAGE_CONTROL_V1154).doc('mode');}
+  async function storageReadTxV1154(tx,reference,progressReference){
+    const [ms,ps,cs]=await Promise.all([tx.get(reference),tx.get(progressReference),tx.get(storageControlRefV1154())]);
+    const root=ms.exists?ms.data():null,progress=ps.exists?ps.data():null,control=cs.exists?cs.data():null;
+    if((root?.layoutV1154&&control?.mode!=='split')||(!root?.layoutV1154&&control?.mode==='split'))storageFailV1154('mode et manifeste serveur incohérents');
+    const ids=storageRefsV1154(root),docs=new Map();
+    const snaps=await Promise.all(ids.map(id=>tx.get(db.collection(STORAGE_COLLECTION_V1154).doc(id))));
+    snaps.forEach((s,i)=>{if(s.exists)docs.set(ids[i],s.data());});
+    return {root,rawProgress:progress,docs,control,...storageJoinV1154(root,progress,docs)};
+  }
+  function storageReadServerV1154(){return db.runTransaction(tx=>storageReadTxV1154(tx,db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_DOC_ID),db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_PROGRESS_DOC_ID_V1139)));}
+  function storageWriteTxV1154(tx,reference,progressReference,old,main,progress,forceGeneration=null){
+    const generation=forceGeneration||old.root?.layoutV1154?.generation;
+    if(!generation){storageCheckSizeV1154('suivi_of/donnees_principales',main);storageCheckSizeV1154('suivi_of/progress_events_v1139',progress);tx.set(reference,main);tx.set(progressReference,progress);return;}
+    const split=storageSplitV1154(main,progress,generation,storageTokenV1154());
+    const joined=storageJoinV1154(split.root,split.progress,split.docs);
+    if(canonicalBaseV1148(joined.mainPayload)!==canonicalBaseV1148(main)||canonicalBaseV1148(joined.progressPayload)!==canonicalBaseV1148(progress))storageFailV1154('contrôle d’intégrité avant écriture échoué');
+    const changed=[...split.docs].filter(([id,d])=>{const prev=old.docs.get(id);if(!prev)return true;const {commit,...body}=prev;return canonicalBaseV1148(d)!==canonicalBaseV1148(body);});
+    const removed=[...old.docs.keys()].filter(id=>!split.docs.has(id));
+    // Marge volontaire sous les limites Firestore (transaction + index).
+    const bytes=storageCheckSizeV1154('suivi_of/donnees_principales',split.root)+storageCheckSizeV1154('suivi_of/progress_events_v1139',split.progress)+changed.reduce((n,[id,d])=>n+storageCheckSizeV1154(STORAGE_COLLECTION_V1154+'/'+id,d),0)+removed.reduce((n,id)=>n+storageCheckSizeV1154(STORAGE_COLLECTION_V1154+'/'+id,old.docs.get(id)),0);
+    if(bytes>6*1024*1024||changed.length+removed.length>390)storageFailV1154('transaction trop volumineuse ; aucun changement enregistré');
+    tx.set(reference,split.root);tx.set(progressReference,split.progress);
+    for(const [id,d] of changed)tx.set(db.collection(STORAGE_COLLECTION_V1154).doc(id),{...d,commit:split.root.layoutV1154.commit});
+    // Suppression atomique uniquement des fragments retirés du manifeste.
+    for(const id of removed)tx.delete(db.collection(STORAGE_COLLECTION_V1154).doc(id));
+  }
+  function storageBackupV1154(bundle){
+    const main=bundle.mainPayload,progress=bundle.progressPayload;
+    if(!main?.state||!Array.isArray(main.state.vehicles))storageFailV1154('aucune sauvegarde serveur exploitable');
+    const payload={app:'ELITT Suivi OF',backupVersion:11,schemaVersion:10,exportedAt:new Date().toISOString(),state:{...main.state,progressEventsV6:progress?.progressEventsV6||main.state.progressEventsV6||[]},basesExcel:main.basesExcel,partsCatalog:main.state.partsCatalogV8||{},storageKey:LS};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ELITT_SERVEUR_AVANT_'+Date.now()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},1000);
+  }
+  function storageSignatureV1154(b){return canonicalBaseV1148([b.root,b.rawProgress,b.control,[...b.docs].sort((a,b)=>a[0].localeCompare(b[0]))]);}
+  async function storageMaintenanceV1154(rollback=false){
+    if(!isAdminV1117()||!currentUser)return;
+    const uid=currentUser.uid,authGen=authSessionGenerationV1125,owner=persistentSaveOwnerV1126();
+    if(!await drainBaseSaveV1148(owner)){alert('Sauvegardes en attente : migration interdite.');return;}
+    try{
+      const before=await storageReadServerV1154();if(!before.mainPayload?.state||!before.progressPayload)storageFailV1154('données serveur incomplètes ; effectuer une sauvegarde normale avant migration');
+      if(Array.isArray(before.mainPayload.state.progressEventsV6)&&before.mainPayload.state.progressEventsV6.length)storageFailV1154('ancien historique non séparé : effectuer une sauvegarde normale avant migration');
+      if(before.control?.mode==='rollback')storageFailV1154('retour V11.53 déjà activé ; utiliser la V11.53');
+      if(!rollback&&before.root.layoutV1154){alert('Le stockage fractionné est déjà actif.');return;}
+      if(rollback&&Number(before.root.version)<11.54){alert('Le stockage est déjà compatible V11.53.');return;}
+      if(!confirm((rollback?'RETOUR AU STOCKAGE V11.53':'MIGRATION V11.54')+'\n\nToutes les autres sessions doivent être fermées et les sauvegardes confirmées. Une copie complète du serveur va être téléchargée. Continuer ?'))return;
+      storageBackupV1154(before);
+      if(!confirm('Vérifie que la sauvegarde JSON est téléchargée et lisible. Confirmer '+(rollback?'le retour V11.53':'la migration')+' ?'))return;
+      restoringV1149=true;saveGateV1149();
+      const reference=db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_DOC_ID),pRef=db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_PROGRESS_DOC_ID_V1139),generation=storageTokenV1154();
+      await db.runTransaction(async tx=>{
+        const current=await storageReadTxV1154(tx,reference,pRef);
+        if(currentUser?.uid!==uid||authGen!==authSessionGenerationV1125||!isAdminV1117())storageFailV1154('session changée');
+        if(storageSignatureV1154(current)!==storageSignatureV1154(before))storageFailV1154('le serveur a changé depuis la sauvegarde. Relance le contrôle.');
+        const main=storageCloneV1154(current.mainPayload),progress=storageCloneV1154(current.progressPayload||{app:main.app,kind:'progressEventsV6',progressEventsV6:main.state.progressEventsV6||[],restoreEpochV1149:main.state.restoreEpochV1146||''});
+        if(Array.isArray(main.state.progressEventsV6)&&main.state.progressEventsV6.length)storageFailV1154('ancien historique non séparé : effectuer une sauvegarde normale avant migration');
+        if(progress.restoreEpochV1149!==(main.state.restoreEpochV1146||''))storageFailV1154('génération historique incohérente');
+        main.version=progress.version=rollback?11.53:11.54;main.updatedAt=progress.updatedAt=new Date().toISOString();
+        if(rollback){if(progress.progressEventsV6.length>10000||(main.state.workTimesV1112||[]).length>10000||(main.state.history||[]).length>500||(main.state.notificationsV1115||[]).length>300)storageFailV1154('historique supérieur à la capacité V11.53 ; retour refusé pour éviter une troncature');storageCheckSizeV1154('suivi_of/donnees_principales',main);storageCheckSizeV1154('suivi_of/progress_events_v1139',progress);tx.set(reference,main);tx.set(pRef,progress);tx.set(storageControlRefV1154(),{mode:'rollback',version:11.53});}
+        else{storageWriteTxV1154(tx,reference,pRef,current,main,progress,generation);tx.set(storageControlRefV1154(),{mode:'split',version:11.54});}
+      });
+      storageReadSeqV1154++;
+      const verified=await storageReadServerV1154();
+      const logical=b=>{const m=storageCloneV1154(b.mainPayload),p=storageCloneV1154(b.progressPayload);delete m.version;delete m.updatedAt;delete p.version;delete p.updatedAt;return canonicalBaseV1148([m,p]);};
+      if(verified.root?.layoutV1154?rollback:!rollback)storageFailV1154('mode serveur inattendu après transaction');
+      if(logical(verified)!==logical(before))storageFailV1154('contenu serveur différent après transaction ; vérifier la sauvegarde et les autres postes');
+      if(rollback){updateV1149='V11.53 — retour stockage';alert('Retour au stockage V11.53 confirmé. Remplace maintenant le HTML, le fichier de version et ensuite les règles par la V11.53. Ne réutilise pas cette version V11.54.');}
+      else{storageLayoutSeenV1154=true;alert('Migration confirmée. '+verified.docs.size+' fragments vérifiés. Actualisation du site.');location.reload();}
+    }catch(e){console.error(e);alert('Opération non confirmée : '+e.message+'\nConsulte le diagnostic serveur avant de réessayer.');}
+    finally{restoringV1149=false;saveGateV1149();}
+  }
+
   function openDiagnosticV1153(){
     if(!currentUser||!isAdminV1117())return;
     document.getElementById('adminGearV1151')?.removeAttribute('open');
     document.getElementById('diagOverlayV1153')?.remove();
     const root=document.createElement('div');root.id='diagOverlayV1153';root.className='diagOverlayV1153';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Diagnostic ELITT');
-    root.innerHTML='<section class="diagDialogV1153"><div class="diagHeaderV1153"><div><h2 style="margin:0">DIAGNOSTIC ELITT — V11.53</h2><p>Surveillance indépendante des données de production</p></div><div class="toolbar"><button class="alt" id="diagRefreshV1153">Lancer le diagnostic</button><button class="alt" id="diagCloseV1153">Fermer</button></div></div><div id="diagBodyV1153" aria-live="polite"></div></section>';
+    root.innerHTML='<section class="diagDialogV1153"><div class="diagHeaderV1153"><div><h2 style="margin:0">DIAGNOSTIC ELITT — V11.54</h2><p>Surveillance indépendante des données de production</p></div><div class="toolbar"><button class="alt" id="diagRefreshV1153">Lancer le diagnostic</button><button class="alt" id="diagCloseV1153">Fermer</button></div></div><div id="diagBodyV1153" aria-live="polite"></div></section>';
     document.body.appendChild(root);root.querySelector('#diagCloseV1153').onclick=()=>{diagReportRunV1153++;root.remove();};root.querySelector('#diagRefreshV1153').onclick=()=>runDiagnosticV1153(root);runDiagnosticV1153(root);
   }
   async function runDiagnosticV1153(root){
@@ -10707,28 +10847,33 @@ initApp();
     button.disabled=true;body.textContent='Lecture directe du serveur Firebase…';
     const timed=p=>new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(new Error('Délai de réponse dépassé')),12000);Promise.resolve(p).then(v=>{clearTimeout(t);resolve(v);},err=>{clearTimeout(t);reject(err);});});
     try{
+      const bundleRead=timed(storageReadServerV1154());
+      const snapOf=v=>({exists:!!v,data:()=>v});
       const reads=await Promise.allSettled([
-        timed(db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_DOC_ID).get({source:'server'})),
-        timed(db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_PROGRESS_DOC_ID_V1139).get({source:'server'})),
+        bundleRead,
+        bundleRead.then(b=>snapOf(b.rawProgress)),
         timed(db.collection(DIAG_COLLECTION_V1153).orderBy('lastSeen','desc').limit(200).get({source:'server'})),
         timed(db.collection(FIREBASE_PUBLIC_VINS_COLLECTION).doc(FIREBASE_PUBLIC_GLOBAL_DOC_ID).get({source:'server'}))
       ]);
       if(generation!==authSessionGenerationV1125||run!==diagReportRunV1153||!root.isConnected||!isAdminV1117())return;
-      const get=i=>reads[i].status==='fulfilled'?reads[i].value:null,main=get(0),progress=get(1),sessions=get(2),qr=get(3),now=Date.now();
-      const data=main?.exists?main.data():null;
+      const get=i=>reads[i].status==='fulfilled'?reads[i].value:null,bundle=get(0),main=bundle?snapOf(bundle.root):null,progress=get(1),sessions=get(2),qr=get(3),now=Date.now();
+      const data=bundle?.mainPayload||null;
       const rows=sessions?sessions.docs.map(d=>({...d.data(),id:d.id})):[];
       const recent=rows.filter(r=>diagAgeV1153(r.lastSeen?.toMillis?.(),now)==='signal récent');
       const recentPending=recent.filter(r=>r.pending>0).length;
-      const old=recent.filter(r=>Number(r.version)<Math.max(11.53,Number(data?.version)||0)).length;
+      const old=recent.filter(r=>Number(r.version)<Math.max(11.54,Number(data?.version)||0)).length;
       const metric=(label,value)=>`<div class="card"><div class="muted">${e(label)}</div><div class="kpi">${e(value)}</div></div>`;
-      const sizes=[[main,'suivi_of/donnees_principales','Données principales'],[progress,'suivi_of/progress_events_v1139','Historique graphique'],[qr,'public_vins/global_dashboard_v117','QR global']];
+      const sizes=[[main,'suivi_of/donnees_principales','Données principales'],[progress,'suivi_of/progress_events_v1139','Index historique graphique'],[qr,'public_vins/global_dashboard_v117','QR global']];
+      const shardSizes=bundle?[...bundle.docs].map(([id,d])=>({id,d,size:diagDocSizeV1153(STORAGE_COLLECTION_V1154+'/'+id,d)})).sort((a,b)=>b.size-a.size):[];
+      for(const row of shardSizes.slice(0,20))sizes.push([snapOf(row.d),STORAGE_COLLECTION_V1154+'/'+row.id,row.d.kind+' · '+row.id.split('_').at(-1).slice(0,24)]);
+      const storageSummary=bundle?(bundle.root?.layoutV1154?'FRACTIONNÉ — '+shardSizes.length+' fragments, '+(shardSizes.reduce((n,x)=>n+x.size,0)/1024).toFixed(1)+' Kio. Les 20 plus gros fragments sont affichés.':'HISTORIQUE V11.53 — migration non activée'):'NON VÉRIFIABLE : '+e(reads[0].reason?.message||'erreur serveur');
       const sizesHtml=sizes.map(([snap,path,label])=>{if(!snap?.exists)return `<p>${e(label)} : ${snap?'document absent':'lecture impossible'}</p>`;const size=diagDocSizeV1153(path,snap.data()),pct=size/1048576*100;return `<div class="diagSizeV1153"><div>${e(label)} — ${(size/1024).toFixed(1)} / 1024 Kio (${pct.toFixed(1)} %)</div><progress max="100" value="${Math.min(100,pct)}"></progress><span style="color:${pct>=90?'#f87171':pct>=70?'#fbbf24':'#4ade80'}">${pct>=90?'CRITIQUE':pct>=70?'À SURVEILLER':'OK'}</span></div>`;}).join('');
       const bases=data?diagBaseRowsV1153(data,state.customTemplates,state.partsCatalogV8):[];
       const table=(headers,trs)=>`<div class="diagTableV1153"><table><thead><tr>${headers.map(h=>'<th>'+e(h)+'</th>').join('')}</tr></thead><tbody>${trs}</tbody></table></div>`;
       const baseHtml=bases.length?table(['Marque','Version Excel','OF','Pièces','Contenu local / serveur','Compteurs import','SHA fichier','Import'],bases.map(b=>`<tr><td>${e(b.brand)}</td><td>${e(b.version)}</td><td>${b.ofs}</td><td>${b.parts}</td><td>${b.same?'IDENTIQUE':'DIFFÉRENT'}</td><td>${b.countOK?'Pas d’écart détecté':'ÉCART'}</td><td>${b.hash?'Présent':'Absent'}</td><td>${e(diagDateV1153(b.imported))}</td></tr>`).join('')):'Lecture serveur impossible ou données absentes.';
-      const sessionHtml=sessions?table(['Compte','Session','Version','Dernier signal','État','Attente','Dernière sauvegarde','Dernière erreur'],rows.map(r=>`<tr><td>${e(r.email)}</td><td>${e(String(r.session||'').slice(0,8))}${r.id===diagSessionV1153?.key?' (ici)':''}</td><td>V${e(Number(r.version).toFixed(2))}${Number(r.version)<Math.max(11.53,Number(data?.version)||0)?' — À ACTUALISER':''}</td><td>${e(diagDateV1153(r.lastSeen?.toMillis?.()))}</td><td>${e(diagAgeV1153(r.lastSeen?.toMillis?.(),now))} / ${e(r.status)}</td><td>${e(r.pending)}</td><td>${e(diagDateV1153(r.lastSave))}</td><td>${e(r.lastError||'—')}</td></tr>`).join('')||'<tr><td colspan="8">Aucun signal reçu.</td></tr>'):`<p style="color:#fbbf24">Télémétrie inaccessible : ${e(reads[2].reason?.code||reads[2].reason?.message||'erreur')}. Vérifier les règles V11.53.</p>`;
+      const sessionHtml=sessions?table(['Compte','Session','Version','Dernier signal','État','Attente','Dernière sauvegarde','Dernière erreur'],rows.map(r=>`<tr><td>${e(r.email)}</td><td>${e(String(r.session||'').slice(0,8))}${r.id===diagSessionV1153?.key?' (ici)':''}</td><td>V${e(Number(r.version).toFixed(2))}${Number(r.version)<Math.max(11.54,Number(data?.version)||0)?' — À ACTUALISER':''}</td><td>${e(diagDateV1153(r.lastSeen?.toMillis?.()))}</td><td>${e(diagAgeV1153(r.lastSeen?.toMillis?.(),now))} / ${e(r.status)}</td><td>${e(r.pending)}</td><td>${e(diagDateV1153(r.lastSave))}</td><td>${e(r.lastError||'—')}</td></tr>`).join('')||'<tr><td colspan="8">Aucun signal reçu.</td></tr>'):`<p style="color:#fbbf24">Télémétrie inaccessible : ${e(reads[2].reason?.code||reads[2].reason?.message||'erreur')}. Vérifier les règles V11.54.</p>`;
       const epochOK=data&&progress?.exists?(data.state?.restoreEpochV1146||'')===(progress.data()?.restoreEpochV1149||''):null;
-      body.innerHTML=`<p class="muted">Contrôle effectué le ${e(diagDateV1153(now))}. Aucune écriture métier déclenchée.</p><div class="diagMetricsV1153">${metric('Lecture Firebase',main?'Serveur OK':'Échec')}${metric('Sessions signal récent',sessions?recent.length:'?')}${metric('Sessions avec attente',sessions?recentPending:'?')}${metric('Versions à actualiser',sessions?old:'?')}${metric('Attente de ce poste',diagPendingV1153())}${metric('Version données Firebase',data?.version?'V'+Number(data.version).toFixed(2):'?')}</div><div class="card"><h3>ÉTAT DU POSTE ACTUEL</h3><p>Dernière lecture confirmée : ${e(diagDateV1153(diagLastReadV1153))} · Dernière sauvegarde confirmée de cette session : ${e(diagDateV1153(diagLastSaveV1153))}</p><p>Dernière écriture indiquée dans le document : ${e(diagDateV1153(data?.updatedAt))} (heure du poste émetteur).</p><p>Génération restauration / historique : ${epochOK===null?'Non vérifiable':epochOK?'COHÉRENTE':'DIFFÉRENTE — À CONTRÔLER'}</p><p>QR global : ${qr?.exists?'Présent':qr?'Absent':'Lecture impossible'}. Télémétrie locale : ${diagSessionV1153?.reported?'signal confirmé':e(diagSessionV1153?.telemetryError||'en attente du premier signal')}.</p></div><div class="card"><h3>SESSIONS ET POSTES</h3><p class="muted">Signal toutes les 3 min. Récent = moins de 10 min. Un poste hors ligne ou suspendu ne peut pas transmettre ses attentes ; les versions antérieures à V11.53 sont invisibles. Identifiant de session, pas identifiant matériel. Maximum 200 derniers signaux${rows.length===200?' — limite atteinte':''}.</p>${sessionHtml}</div><div class="card"><h3>INTÉGRITÉ DES BASES OF</h3>${baseHtml}<p class="muted">Comparaison du contenu de ce poste au serveur ; la SHA-256 est l’empreinte du fichier importé, pas une preuve indépendante de l’intégrité du contenu actuel.</p></div><div class="card"><h3>TAILLE DES DOCUMENTS FIREBASE</h3>${sizesHtml}<p class="muted">Estimation selon les types de champs, hors index ; limite 1 Mio par document. Les QR individuels ne sont pas mesurés.</p></div><div class="card"><h3>ERREURS LOCALES DEPUIS LA CONNEXION</h3>${diagErrorsV1153.length?table(['Date','Type','Code'],diagErrorsV1153.slice().reverse().map(x=>`<tr><td>${e(diagDateV1153(x.at))}</td><td>${e(x.kind)}</td><td>${e(x.code)}</td></tr>`).join('')):'<p>Aucune erreur capturée dans cette session.</p>'}<p class="muted">30 dernières erreurs capturées ; aucun journal exhaustif ni données métier transmis.</p></div>`;
+      body.innerHTML=`<p class="muted">Contrôle effectué le ${e(diagDateV1153(now))}. Aucune écriture métier déclenchée.</p><div class="diagMetricsV1153">${metric('Lecture Firebase',main?'Serveur OK':'Échec')}${metric('Sessions signal récent',sessions?recent.length:'?')}${metric('Sessions avec attente',sessions?recentPending:'?')}${metric('Versions à actualiser',sessions?old:'?')}${metric('Attente de ce poste',diagPendingV1153())}${metric('Version données Firebase',data?.version?'V'+Number(data.version).toFixed(2):'?')}</div><div class="card"><h3>ÉTAT DU POSTE ACTUEL</h3><p>Dernière lecture confirmée : ${e(diagDateV1153(diagLastReadV1153))} · Dernière sauvegarde confirmée de cette session : ${e(diagDateV1153(diagLastSaveV1153))}</p><p>Dernière écriture indiquée dans le document : ${e(diagDateV1153(data?.updatedAt))} (heure du poste émetteur).</p><p>Génération restauration / historique : ${epochOK===null?'Non vérifiable':epochOK?'COHÉRENTE':'DIFFÉRENTE — À CONTRÔLER'}</p><p>QR global : ${qr?.exists?'Présent':qr?'Absent':'Lecture impossible'}. Télémétrie locale : ${diagSessionV1153?.reported?'signal confirmé':e(diagSessionV1153?.telemetryError||'en attente du premier signal')}.</p></div><div class="card"><h3>SESSIONS ET POSTES</h3><p class="muted">Signal toutes les 3 min. Récent = moins de 10 min. Un poste hors ligne ou suspendu ne peut pas transmettre ses attentes ; les versions antérieures à V11.54 sont invisibles. Identifiant de session, pas identifiant matériel. Maximum 200 derniers signaux${rows.length===200?' — limite atteinte':''}.</p>${sessionHtml}</div><div class="card"><h3>INTÉGRITÉ DES BASES OF</h3>${baseHtml}<p class="muted">Comparaison du contenu de ce poste au serveur ; la SHA-256 est l’empreinte du fichier importé, pas une preuve indépendante de l’intégrité du contenu actuel.</p></div><div class="card"><h3>TAILLE DES DOCUMENTS FIREBASE</h3><p>${storageSummary}</p>${sizesHtml}<p class="muted">Estimation selon les types de champs, hors index ; limite 1 Mio par document. Les QR individuels ne sont pas mesurés.</p></div><div class="card"><h3>ERREURS LOCALES DEPUIS LA CONNEXION</h3>${diagErrorsV1153.length?table(['Date','Type','Code'],diagErrorsV1153.slice().reverse().map(x=>`<tr><td>${e(diagDateV1153(x.at))}</td><td>${e(x.kind)}</td><td>${e(x.code)}</td></tr>`).join('')):'<p>Aucune erreur capturée dans cette session.</p>'}<p class="muted">30 dernières erreurs capturées ; aucun journal exhaustif ni données métier transmis.</p></div>`;
     }catch(err){if(run===diagReportRunV1153&&root.isConnected)body.textContent='Diagnostic impossible : '+String(err?.message||err);}
     finally{if(run===diagReportRunV1153&&root.isConnected)button.disabled=false;}
   }
@@ -10801,7 +10946,7 @@ initApp();
       time: syncTimeV1118(item?.date)
     }))
       .sort((a,b) => b.time - a.time)
-      .slice(0,500)
+      .slice(0,window.SUIVI_OF_SPLIT_V1154 ? Infinity : 500)
       .map(row => row.item);
   }
 
@@ -10990,7 +11135,7 @@ initApp();
     }else{
       result.notificationsV1115 = mergeArrayByIdV1118(remote.notificationsV1115, result.notificationsV1115, 300, 'at');
       result.deletedWorkTimesV1149 = {...(remote.deletedWorkTimesV1149 || {}), ...(local.deletedWorkTimesV1149 || {})};
-      result.workTimesV1112 = mergeArrayByIdV1118(remote.workTimesV1112, result.workTimesV1112, 10000, 'finishedAt').filter(t => !result.deletedWorkTimesV1149[t.id]);
+      result.workTimesV1112 = mergeArrayByIdV1118(remote.workTimesV1112, result.workTimesV1112, window.SUIVI_OF_SPLIT_V1154 ? Infinity : 10000, 'finishedAt').filter(t => !result.deletedWorkTimesV1149[t.id]);
       result.history = mergeHistoryV1118(remote.history, result.history);
     }
 
@@ -11162,7 +11307,7 @@ initApp();
 
       const localPayload = {
         app: 'ELITT Suivi OF Web Firebase',
-        version: 11.53,
+        version: 11.54,
         updatedAt: new Date().toISOString(),
         state: stableSource.state,
         basesExcel: stableSource.basesExcel
@@ -11170,19 +11315,20 @@ initApp();
 
       const committed = await db.runTransaction(async transaction => {
         // Les deux lectures ont lieu avant toute écriture, comme l'exige une transaction Firestore.
-        const mainSnapshot = await transaction.get(reference);
-        const progressSnapshot = await transaction.get(progressReference);
+        const storage = await storageReadTxV1154(transaction,reference,progressReference);
+        if(storage.control?.mode==='rollback')throw conflictErrorV1149('ELITT_CONFLIT: Retour V11.53 activé. Utilise le site V11.53.');
 
         if(saveGeneration !== authSessionGenerationV1125 || !currentUser || currentUser.uid !== saveUserUid){
           throw new Error('Session Firebase changée pendant la sauvegarde.');
         }
 
-        const remotePayload = mainSnapshot.exists ? mainSnapshot.data() : null;
-        const remoteProgressPayload = progressSnapshot.exists ? progressSnapshot.data() : null;
+        window.SUIVI_OF_SPLIT_V1154=!!storage.root?.layoutV1154;
+        const remotePayload = storage.mainPayload;
+        const remoteProgressPayload = storage.progressPayload;
         const receipt = options.receiptV1149 || '';
         if(options.fullRestoreV1146 && String(currentUser.email || '').trim().toLowerCase() !== 'olivier@elitt.com')
           throw conflictErrorV1149('ELITT_CONFLIT: Restauration réservée à Olivier.');
-        if (Number(remotePayload?.version) > 11.53) throw conflictErrorV1149('ELITT_CONFLIT: Une version plus récente du site est requise.');
+        if (Number(remotePayload?.version) > 11.54) throw conflictErrorV1149('ELITT_CONFLIT: Une version plus récente du site est requise.');
         if (receipt && (remotePayload?.saveReceiptsV1149 || []).includes(receipt)) return {mainPayload:remotePayload,progressPayload:remoteProgressPayload || {progressEventsV6:[]},removedPublicIdsV1146:[]};
         if(options.importGuardV1152 && baselineImportV1152(remotePayload||{},options.importGuardV1152.brands)!==options.importGuardV1152.signature)
           throw conflictErrorV1149('ELITT_CONFLIT: Les bases ont changé après le contrôle Excel. Aucun fichier du lot ne sera importé. Actualise puis relance le contrôle.');
@@ -11238,13 +11384,13 @@ initApp();
         if(options.importGuardV1152 && !options.importGuardV1152.brands.every(b=>baseRevisionV1148(mainPayload.basesExcel,b)===baseRevisionV1148(localPayload.basesExcel,b) && canonicalBaseV1148(mainPayload.basesExcel?.[b])===canonicalBaseV1148(localPayload.basesExcel?.[b]) && canonicalBaseV1148(mainPayload.state?.partsCatalogV8?.[b])===canonicalBaseV1148(localPayload.state?.partsCatalogV8?.[b])))
           throw conflictErrorV1149('ELITT_CONFLIT: Le lot Excel ne peut pas être enregistré intégralement. Aucun fichier du lot ne sera importé.');
         mainPayload.saveReceiptsV1149 = [...(remotePayload?.saveReceiptsV1149 || []).filter(x=>x!==receipt), ...(receipt?[receipt]:[])].slice(-150);
-        mainPayload.version = 11.53;
+        mainPayload.version = 11.54;
         mainPayload.updatedAt = new Date().toISOString();
         if(mainPayload.state) delete mainPayload.state.progressEventsV6;
 
         const progressPayload = {
           app: 'ELITT Suivi OF Web Firebase',
-          version: 11.53,
+          version: 11.54,
           kind: 'progressEventsV6',
           updatedAt: mainPayload.updatedAt,
           progressEventsV6: mergedProgress,
@@ -11253,8 +11399,7 @@ initApp();
 
         // Ecriture complète du principal : indispensable pour supprimer réellement
         // l'ancien champ state.progressEventsV6 qui faisait dépasser 1 MiB.
-        transaction.set(reference, mainPayload);
-        transaction.set(progressReference, progressPayload);
+        storageWriteTxV1154(transaction,reference,progressReference,storage,mainPayload,progressPayload);
 
         return { mainPayload, progressPayload, removedPublicIdsV1146 };
       });
@@ -11263,6 +11408,7 @@ initApp();
         return null;
       }
 
+      storageReadSeqV1154++;
       diagLastSaveV1153=new Date().toISOString();
       remoteProgressEventsV1139 = committed.progressPayload?.progressEventsV6 || [];
       progressEpochV1149 = committed.progressPayload?.restoreEpochV1149 ?? null;
@@ -11396,7 +11542,7 @@ initApp();
     bar.innerHTML = `
       <div class="fbStatus">
         <span id="fbDot" class="fbDot"></span>
-        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.53</span>
+        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.54</span>
         <span class="connectedPersonBadgeV1116" id="fbConnectedPersonV1116" style="display:none">👤 <strong></strong></span>
         <span class="adminRoleBadgeV1117" id="adminRoleBadgeV1117" style="display:none">👑 ADMIN</span>
       </div>
@@ -11424,6 +11570,8 @@ initApp();
             <button type="button" class="warn" id="fbRestoreData">Restaurer données</button>
              <div class="adminGearHeadingV1151">SURVEILLANCE</div>
              <button type="button" class="alt" id="fbDiagnosticV1153">◉ Diagnostic du site</button>
+              <button type="button" class="warn" id="fbStorageV1154">Activer stockage fractionné</button>
+              <button type="button" class="alt" id="fbRollbackV1154">Retour stockage V11.53</button>
           </div>
         </details>
         <button class="small bad" id="fbLogout">Déconnexion</button>
@@ -11448,6 +11596,8 @@ initApp();
     document.getElementById('fbBackupData').onclick = () => backupAllV37();
     document.getElementById('fbRestoreData').onclick = () => restoreAllV37();
     document.getElementById('fbDiagnosticV1153').onclick = openDiagnosticV1153;
+    document.getElementById('fbStorageV1154').onclick = ()=>storageMaintenanceV1154(false);
+    document.getElementById('fbRollbackV1154').onclick = ()=>storageMaintenanceV1154(true);
     document.getElementById('fbLogout').onclick = async () => {
       // On lance une tentative immédiate, mais on ne bloque jamais longtemps
       // la déconnexion : le lot reste persistant pour ce compte si nécessaire.
@@ -11571,6 +11721,7 @@ initApp();
   // Appelé dès que l'utilisateur Firebase change.
   function resetFirebaseAccountSessionV1125(){
     diagStopV1153();
+    clearTimeout(storageReadTimerV1154);storageReadSeqV1154++;storageLayoutSeenV1154=false;window.SUIVI_OF_SPLIT_V1154=false;
     authSessionGenerationV1125 += 1;
     if(releaseTabV1149){releaseTabV1149();releaseTabV1149=null;}
     baselineV1149=null; conflictV1149=''; updateV1149=''; tabBlockedV1149=false; restoringV1149=false;
@@ -11611,10 +11762,10 @@ initApp();
   window.readServerBasesV1148 = async function () {
     if (!currentUser || !db) throw new Error('Connexion Firebase requise.');
     const uid = currentUser.uid, generation = authSessionGenerationV1125;
-    const snapshot = await db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_DOC_ID).get({source:'server'});
+    const bundle = await storageReadServerV1154();
     if (generation !== authSessionGenerationV1125 || currentUser?.uid !== uid) throw new Error('Session changée.');
-    if (!snapshot.exists) return {basesExcel:{}, state:{}};
-    return snapshot.data();
+    if (!bundle.mainPayload) return {basesExcel:{}, state:{}};
+    return bundle.mainPayload;
   };
   let observedBaseRevisionsV1148 = null;
   function showBaseRefreshV1148(brands) {
@@ -11667,51 +11818,40 @@ initApp();
     const reference = db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_DOC_ID);
     const progressReference = db.collection(FIREBASE_DOC_COLLECTION).doc(FIREBASE_PROGRESS_DOC_ID_V1139);
 
-    unsubscribeSnapshot = reference.onSnapshot({includeMetadataChanges:true}, snapshot => {
-      if(generation !== authSessionGenerationV1125) return;
-      if(!currentUser || currentUser.uid !== userUid) return;
-      if(snapshot.metadata.hasPendingWrites || snapshot.metadata.fromCache) return;
-      diagLastReadV1153=new Date().toISOString();
-
-      if(snapshot.exists){
-        lastMainPayloadV1139 = snapshot.data();
-        observeBaseChangesV1148(lastMainPayloadV1139);
-        if(Number(lastMainPayloadV1139.version)>11.53) { updateV1149='V'+Number(lastMainPayloadV1139.version).toFixed(2); saveGateV1149(); }
-        const legacy = lastMainPayloadV1139?.state?.progressEventsV6;
-        if(Array.isArray(legacy) && legacy.length){
-          remoteProgressEventsV1139 = mergedProgressEventsV1139(legacy, remoteProgressEventsV1139, []);
+    const refresh = () => {
+      clearTimeout(storageReadTimerV1154);
+      storageReadTimerV1154=setTimeout(async()=>{
+        const seq=++storageReadSeqV1154;
+        if(generation!==authSessionGenerationV1125||currentUser?.uid!==userUid)return;
+        try{
+          const bundle=await storageReadServerV1154();
+          if(seq!==storageReadSeqV1154||generation!==authSessionGenerationV1125||currentUser?.uid!==userUid)return;
+          if(bundle.control?.mode==='rollback'){updateV1149='V11.53 — retour stockage';saveGateV1149();return;}
+          if(Number(bundle.root?.version)>11.54){updateV1149='V'+Number(bundle.root.version).toFixed(2);saveGateV1149();return;}
+          if(bundle.root?.layoutV1154)storageLayoutSeenV1154=true;
+          window.SUIVI_OF_SPLIT_V1154=!!bundle.root?.layoutV1154;
+          diagLastReadV1153=new Date().toISOString();
+          if(bundle.mainPayload){
+            lastMainPayloadV1139=bundle.mainPayload;
+            progressEpochV1149=bundle.progressPayload?.restoreEpochV1149??null;
+            remoteProgressEventsV1139=bundle.progressPayload?.progressEventsV6||[];
+            observeBaseChangesV1148(lastMainPayloadV1139);
+            applyRemotePayload(lastMainPayloadV1139);
+            if(!bundle.root?.layoutV1154)scheduleLegacyProgressSplitV1139(lastMainPayloadV1139);
+          }else{
+            lastMainPayloadV1139=null;baselineV1149=productionBaselineV1149(state);saveGateV1149();
+            setStatus('Aucune donnée Firebase : restauration ou création possible','');
+          }
+        }catch(error){
+          if(seq!==storageReadSeqV1154||generation!==authSessionGenerationV1125||currentUser?.uid!==userUid)return;
+          diagErrorV1153('stockage',error);baselineV1149=null;saveGateV1149('Lecture serveur incomplète. Aucune action autorisée. Actualise ou contacte Olivier.');setStatus('Erreur lecture stockage Firebase','bad');console.error(error);
         }
-        applyRemotePayload(lastMainPayloadV1139);
-        scheduleLegacyProgressSplitV1139(lastMainPayloadV1139);
-      }else{
-        lastMainPayloadV1139 = null;
-        baselineV1149 = productionBaselineV1149(state); saveGateV1149();
-        setStatus('Aucune donnée Firebase : restauration ou création possible', '');
-      }
-    }, error => {
-      if(generation !== authSessionGenerationV1125) return;
-      console.error(error);
-      diagErrorV1153('lecture',error);
-      setStatus('Erreur lecture Firebase', 'bad');
-      alert('Erreur lecture Firebase : ' + error.message);
-    });
+      },80);
+    };
+    const onError=error=>{if(generation!==authSessionGenerationV1125)return;diagErrorV1153('lecture',error);baselineV1149=null;saveGateV1149('Lecture Firebase impossible. Actualise ou contacte Olivier.');setStatus('Erreur lecture Firebase','bad');};
+    unsubscribeSnapshot=reference.onSnapshot({includeMetadataChanges:true},snap=>{if(!snap.metadata.hasPendingWrites&&!snap.metadata.fromCache)refresh();},onError);
+    unsubscribeProgressSnapshotV1139=progressReference.onSnapshot({includeMetadataChanges:true},snap=>{if(!snap.metadata.hasPendingWrites&&!snap.metadata.fromCache)refresh();},onError);
 
-    unsubscribeProgressSnapshotV1139 = progressReference.onSnapshot(snapshot => {
-      if(generation !== authSessionGenerationV1125) return;
-      if(!currentUser || currentUser.uid !== userUid) return;
-
-      progressEpochV1149 = snapshot.exists ? (snapshot.data()?.restoreEpochV1149 ?? null) : null;
-      remoteProgressEventsV1139 = snapshot.exists && Array.isArray(snapshot.data()?.progressEventsV6)
-        ? snapshot.data().progressEventsV6
-        : [];
-
-      if(lastMainPayloadV1139) applyRemotePayload(lastMainPayloadV1139);
-    }, error => {
-      if(generation !== authSessionGenerationV1125) return;
-      diagErrorV1153('historique',error);
-      console.error('Erreur lecture historique graphique Firebase :', error);
-      setStatus('Firebase connecté • historique graphique à vérifier', '');
-    });
   }
 
 
@@ -11853,7 +11993,7 @@ initApp();
   async function checkSiteVersionV1149(){
     if(!currentUser || location.protocol==='file:') return;
     try {const response=await fetch(new URL('elitt-version.json',location.href),{cache:'no-store'}); if(!response.ok)return;
-      const manifest=await response.json(); if(Number(manifest.version)>11.53){updateV1149='V'+Number(manifest.version).toFixed(2);saveGateV1149();}
+      const manifest=await response.json(); if(Number(manifest.version)>11.54){updateV1149='V'+Number(manifest.version).toFixed(2);saveGateV1149();}
     }catch(e){} // Firebase reste la seconde source de version.
   }
   setInterval(checkSiteVersionV1149,120000);
