@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.54 Optimisation Firebase</title>
+<title>ELITT - Suivi OF - V11.55 Menu administration simplifié</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -5168,7 +5168,7 @@ function buildPublicVinPayloadV116(vehicle, estimatedEnd) {
   });
   return {
     publicVersion: 1,
-    siteVersion: 11.54,
+    siteVersion: 11.55,
     publicId: vehicle.publicIdV116 || '',
     vin: String(vehicle.vin || ''),
     phases,
@@ -5266,7 +5266,7 @@ function buildPublicGlobalPayloadV117(estimates = {}) {
     });
   return {
     publicVersion: 2,
-    siteVersion: 11.54,
+    siteVersion: 11.55,
     vehicles,
     inProgressTotal: vehicles.reduce((sum, vehicle) => sum + (Number(vehicle.inProgressCount) || 0), 0),
     updatedAt: new Date().toISOString()
@@ -10654,7 +10654,7 @@ initApp();
     if(Date.now()-session.attempt<60000)return;
     session.attempt=Date.now();diagBusyV1153=true;
     const latest=diagErrorsV1153.at(-1);
-    const doc={uid:user.uid,email:user.email||'',version:11.54,session:session.id,
+    const doc={uid:user.uid,email:user.email||'',version:11.55,session:session.id,
       lastSeen:firebase.firestore.FieldValue.serverTimestamp(),pending:diagPendingV1153(),
       status:conflictV1149?'conflit':updateV1149?'mise_a_jour':tabBlockedV1149?'onglet_bloque':diagStatusV1153,
       lastSave:diagLastSaveV1153||'',lastError:latest?latest.kind+': '+latest.code:'',
@@ -10838,7 +10838,7 @@ initApp();
     document.getElementById('adminGearV1151')?.removeAttribute('open');
     document.getElementById('diagOverlayV1153')?.remove();
     const root=document.createElement('div');root.id='diagOverlayV1153';root.className='diagOverlayV1153';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Diagnostic ELITT');
-    root.innerHTML='<section class="diagDialogV1153"><div class="diagHeaderV1153"><div><h2 style="margin:0">DIAGNOSTIC ELITT — V11.54</h2><p>Surveillance indépendante des données de production</p></div><div class="toolbar"><button class="alt" id="diagRefreshV1153">Lancer le diagnostic</button><button class="alt" id="diagCloseV1153">Fermer</button></div></div><div id="diagBodyV1153" aria-live="polite"></div></section>';
+    root.innerHTML='<section class="diagDialogV1153"><div class="diagHeaderV1153"><div><h2 style="margin:0">DIAGNOSTIC ELITT — V11.55</h2><p>Surveillance indépendante des données de production</p></div><div class="toolbar"><button class="alt" id="diagRefreshV1153">Lancer le diagnostic</button><button class="alt" id="diagCloseV1153">Fermer</button></div></div><div id="diagBodyV1153" aria-live="polite"></div></section>';
     document.body.appendChild(root);root.querySelector('#diagCloseV1153').onclick=()=>{diagReportRunV1153++;root.remove();};root.querySelector('#diagRefreshV1153').onclick=()=>runDiagnosticV1153(root);runDiagnosticV1153(root);
   }
   async function runDiagnosticV1153(root){
@@ -10861,7 +10861,7 @@ initApp();
       const rows=sessions?sessions.docs.map(d=>({...d.data(),id:d.id})):[];
       const recent=rows.filter(r=>diagAgeV1153(r.lastSeen?.toMillis?.(),now)==='signal récent');
       const recentPending=recent.filter(r=>r.pending>0).length;
-      const old=recent.filter(r=>Number(r.version)<Math.max(11.54,Number(data?.version)||0)).length;
+      const old=recent.filter(r=>Number(r.version)<Math.max(11.55,Number(data?.version)||0)).length;
       const metric=(label,value)=>`<div class="card"><div class="muted">${e(label)}</div><div class="kpi">${e(value)}</div></div>`;
       const sizes=[[main,'suivi_of/donnees_principales','Données principales'],[progress,'suivi_of/progress_events_v1139','Index historique graphique'],[qr,'public_vins/global_dashboard_v117','QR global']];
       const shardSizes=bundle?[...bundle.docs].map(([id,d])=>({id,d,size:diagDocSizeV1153(STORAGE_COLLECTION_V1154+'/'+id,d)})).sort((a,b)=>b.size-a.size):[];
@@ -10871,9 +10871,9 @@ initApp();
       const bases=data?diagBaseRowsV1153(data,state.customTemplates,state.partsCatalogV8):[];
       const table=(headers,trs)=>`<div class="diagTableV1153"><table><thead><tr>${headers.map(h=>'<th>'+e(h)+'</th>').join('')}</tr></thead><tbody>${trs}</tbody></table></div>`;
       const baseHtml=bases.length?table(['Marque','Version Excel','OF','Pièces','Contenu local / serveur','Compteurs import','SHA fichier','Import'],bases.map(b=>`<tr><td>${e(b.brand)}</td><td>${e(b.version)}</td><td>${b.ofs}</td><td>${b.parts}</td><td>${b.same?'IDENTIQUE':'DIFFÉRENT'}</td><td>${b.countOK?'Pas d’écart détecté':'ÉCART'}</td><td>${b.hash?'Présent':'Absent'}</td><td>${e(diagDateV1153(b.imported))}</td></tr>`).join('')):'Lecture serveur impossible ou données absentes.';
-      const sessionHtml=sessions?table(['Compte','Session','Version','Dernier signal','État','Attente','Dernière sauvegarde','Dernière erreur'],rows.map(r=>`<tr><td>${e(r.email)}</td><td>${e(String(r.session||'').slice(0,8))}${r.id===diagSessionV1153?.key?' (ici)':''}</td><td>V${e(Number(r.version).toFixed(2))}${Number(r.version)<Math.max(11.54,Number(data?.version)||0)?' — À ACTUALISER':''}</td><td>${e(diagDateV1153(r.lastSeen?.toMillis?.()))}</td><td>${e(diagAgeV1153(r.lastSeen?.toMillis?.(),now))} / ${e(r.status)}</td><td>${e(r.pending)}</td><td>${e(diagDateV1153(r.lastSave))}</td><td>${e(r.lastError||'—')}</td></tr>`).join('')||'<tr><td colspan="8">Aucun signal reçu.</td></tr>'):`<p style="color:#fbbf24">Télémétrie inaccessible : ${e(reads[2].reason?.code||reads[2].reason?.message||'erreur')}. Vérifier les règles V11.54.</p>`;
+      const sessionHtml=sessions?table(['Compte','Session','Version','Dernier signal','État','Attente','Dernière sauvegarde','Dernière erreur'],rows.map(r=>`<tr><td>${e(r.email)}</td><td>${e(String(r.session||'').slice(0,8))}${r.id===diagSessionV1153?.key?' (ici)':''}</td><td>V${e(Number(r.version).toFixed(2))}${Number(r.version)<Math.max(11.55,Number(data?.version)||0)?' — À ACTUALISER':''}</td><td>${e(diagDateV1153(r.lastSeen?.toMillis?.()))}</td><td>${e(diagAgeV1153(r.lastSeen?.toMillis?.(),now))} / ${e(r.status)}</td><td>${e(r.pending)}</td><td>${e(diagDateV1153(r.lastSave))}</td><td>${e(r.lastError||'—')}</td></tr>`).join('')||'<tr><td colspan="8">Aucun signal reçu.</td></tr>'):`<p style="color:#fbbf24">Télémétrie inaccessible : ${e(reads[2].reason?.code||reads[2].reason?.message||'erreur')}. Vérifier les règles V11.54.</p>`;
       const epochOK=data&&progress?.exists?(data.state?.restoreEpochV1146||'')===(progress.data()?.restoreEpochV1149||''):null;
-      body.innerHTML=`<p class="muted">Contrôle effectué le ${e(diagDateV1153(now))}. Aucune écriture métier déclenchée.</p><div class="diagMetricsV1153">${metric('Lecture Firebase',main?'Serveur OK':'Échec')}${metric('Sessions signal récent',sessions?recent.length:'?')}${metric('Sessions avec attente',sessions?recentPending:'?')}${metric('Versions à actualiser',sessions?old:'?')}${metric('Attente de ce poste',diagPendingV1153())}${metric('Version données Firebase',data?.version?'V'+Number(data.version).toFixed(2):'?')}</div><div class="card"><h3>ÉTAT DU POSTE ACTUEL</h3><p>Dernière lecture confirmée : ${e(diagDateV1153(diagLastReadV1153))} · Dernière sauvegarde confirmée de cette session : ${e(diagDateV1153(diagLastSaveV1153))}</p><p>Dernière écriture indiquée dans le document : ${e(diagDateV1153(data?.updatedAt))} (heure du poste émetteur).</p><p>Génération restauration / historique : ${epochOK===null?'Non vérifiable':epochOK?'COHÉRENTE':'DIFFÉRENTE — À CONTRÔLER'}</p><p>QR global : ${qr?.exists?'Présent':qr?'Absent':'Lecture impossible'}. Télémétrie locale : ${diagSessionV1153?.reported?'signal confirmé':e(diagSessionV1153?.telemetryError||'en attente du premier signal')}.</p></div><div class="card"><h3>SESSIONS ET POSTES</h3><p class="muted">Signal toutes les 3 min. Récent = moins de 10 min. Un poste hors ligne ou suspendu ne peut pas transmettre ses attentes ; les versions antérieures à V11.54 sont invisibles. Identifiant de session, pas identifiant matériel. Maximum 200 derniers signaux${rows.length===200?' — limite atteinte':''}.</p>${sessionHtml}</div><div class="card"><h3>INTÉGRITÉ DES BASES OF</h3>${baseHtml}<p class="muted">Comparaison du contenu de ce poste au serveur ; la SHA-256 est l’empreinte du fichier importé, pas une preuve indépendante de l’intégrité du contenu actuel.</p></div><div class="card"><h3>TAILLE DES DOCUMENTS FIREBASE</h3><p>${storageSummary}</p>${sizesHtml}<p class="muted">Estimation selon les types de champs, hors index ; limite 1 Mio par document. Les QR individuels ne sont pas mesurés.</p></div><div class="card"><h3>ERREURS LOCALES DEPUIS LA CONNEXION</h3>${diagErrorsV1153.length?table(['Date','Type','Code'],diagErrorsV1153.slice().reverse().map(x=>`<tr><td>${e(diagDateV1153(x.at))}</td><td>${e(x.kind)}</td><td>${e(x.code)}</td></tr>`).join('')):'<p>Aucune erreur capturée dans cette session.</p>'}<p class="muted">30 dernières erreurs capturées ; aucun journal exhaustif ni données métier transmis.</p></div>`;
+      body.innerHTML=`<p class="muted">Contrôle effectué le ${e(diagDateV1153(now))}. Aucune écriture métier déclenchée.</p><div class="diagMetricsV1153">${metric('Lecture Firebase',main?'Serveur OK':'Échec')}${metric('Sessions signal récent',sessions?recent.length:'?')}${metric('Sessions avec attente',sessions?recentPending:'?')}${metric('Versions à actualiser',sessions?old:'?')}${metric('Attente de ce poste',diagPendingV1153())}${metric('Version données Firebase',data?.version?'V'+Number(data.version).toFixed(2):'?')}</div><div class="card"><h3>ÉTAT DU POSTE ACTUEL</h3><p>Dernière lecture confirmée : ${e(diagDateV1153(diagLastReadV1153))} · Dernière sauvegarde confirmée de cette session : ${e(diagDateV1153(diagLastSaveV1153))}</p><p>Dernière écriture indiquée dans le document : ${e(diagDateV1153(data?.updatedAt))} (heure du poste émetteur).</p><p>Génération restauration / historique : ${epochOK===null?'Non vérifiable':epochOK?'COHÉRENTE':'DIFFÉRENTE — À CONTRÔLER'}</p><p>QR global : ${qr?.exists?'Présent':qr?'Absent':'Lecture impossible'}. Télémétrie locale : ${diagSessionV1153?.reported?'signal confirmé':e(diagSessionV1153?.telemetryError||'en attente du premier signal')}.</p></div><div class="card"><h3>SESSIONS ET POSTES</h3><p class="muted">Signal toutes les 3 min. Récent = moins de 10 min. Un poste hors ligne ou suspendu ne peut pas transmettre ses attentes ; les versions antérieures à V11.53 sont invisibles. Identifiant de session, pas identifiant matériel. Maximum 200 derniers signaux${rows.length===200?' — limite atteinte':''}.</p>${sessionHtml}</div><div class="card"><h3>INTÉGRITÉ DES BASES OF</h3>${baseHtml}<p class="muted">Comparaison du contenu de ce poste au serveur ; la SHA-256 est l’empreinte du fichier importé, pas une preuve indépendante de l’intégrité du contenu actuel.</p></div><div class="card"><h3>TAILLE DES DOCUMENTS FIREBASE</h3><p>${storageSummary}</p>${sizesHtml}<p class="muted">Estimation selon les types de champs, hors index ; limite 1 Mio par document. Les QR individuels ne sont pas mesurés.</p></div><div class="card"><h3>ERREURS LOCALES DEPUIS LA CONNEXION</h3>${diagErrorsV1153.length?table(['Date','Type','Code'],diagErrorsV1153.slice().reverse().map(x=>`<tr><td>${e(diagDateV1153(x.at))}</td><td>${e(x.kind)}</td><td>${e(x.code)}</td></tr>`).join('')):'<p>Aucune erreur capturée dans cette session.</p>'}<p class="muted">30 dernières erreurs capturées ; aucun journal exhaustif ni données métier transmis.</p></div>`;
     }catch(err){if(run===diagReportRunV1153&&root.isConnected)body.textContent='Diagnostic impossible : '+String(err?.message||err);}
     finally{if(run===diagReportRunV1153&&root.isConnected)button.disabled=false;}
   }
@@ -11542,7 +11542,7 @@ initApp();
     bar.innerHTML = `
       <div class="fbStatus">
         <span id="fbDot" class="fbDot"></span>
-        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.54</span>
+        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.55</span>
         <span class="connectedPersonBadgeV1116" id="fbConnectedPersonV1116" style="display:none">👤 <strong></strong></span>
         <span class="adminRoleBadgeV1117" id="adminRoleBadgeV1117" style="display:none">👑 ADMIN</span>
       </div>
@@ -11570,8 +11570,6 @@ initApp();
             <button type="button" class="warn" id="fbRestoreData">Restaurer données</button>
              <div class="adminGearHeadingV1151">SURVEILLANCE</div>
              <button type="button" class="alt" id="fbDiagnosticV1153">◉ Diagnostic du site</button>
-              <button type="button" class="warn" id="fbStorageV1154">Activer stockage fractionné</button>
-              <button type="button" class="alt" id="fbRollbackV1154">Retour stockage V11.53</button>
           </div>
         </details>
         <button class="small bad" id="fbLogout">Déconnexion</button>
@@ -11596,8 +11594,6 @@ initApp();
     document.getElementById('fbBackupData').onclick = () => backupAllV37();
     document.getElementById('fbRestoreData').onclick = () => restoreAllV37();
     document.getElementById('fbDiagnosticV1153').onclick = openDiagnosticV1153;
-    document.getElementById('fbStorageV1154').onclick = ()=>storageMaintenanceV1154(false);
-    document.getElementById('fbRollbackV1154').onclick = ()=>storageMaintenanceV1154(true);
     document.getElementById('fbLogout').onclick = async () => {
       // On lance une tentative immédiate, mais on ne bloque jamais longtemps
       // la déconnexion : le lot reste persistant pour ce compte si nécessaire.
@@ -11993,7 +11989,7 @@ initApp();
   async function checkSiteVersionV1149(){
     if(!currentUser || location.protocol==='file:') return;
     try {const response=await fetch(new URL('elitt-version.json',location.href),{cache:'no-store'}); if(!response.ok)return;
-      const manifest=await response.json(); if(Number(manifest.version)>11.54){updateV1149='V'+Number(manifest.version).toFixed(2);saveGateV1149();}
+      const manifest=await response.json(); if(Number(manifest.version)>11.55){updateV1149='V'+Number(manifest.version).toFixed(2);saveGateV1149();}
     }catch(e){} // Firebase reste la seconde source de version.
   }
   setInterval(checkSiteVersionV1149,120000);
