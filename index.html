@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.51 Administration</title>
+<title>ELITT - Suivi OF - V11.52 Contrôle des bases Excel</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -2055,6 +2055,11 @@ main>header.workshopHeaderV1135{
 .dashActionsV1134{align-items:flex-start}
 @media(max-width:600px){.adminGearGlobalV1151>summary span{display:none}.adminGearGlobalV1151>summary{font-size:19px;min-width:38px}.adminGearGlobalV1151>.adminGearPanelV1151{position:fixed;top:65px;right:12px;max-height:calc(100dvh - 85px)}}
 
+
+/* V11.52 — aperçu d'import isolé, sans écriture avant confirmation. */
+.excelPreviewV1152{position:fixed;inset:0;z-index:19000;background:#030a16dd;display:grid;place-items:center;padding:16px}
+.excelDialogV1152{width:min(980px,100%);max-height:94vh;max-height:94dvh;background:#0d1f38;border:1px solid #385579;border-radius:18px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;box-shadow:0 20px 70px #0009}
+.excelHeadV1152,.excelFootV1152{padding:16px 20px;background:#102440}.excelHeadV1152 h2{margin:0 0 8px;font-size:20px}.excelBodyV1152{overflow:auto;padding:16px;display:grid;gap:12px}.excelBodyV1152 h3,.excelBodyV1152 h4{margin:0 0 10px}.excelBodyV1152 h4{margin-top:16px}.excelCountsV1152{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.excelCountsV1152 span{background:#18375f;border:1px solid #385579;border-radius:8px;padding:7px 10px;font-weight:800;font-size:12px}.excelIssueV1152{padding:12px;margin-top:12px;border-radius:10px;overflow-wrap:anywhere}.excelIssueV1152.error{background:#421c2b;color:#fecaca}.excelIssueV1152.warning{background:#473510;color:#fde68a}.excelBodyV1152 ul{padding-left:22px;margin:8px 0;overflow-wrap:anywhere}.excelBodyV1152 li{margin:5px 0}.excelBodyV1152 details{padding:8px;border-bottom:1px solid #284262}.excelBodyV1152 summary{cursor:pointer;font-weight:700}.excelFootV1152{display:grid;gap:10px}.excelFootV1152 button:disabled{opacity:.45;cursor:not-allowed}.excelFootV1152 .actions{justify-content:flex-end}.excelFootV1152 .checkrow{font-size:13px}.excelFootV1152 .checkrow input{flex-shrink:0}@media(max-width:600px){.excelPreviewV1152{padding:6px}.excelHeadV1152,.excelFootV1152,.excelBodyV1152{padding:10px}.excelHeadV1152 h2{font-size:16px}}
 </style>
 </head>
 <body><div class="app"><aside><div class="brand"><img class="logo" src="logo_elitt.png" alt="Elitt"></div><nav id="nav"></nav></aside><main><header><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="mainHeaderActions"><div class="headerGroup"><button class="alt" onclick="openGlobalTrackingQRV117()">▦ QR Suivi global</button></div></div></header><section id="view"></section></main></div>
@@ -3389,6 +3394,7 @@ function queuePersistentSaveV1126() {
     updatedAt: now,
     baselineV1149: previous ? (previous.baselineV1149 || null) : baselineV1149,
     receiptV1149: uid()+'-'+Math.random().toString(36).slice(2),
+    importGuardV1152: pendingImportGuardV1152 || previous?.importGuardV1152 || null,
     payload: {
       state: JSON.parse(JSON.stringify(sharedStateV1120(state))),
       basesExcel: JSON.parse(JSON.stringify(persistentBasesSnapshotV1126()))
@@ -3453,7 +3459,8 @@ async function flushPersistentSaveV1126() {
           persistentOwner: owner,
           persistentVersion: sendingVersion,
           baselineV1149: record.baselineV1149 || null,
-          receiptV1149: record.receiptV1149 || ''
+          receiptV1149: record.receiptV1149 || '',
+          importGuardV1152: record.importGuardV1152 || null
         }
       );
 
@@ -5158,7 +5165,7 @@ function buildPublicVinPayloadV116(vehicle, estimatedEnd) {
   });
   return {
     publicVersion: 1,
-    siteVersion: 11.51,
+    siteVersion: 11.52,
     publicId: vehicle.publicIdV116 || '',
     vin: String(vehicle.vin || ''),
     phases,
@@ -5256,7 +5263,7 @@ function buildPublicGlobalPayloadV117(estimates = {}) {
     });
   return {
     publicVersion: 2,
-    siteVersion: 11.51,
+    siteVersion: 11.52,
     vehicles,
     inProgressTotal: vehicles.reduce((sum, vehicle) => sum + (Number(vehicle.inProgressCount) || 0), 0),
     updatedAt: new Date().toISOString()
@@ -9080,7 +9087,7 @@ async function loadWorkbookV1130(file) {
 
 function readOFsFromWorkbookV1130(workbook) {
   if (!workbook?.SheetNames?.length) return [];
-  const sheet = workbook.Sheets[workbook.SheetNames[0]];
+  const sheet = workbook.Sheets[ofSheetV1152(workbook)];
   const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
 
   return rows.map((row, index) => {
@@ -9153,25 +9160,169 @@ function excelVersionLabelV1147(brand) {
   const date = info.importedAt ? new Date(info.importedAt).toLocaleString('fr-FR') : 'Non renseignée';
   return `<div style="margin:8px 0"><b>${escHtml(brand.toUpperCase())} — ${escHtml(info.version || 'VERSION INCONNUE')}</b><div class="muted">Import : ${escHtml(date)} • Fichier : ${escHtml(info.fileName || 'Non renseigné')} • ${templateForBrand(brand).length} OF / ${(state.partsCatalogV8?.[brand] || []).length} lignes pièces</div></div>`;
 }
-async function importBrandFile(brand, file) {
-  const workbook = await loadWorkbookV1130(file);
-  const ofs = readOFsFromWorkbookV1130(workbook);
-  const parts = readPartsFromWorkbookV1130(workbook);
-  if (!ofs.length) throw new Error('Aucun OF trouvé dans ' + file.name);
-  const sheetName = workbook.SheetNames.find(n => cleanKey(n) === cleanKey('VERSION'));
-  let version = '';
-  if (sheetName) {
-    const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {header:1, defval:''});
-    const field = key => String(rows.find(r => cleanKey(r[0]) === cleanKey(key))?.[1] || '').trim();
-    version = field('VERSION').toUpperCase();
-    const declaredBrand = field('MARQUE');
-    if (declaredBrand && declaredBrand.toUpperCase() !== brand.toUpperCase()) throw new Error('Marque incorrecte : ' + file.name);
-    if (version && excelVersionCompareV1147(version,version) === null) throw new Error('Version invalide dans ' + file.name + ' (format V1.00)');
+// V11.52 — contrôle non destructif avant import, comparaison avec Firebase.
+const excelColumnsV1152 = {
+  order:['Ordre','Order'], name:['Nom','N°OF','N OF','OF','N°DESSIN','N DESSIN'],
+  desc:['Description','Desc'], time:['Temps X1','Temps','Temps unitaire','Temps X 1'],
+  quantity:['Quantité','Quantite','Qté','Qte','Qty'], category:['Filtre','Catégorie','Categorie','Phase'],
+  option:['Options','Option'], rule:['Règle option','Regle option','Règle','Regle'], active:['Actif','Active','Enabled']
+};
+const partColumnsV1152 = {
+  of:['OF','Nom OF','N°OF','N OF'],ref:['Référence pièce','Reference piece','Référence','Reference','Ref','Code pièce','Code piece'],
+  name:['Désignation','Designation','Pièce','Piece','Nom pièce','Nom piece'],
+  quantity:['Quantité par OF','Quantite par OF','Quantité','Quantite','Qté','Qte','Qty'],comment:['Commentaire','Comment','Note']
+};
+function ofSheetV1152(workbook) { return workbook.SheetNames.find(n=>cleanKey(n)==='of') || workbook.SheetNames[0]; }
+function strictNumberV1152(v) {
+  if(typeof v==='number') return Number.isFinite(v)?v:NaN;
+  const s=String(v??'').trim();
+  return /^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(s)?Number(s.replace(',','.')):NaN;
+}
+function excelNearOptionV1152(a,b) {
+  a=cleanKey(a);b=cleanKey(b);if(a===b||Math.min(a.length,b.length)<10||Math.abs(a.length-b.length)>1)return false;
+  if(a.length>b.length)[a,b]=[b,a];let i=0,j=0,d=0;
+  while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{if(++d>1)return false;j++;if(a.length===b.length)i++;}}
+  return d+(b.length-j)===1;
+}
+function checkWorkbookV1152(workbook,brand) {
+  const errors=[],warnings=[],add=(arr,msg)=>arr.push(msg), e=msg=>add(errors,msg),w=msg=>add(warnings,msg);
+  const sheets=workbook?.SheetNames||[];
+  if(!sheets.length)return {errors:['Classeur vide.'],warnings};
+  const ofSheet=ofSheetV1152(workbook),partSheet=sheets.find(n=>cleanKey(n)==='piecesof');
+  if(cleanKey(ofSheet)!=='of')w('Onglet OF absent : lecture du premier onglet « '+ofSheet+' ».');
+  function read(name,cols,required){
+    const sh=workbook.Sheets[name];if(!sh?.['!ref']){e(name+' : feuille vide.');return null;}
+    const range=XLSX.utils.decode_range(sh['!ref']);
+    if(range.e.r-range.s.r>20000||range.e.c-range.s.c>100){e(name+' : plage trop grande (maximum 20 001 lignes et 101 colonnes).');return null;}
+    const rows=XLSX.utils.sheet_to_json(sh,{header:1,defval:'',blankrows:true});
+    const header=rows[0]||[], keys=header.map(cleanKey), idx={};
+    for(const [field,aliases] of Object.entries(cols)){
+      const matches=keys.map((k,i)=>aliases.map(cleanKey).includes(k)?i:-1).filter(i=>i>=0);
+      if(matches.length>1)e(name+' : plusieurs colonnes correspondent à « '+aliases[0]+' ».');
+      if(!matches.length&&required.includes(field))e(name+' : colonne obligatoire manquante « '+aliases[0]+' ».');
+      if(!matches.length&&field==='quantity'&&cols===excelColumnsV1152)w(name+' : colonne Quantité absente (ancien format), toutes les quantités seront fixées à 1.');
+      idx[field]=matches[0];
+    }
+    let formulas=0;for(const [address,cell] of Object.entries(sh)){if(address[0]==='!'||!cell?.f)continue;const c=XLSX.utils.decode_cell(address);if(c.r>range.s.r&&Object.values(idx).includes(c.c-range.s.c)){formulas++;if(cell.v===undefined||cell.t==='e')e(name+' '+address+' : formule sans résultat exploitable.');}}
+    if(formulas)w(name+' : '+formulas+' formule(s), les valeurs enregistrées dans Excel seront importées.');
+    return rows.slice(1).map((row,i)=>({line:range.s.r+i+2, row, get:k=>idx[k]===undefined&&k==='quantity'&&cols===excelColumnsV1152?1:(row[idx[k]]??'')})).filter(x=>x.row.some(v=>String(v??'').trim()!==''));
   }
-  const previous = excelVersionInfoV1147(brand).version;
-  if (!version && !confirm(brand + ' : fichier sans version. Continuer ?')) throw new Error('Import annulé');
-  if (version && previous && excelVersionCompareV1147(version,previous) < 0 && !confirm(brand + ' : version ' + version + ' plus ancienne que ' + previous + '. Confirmer le remplacement ?')) throw new Error('Import annulé');
-  return {brand, ofs:ofs.length, parts:parts.length, ofRows:ofs, partRows:parts, versionInfo:{version, fileName:file.name}};
+  const rows=read(ofSheet,excelColumnsV1152,['order','name','desc','time','category']);
+  const refs=new Map(),orders=new Map(),options=new Set(),rules=[];let activeCount=0;
+  const key=v=>String(v??'').trim().toUpperCase();
+  for(const x of rows||[]){
+    const at=ofSheet+' L'+x.line+' : ',g=x.get,active=key(g('active'));
+    if(['NON','NO','FALSE','0','INACTIF','INACTIVE'].includes(active))continue;
+    if(active&&!['OUI','YES','TRUE','1','ACTIF','ACTIVE','ENABLED'].includes(active))w(at+'statut Actif non reconnu : '+active+'. Ligne considérée active.');
+    activeCount++;
+    const ref=key(g('name')),desc=String(g('desc')).trim(),order=strictNumberV1152(g('order')),time=strictNumberV1152(g('time')),qty=strictNumberV1152(g('quantity'));
+    if(!ref)e(at+'référence OF manquante.');else{if(!refs.has(ref))refs.set(ref,[]);refs.get(ref).push(x.line);}
+    if(!desc)e(at+'description manquante.');
+    if(!Number.isSafeInteger(order)||order<=0)e(at+'ordre entier positif requis.');else{if(!orders.has(order))orders.set(order,[]);orders.get(order).push(x.line);}
+    if(!Number.isFinite(time)||time<0)e(at+'temps unitaire invalide (nombre positif ou nul requis).');else if(time===0)w(at+'temps unitaire nul.');
+    if(!Number.isSafeInteger(qty)||qty<1)e(at+'quantité entière positive requise.');
+    const phase=normalizeCat(g('category'));if(!['Fabrication','Prémontage','Pose','Essais'].includes(phase))e(at+'phase inconnue : '+String(g('category')||'(vide)'));
+    const opt=key(g('option')),rule=key(g('rule'));
+    if(opt){if(opt.startsWith('OPTION '))options.add(opt);else if(!opt.includes('SUPPRIMER SI'))e(at+'option non reconnue (préfixe OPTION attendu) : '+opt);}
+    if(rule&&!rule.includes('SUPPRIMER SI'))e(at+'règle option non reconnue : '+rule);
+    for(const text of [rule,opt].filter(t=>t.includes('SUPPRIMER SI'))){const match=text.match(/^SUPPRIMER SI\s+(OPTION\s+.+)$/);if(match)rules.push([x.line,match[1].trim()]);else e(at+'règle de suppression invalide : '+text);}
+    if(rule&&opt.includes('SUPPRIMER SI'))e(at+'deux règles de suppression sur la même ligne.');
+  }
+  if(!activeCount)e('Aucun OF actif à importer.');
+  for(const [ref,lines] of refs)if(lines.length>1)w('Référence OF répétée '+ref+' (lignes '+lines.join(', ')+'). Peut être volontaire : vérifier les descriptions et le regroupement.');
+  for(const [order,lines] of orders)if(lines.length>1)w('Ordre '+order+' répété (lignes '+lines.join(', ')+').');
+  const opts=[...options];if(opts.length>200)e('Plus de 200 options distinctes : vérifier les intitulés avant import.');else for(let i=0;i<opts.length;i++)for(let j=i+1;j<opts.length;j++)if(excelNearOptionV1152(opts[i],opts[j])||cleanKey(opts[i])===cleanKey(opts[j]))w('Options proches : '+opts[i]+' / '+opts[j]+' — elles seront traitées séparément.');
+  for(const [line,opt] of rules)if(!options.has(opt))w(ofSheet+' L'+line+' : règle visant une option absente : '+opt+'.');
+  let partCount=0;const partKeys=new Set();
+  if(!partSheet)w('Onglet PIECES_OF absent : aucun catalogue ne sera importé.');
+  else for(const x of read(partSheet,partColumnsV1152,['of','ref','name','quantity'])||[]){
+    const g=x.get,at=partSheet+' L'+x.line+' : ',of=key(g('of')),ref=key(g('ref')),name=key(g('name')),qty=strictNumberV1152(g('quantity'));
+    partCount++;
+    if(!of||(!ref&&!name))e(at+'OF et référence ou désignation de pièce obligatoires.');
+    if(!Number.isSafeInteger(qty)||qty<1)e(at+'quantité entière positive requise.');
+    if(of&&!refs.has(of))w(at+'référence OF absente de la base : '+of+'.');
+    const k=JSON.stringify([of,ref,name]);if(partKeys.has(k))w(at+'pièce répétée pour cet OF.');partKeys.add(k);
+  }
+  if(!partCount)w('Catalogue de pièces vide.');
+  return {errors,warnings,activeCount,partCount};
+}
+// Comparaison multiensemble : aucune référence dupliquée n'est écrasée.
+function diffRowsV1152(before,after,kind='of'){
+  const fields=kind==='of'?['name','desc','order','time','quantity','category','option','removeIfOption']:['of','ref','name','quantity','comment'];
+  const project=r=>Object.fromEntries(fields.map(k=>[k,k==='quantity'?Number(r[k]??1):['order','time'].includes(k)?Number(r[k]??0):String(r[k]??'')]));
+  const key=r=>kind==='of'?r.name.trim().toUpperCase():JSON.stringify([r.of,r.ref||r.name].map(v=>v.trim().toUpperCase()));
+  const groups=new Map();for(const [list,side] of [[before,'old'],[after,'new']])for(const raw of list||[]){const r=project(raw);const k=key(r);if(!groups.has(k))groups.set(k,{old:[],new:[]});groups.get(k)[side].push(r);}
+  const added=[],removed=[],changed=[];let unchanged=0;
+  for(const {old,new:next} of groups.values()){
+    const remaining=[];for(const a of old){const at=next.findIndex(b=>canonicalBaseV1148(a)===canonicalBaseV1148(b));if(at>=0){next.splice(at,1);unchanged++;}else remaining.push(a);}
+    // Priorité au même descriptif, puis appariement des lignes restantes dans l'ordre.
+    const unpaired=[];for(const a of remaining){const at=next.findIndex(b=>kind==='of'?a.desc===b.desc:a.name===b.name);if(at>=0){const b=next.splice(at,1)[0];changed.push({before:a,after:b,fields:fields.filter(k=>a[k]!==b[k])});}else unpaired.push(a);}
+    while(unpaired.length&&next.length){const a=unpaired.shift(),b=next.shift();changed.push({before:a,after:b,fields:fields.filter(k=>a[k]!==b[k])});}
+    removed.push(...unpaired);added.push(...next);
+  }
+  return {added,removed,changed,unchanged};
+}
+function baselineImportV1152(payload,brands){return canonicalBaseV1148({epoch:payload.state?.restoreEpochV1146||'',brands:brands.map(b=>[b,baseRevisionV1148(payload.basesExcel||{},b),payload.basesExcel?.[b]||[],payload.state?.partsCatalogV8?.[b]||[]])});}
+function prepareImportReportV1152(result,baseline){
+  const brand=result.brand,prev=excelVersionInfoV1147(brand,baseline.basesExcel||{}).version||'',oldOF=baseline.basesExcel?.[brand]||[],oldParts=baseline.state?.partsCatalogV8?.[brand]||[];
+  const dif=diffRowsV1152(oldOF,result.ofRows||[]),parts=diffRowsV1152(oldParts,result.partRows||[],'part'),warn=[...result.warnings];
+  if(!result.versionInfo.version)warn.push('Version Excel absente : la base sera affichée comme VERSION INCONNUE.');
+  const cmp=excelVersionCompareV1147(result.versionInfo.version,prev);
+  if(cmp!==null&&cmp<0)warn.push('Retour à une version antérieure : '+prev+' → '+result.versionInfo.version+'.');
+  const hasChanges=dif.added.length+dif.removed.length+dif.changed.length+parts.added.length+parts.removed.length+parts.changed.length>0;
+  if(cmp===0&&hasChanges)warn.push('Même numéro de version, mais contenu différent : pense à augmenter la version Excel.');
+  if(oldParts.length&&!result.partRows.length)warn.push('ATTENTION : la validation supprimera les '+oldParts.length+' lignes de pièces actuellement enregistrées pour '+brand+'.');
+  if(dif.removed.length)warn.push(dif.removed.length+' OF seront retirés du modèle de base pour les futurs véhicules.');
+  return {...result,prev,dif,partDiff:parts,warnings:warn,oldCount:oldOF.length,oldPartCount:oldParts.length};
+}
+function previewImportV1152(reports){
+  return new Promise(resolve=>{
+    const root=document.createElement('div');root.id='excelPreviewV1152';root.className='excelPreviewV1152';
+    const err=reports.reduce((n,r)=>n+r.errors.length,0),warn=reports.reduce((n,r)=>n+r.warnings.length,0);
+    const esc=v=>escHtml(String(v??'')),list=(arr)=>arr.map(v=>'<li>'+esc(v)+'</li>').join('');
+    const labels={name:'Référence / désignation',desc:'Description',order:'Ordre',time:'Temps X1',quantity:'Quantité',category:'Phase',option:'Option',removeIfOption:'Règle option',of:'OF',ref:'Référence pièce',comment:'Commentaire'};
+    const rowLabel=(r,kind)=>kind==='of'?`${r.name} — ${r.desc} (ordre ${r.order}, ${r.category}, ${r.time} h × ${r.quantity}${r.option?', '+r.option:''}${r.removeIfOption?', supprimer si '+r.removeIfOption:''})`:`${r.of} — ${r.ref} ${r.name} (Qté ${r.quantity}${r.comment?', '+r.comment:''})`;
+    const diffHtml=(d,kind)=>`<div class="excelCountsV1152"><span>+ ${d.added.length} ajout(s)</span><span>− ${d.removed.length} retrait(s)</span><span>~ ${d.changed.length} modification(s)</span><span>${d.unchanged} inchangé(s)</span></div>${[['Ajouts',d.added.map(r=>rowLabel(r,kind))],['Retraits',d.removed.map(r=>rowLabel(r,kind))],['Modifications',d.changed.map(x=>rowLabel(x.after,kind)+' : '+x.fields.map(k=>`${labels[k]||k} : ${x.before[k]===''?'—':x.before[k]} → ${x.after[k]===''?'—':x.after[k]}`).join(' ; '))]].filter(x=>x[1].length).map(([title,items])=>`<details><summary>${title} (${items.length})</summary><ul>${list(items)}</ul></details>`).join('')}`;
+    root.innerHTML=`<section role="dialog" aria-modal="true" aria-label="Contrôle avant importation" class="excelDialogV1152"><div class="excelHeadV1152"><h2>CONTRÔLE AVANT IMPORTATION</h2><p>Comparaison avec les bases enregistrées dans Firebase. Aucune base n'a encore été modifiée.</p><div class="excelCountsV1152"><span style="color:${err?'#fecaca':'#86efac'}">${err} erreur(s) bloquante(s)</span><span style="color:#fde68a">${warn} avertissement(s)</span></div></div><div class="excelBodyV1152">${reports.map(r=>`<article class="card"><h3>${esc(r.brand.toUpperCase())} — ${esc(r.prev||'VERSION INCONNUE')} → ${esc(r.versionInfo.version||'VERSION INCONNUE')}</h3><div class="muted" style="overflow-wrap:anywhere">${esc(r.versionInfo.fileName)}${r.versionInfo.fileSha256V1152?'<br>SHA-256 : '+esc(r.versionInfo.fileSha256V1152):''}</div>${r.errors.length?`<div class="excelIssueV1152 error"><b>ERREURS BLOQUANTES</b><ul>${list(r.errors)}</ul></div>`:''}${r.warnings.length?`<div class="excelIssueV1152 warning"><b>AVERTISSEMENTS</b><ul>${list(r.warnings)}</ul></div>`:''}${r.errors.length?'<p>Comparaison indisponible : corrige le fichier avant de continuer.</p>':`<h4>ORDRES DE FABRICATION : ${r.oldCount} → ${r.ofRows.length}</h4>${diffHtml(r.dif,'of')}<h4>CATALOGUE DE PIÈCES : ${r.oldPartCount} → ${r.partRows.length}</h4>${diffHtml(r.partDiff,'part')}`}</article>`).join('')}</div><div class="excelFootV1152">${!err&&warn?'<label class="checkrow"><input type="checkbox" id="excelAckV1152"> J’ai vérifié les avertissements et j’accepte les remplacements indiqués.</label>':''}<div class="actions wrap"><button class="alt" id="excelCancelV1152">${err?'Fermer / corriger':'Annuler'}</button>${err?'':`<button class="good" id="excelConfirmV1152" ${warn?'disabled':''}>Confirmer l’importation</button>`}</div></div></section>`;
+    document.body.appendChild(root);
+    const cancel=root.querySelector('#excelCancelV1152'),ok=root.querySelector('#excelConfirmV1152'),ack=root.querySelector('#excelAckV1152');
+    const finish=value=>{document.removeEventListener('keydown',keyDown,true);root.remove();resolve(value);};
+    const keyDown=event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();finish(false);}else if(event.key==='Tab'){const nodes=[...root.querySelectorAll('button:not(:disabled),input,summary')];if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}};
+    document.addEventListener('keydown',keyDown,true);cancel.onclick=()=>finish(false);if(ok)ok.onclick=()=>finish(!warn||!!ack?.checked);if(ack)ack.onchange=()=>{ok.disabled=!ack.checked;};cancel.focus();
+  });
+}
+
+async function importBrandFile(brand,file) {
+  if(!file || file.size>10*1024*1024)throw new Error('Fichier absent ou supérieur à 10 Mio.');
+  await ensureSheetJSV1130();
+  const data=await file.arrayBuffer();
+  const workbook=XLSX.read(data,{type:'array'});
+  const report=checkWorkbookV1152(workbook,brand);
+  let version='',declaredBrand='';
+  const sheetName=workbook.SheetNames.find(n=>cleanKey(n)==='version');
+  if(sheetName){
+    const sh=workbook.Sheets[sheetName],range=sh['!ref']?XLSX.utils.decode_range(sh['!ref']):null;
+    if(!range||range.e.r-range.s.r>100||range.e.c-range.s.c>20)report.errors.push('Onglet VERSION vide ou de taille invalide.');
+    else{
+      const rows=XLSX.utils.sheet_to_json(sh,{header:1,defval:''});
+      const field=key=>{const hits=rows.filter(r=>cleanKey(r[0])===cleanKey(key));if(hits.length>1)report.errors.push('Onglet VERSION : champ '+key+' répété.');return String(hits[0]?.[1]??'').trim();};
+      version=field('VERSION').toUpperCase();declaredBrand=field('MARQUE');
+      if(declaredBrand&&declaredBrand.toUpperCase()!==brand.toUpperCase())report.errors.push('Marque incorrecte : '+declaredBrand+' au lieu de '+brand+'.');
+      if(version&&excelVersionCompareV1147(version,version)===null)report.errors.push('Version invalide (format V1.00 attendu).');
+    }
+  }
+  if(!declaredBrand)report.warnings.push('Marque non renseignée dans VERSION : vérifier le fichier sélectionné.');
+  let ofs=[],parts=[];
+  if(!report.errors.length){
+    ofs=readOFsFromWorkbookV1130(workbook);parts=readPartsFromWorkbookV1130(workbook);
+    if(ofs.length!==report.activeCount||parts.length!==report.partCount)report.errors.push('Le nombre de lignes lues ne correspond pas au contrôle : import refusé.');
+    // Même mapping métier que V11.51, appliqué aussi à l’aperçu.
+    if(brand==='Mercedes')for(const of of ofs)if(String(of.name).toUpperCase()==='U40-SE3'&&String(of.desc).toUpperCase().includes('BOUTONS TRIO')&&of.option!=='OPTION TRIOCEROS'){of.option='OPTION TRIOCEROS';report.warnings.push('Mapping métier existant appliqué à U40-SE3 : OPTION TRIOCEROS.');}
+  }
+  let fileSha256V1152='';
+  if(globalThis.crypto?.subtle){const bytes=await crypto.subtle.digest('SHA-256',data);fileSha256V1152=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');}
+  else report.warnings.push('Empreinte SHA-256 du fichier indisponible dans ce navigateur.');
+  return {brand,ofs:ofs.length,parts:parts.length,ofRows:ofs,partRows:parts,versionInfo:{version,fileName:file.name,fileSha256V1152},errors:report.errors,warnings:report.warnings};
 }
 
 // Retourne les pièces associées à un OF pour une marque donnée.
@@ -9351,12 +9502,13 @@ function openExcelImport() {
     <label class="full">OF_RENAULT.xlsx<input type="file" id="excelRenault" accept=".xlsx,.xls"></label>
     <label class="full">OF_MERCEDES.xlsx<input type="file" id="excelMercedes" accept=".xlsx,.xls"></label>
     <label class="full">OF_MAN.xlsx<input type="file" id="excelMAN" accept=".xlsx,.xls"></label>
-    <div class="full actions"><button onclick="importExcelBases()">Charger / remplacer</button><button class="alt" onclick="closeModal()">Fermer</button></div>
+    <div class="full actions"><button onclick="importExcelBases()">Contrôler avant importation</button><button class="alt" onclick="closeModal()">Fermer</button></div>
   </div>`);
 }
 
 // Charge les fichiers Excel sélectionnés, conserve les bases et ne modifie pas les véhicules déjà créés.
 let importInProgressV1148 = false;
+let pendingImportGuardV1152 = null;
 const ownBaseImportsV1148 = new Set();
 async function importExcelBases() {
   if (!requireAdminV1117('la modification des bases OF et pièces') || importInProgressV1148) return;
@@ -9375,22 +9527,25 @@ async function importExcelBases() {
     }
 
     const results = [];
-    for (const [brand, file] of files) {
-      results.push(await importBrandFile(brand, file));
+    for (const [brand,file] of files) {
+      try { results.push(await importBrandFile(brand,file)); }
+      catch(error) { results.push({brand,ofRows:[],partRows:[],versionInfo:{version:'',fileName:file.name},errors:[String(error?.message||error)],warnings:[]}); }
     }
-    // On ne prend jamais une ancienne copie locale comme référence d'import.
     if (!await drainBaseSaveV1148(owner)) throw new Error('Une sauvegarde est encore en attente. Réessaie après synchronisation.');
     const baseline = await window.readServerBasesV1148();
-    if (persistentSaveOwnerV1126() !== owner) throw new Error('Compte changé pendant l’import.');
-    const remoteBases = baseline.basesExcel || {};
-    for (const result of results) {
-      const currentVersion = excelVersionInfoV1147(result.brand, remoteBases).version;
-      if (currentVersion && currentVersion !== excelVersionInfoV1147(result.brand).version &&
-          excelVersionCompareV1147(result.versionInfo.version, currentVersion) < 0 &&
-          !confirm(result.brand + ' : Firebase contient maintenant ' + currentVersion + '. Confirmer le remplacement ?')) throw new Error('Import annulé');
-      result.importIdV1148 = uid() + '-' + Math.random().toString(36).slice(2);
-      ownBaseImportsV1148.add(result.importIdV1148);
-    }
+    if (persistentSaveOwnerV1126() !== owner || !isAdminV1117()) throw new Error('Compte changé pendant l’import.');
+    const remoteBases=baseline.basesExcel||{}, brands=results.map(r=>r.brand);
+    const reports=results.map(r=>prepareImportReportV1152(r,baseline));
+    const accepted=await previewImportV1152(reports);
+    if(!accepted||reports.some(r=>r.errors.length))return;
+    if(persistentSaveOwnerV1126()!==owner||!isAdminV1117())throw new Error('Compte changé pendant le contrôle.');
+    if(updateV1149||conflictV1149||tabBlockedV1149||restoringV1149)throw new Error('Synchronisation indisponible. Actualise avant de recommencer.');
+    if(!await drainBaseSaveV1148(owner))throw new Error('Une sauvegarde est encore en attente.');
+    const current=await window.readServerBasesV1148();
+    if(persistentSaveOwnerV1126()!==owner||!isAdminV1117()||updateV1149||conflictV1149||tabBlockedV1149||restoringV1149)throw new Error('Session ou version changée.');
+    if(baselineImportV1152(baseline,brands)!==baselineImportV1152(current,brands))throw new Error('Les bases ou la génération de restauration ont changé sur Firebase pendant le contrôle. Relance le contrôle avant d’importer.');
+    for(const result of results){result.importIdV1148=uid()+'-'+Math.random().toString(36).slice(2);ownBaseImportsV1148.add(result.importIdV1148);}
+    pendingImportGuardV1152={brands,signature:baselineImportV1152(baseline,brands)};
     // Tous les fichiers sont contrôlés avant toute modification des bases.
     for (const result of results) {
       state.customTemplates[result.brand] = result.ofRows;
@@ -9455,7 +9610,7 @@ async function importExcelBases() {
   } catch (e) {
     console.error('Import bases OF V11.44 :', e);
     alert('Import impossible : ' + (e?.message || e));
-  } finally { importInProgressV1148 = false; }
+  } finally { pendingImportGuardV1152=null; importInProgressV1148 = false; }
 }
 
 // Retourne l'union des pièces disponibles pour un même OF présent sur plusieurs marques ou VIN.
@@ -10355,7 +10510,7 @@ initApp();
     const stable = stableDataFromCurrent();
     return {
       app: 'ELITT Suivi OF Web Firebase',
-      version: 11.51,
+      version: 11.52,
       updatedAt: new Date().toISOString(),
       state: stable.state,
       basesExcel: stable.basesExcel
@@ -10902,7 +11057,7 @@ initApp();
 
       const localPayload = {
         app: 'ELITT Suivi OF Web Firebase',
-        version: 11.51,
+        version: 11.52,
         updatedAt: new Date().toISOString(),
         state: stableSource.state,
         basesExcel: stableSource.basesExcel
@@ -10922,8 +11077,10 @@ initApp();
         const receipt = options.receiptV1149 || '';
         if(options.fullRestoreV1146 && String(currentUser.email || '').trim().toLowerCase() !== 'olivier@elitt.com')
           throw conflictErrorV1149('ELITT_CONFLIT: Restauration réservée à Olivier.');
-        if (Number(remotePayload?.version) > 11.51) throw conflictErrorV1149('ELITT_CONFLIT: Une version plus récente du site est requise.');
+        if (Number(remotePayload?.version) > 11.52) throw conflictErrorV1149('ELITT_CONFLIT: Une version plus récente du site est requise.');
         if (receipt && (remotePayload?.saveReceiptsV1149 || []).includes(receipt)) return {mainPayload:remotePayload,progressPayload:remoteProgressPayload || {progressEventsV6:[]},removedPublicIdsV1146:[]};
+        if(options.importGuardV1152 && baselineImportV1152(remotePayload||{},options.importGuardV1152.brands)!==options.importGuardV1152.signature)
+          throw conflictErrorV1149('ELITT_CONFLIT: Les bases ont changé après le contrôle Excel. Aucun fichier du lot ne sera importé. Actualise puis relance le contrôle.');
         const referenceBaseline = payloadOverride ? options.baselineV1149 : baselineV1149;
         if (!options.fullRestoreV1146) guardProductionV1149(remotePayload?.state, localPayload.state, referenceBaseline);
 
@@ -10973,14 +11130,16 @@ initApp();
           : mergePayloadForSaveV1118(remotePayload, localPayload);
         if(!options.fullRestoreV1146) preserveProductionV1149(mainPayload.state,remotePayload?.state,localPayload.state,referenceBaseline);
         preserveAdminFieldsV1150(mainPayload, remotePayload, currentUser.email);
+        if(options.importGuardV1152 && !options.importGuardV1152.brands.every(b=>baseRevisionV1148(mainPayload.basesExcel,b)===baseRevisionV1148(localPayload.basesExcel,b) && canonicalBaseV1148(mainPayload.basesExcel?.[b])===canonicalBaseV1148(localPayload.basesExcel?.[b]) && canonicalBaseV1148(mainPayload.state?.partsCatalogV8?.[b])===canonicalBaseV1148(localPayload.state?.partsCatalogV8?.[b])))
+          throw conflictErrorV1149('ELITT_CONFLIT: Le lot Excel ne peut pas être enregistré intégralement. Aucun fichier du lot ne sera importé.');
         mainPayload.saveReceiptsV1149 = [...(remotePayload?.saveReceiptsV1149 || []).filter(x=>x!==receipt), ...(receipt?[receipt]:[])].slice(-150);
-        mainPayload.version = 11.51;
+        mainPayload.version = 11.52;
         mainPayload.updatedAt = new Date().toISOString();
         if(mainPayload.state) delete mainPayload.state.progressEventsV6;
 
         const progressPayload = {
           app: 'ELITT Suivi OF Web Firebase',
-          version: 11.51,
+          version: 11.52,
           kind: 'progressEventsV6',
           updatedAt: mainPayload.updatedAt,
           progressEventsV6: mergedProgress,
@@ -11129,7 +11288,7 @@ initApp();
     bar.innerHTML = `
       <div class="fbStatus">
         <span id="fbDot" class="fbDot"></span>
-        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.51</span>
+        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.52</span>
         <span class="connectedPersonBadgeV1116" id="fbConnectedPersonV1116" style="display:none">👤 <strong></strong></span>
         <span class="adminRoleBadgeV1117" id="adminRoleBadgeV1117" style="display:none">👑 ADMIN</span>
       </div>
@@ -11404,7 +11563,7 @@ initApp();
       if(snapshot.exists){
         lastMainPayloadV1139 = snapshot.data();
         observeBaseChangesV1148(lastMainPayloadV1139);
-        if(Number(lastMainPayloadV1139.version)>11.51) { updateV1149='V'+Number(lastMainPayloadV1139.version).toFixed(2); saveGateV1149(); }
+        if(Number(lastMainPayloadV1139.version)>11.52) { updateV1149='V'+Number(lastMainPayloadV1139.version).toFixed(2); saveGateV1149(); }
         const legacy = lastMainPayloadV1139?.state?.progressEventsV6;
         if(Array.isArray(legacy) && legacy.length){
           remoteProgressEventsV1139 = mergedProgressEventsV1139(legacy, remoteProgressEventsV1139, []);
@@ -11578,7 +11737,7 @@ initApp();
   async function checkSiteVersionV1149(){
     if(!currentUser || location.protocol==='file:') return;
     try {const response=await fetch(new URL('elitt-version.json',location.href),{cache:'no-store'}); if(!response.ok)return;
-      const manifest=await response.json(); if(Number(manifest.version)>11.51){updateV1149='V'+Number(manifest.version).toFixed(2);saveGateV1149();}
+      const manifest=await response.json(); if(Number(manifest.version)>11.52){updateV1149='V'+Number(manifest.version).toFixed(2);saveGateV1149();}
     }catch(e){} // Firebase reste la seconde source de version.
   }
   setInterval(checkSiteVersionV1149,120000);
