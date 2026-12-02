@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.43 Graphiques Temps + Infobulles</title>
+<title>ELITT - Suivi OF - V11.44 Synchro Bases OF Multi-Postes</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -2761,7 +2761,7 @@ const USERS_ROLES = {
   'julien@elitt.com': 'user',
   'david@elitt.com': 'user',
   'dimitri@elitt.com': 'user',
-  'priscilla@elitt.com': 'user',
+  'priscilla@elitt.com': 'admin',
   'pierre@elitt.com': 'user',
   'maël@elitt.com': 'user',
   'lucas@elitt.com': 'user'
@@ -2937,6 +2937,87 @@ function persistentSaveOwnerV1126() {
 
 function persistentSaveKeyV1126(owner = persistentSaveOwnerV1126()) {
   return owner ? PERSISTENT_SAVE_PREFIX_V1126 + owner : '';
+}
+
+
+const BASES_META_FIELD_V1144 = '__metaV1144';
+const BASES_BRANDS_V1144 = Object.freeze(['Renault', 'Mercedes', 'MAN']);
+
+function basesMetaV1144(bases) {
+  const meta = bases && typeof bases === 'object' ? bases[BASES_META_FIELD_V1144] : null;
+  return meta && typeof meta === 'object' ? meta : {};
+}
+
+function basesBrandTimestampV1144(bases, brand) {
+  return syncTimeV1118(basesMetaV1144(bases)?.[brand]);
+}
+
+// Marque uniquement les marques réellement importées comme nouvelles.
+// Les autres marques gardent leur timestamp précédent.
+function markImportedBasesV1144(brands) {
+  const current = persistentBasesSnapshotV1126();
+  const next = {
+    Renault: Array.isArray(current?.Renault) ? current.Renault : (state.customTemplates?.Renault || []),
+    Mercedes: Array.isArray(current?.Mercedes) ? current.Mercedes : (state.customTemplates?.Mercedes || []),
+    MAN: Array.isArray(current?.MAN) ? current.MAN : (state.customTemplates?.MAN || []),
+    [BASES_META_FIELD_V1144]: { ...basesMetaV1144(current) }
+  };
+
+  const now = new Date().toISOString();
+  (brands || []).forEach(brand => {
+    if (BASES_BRANDS_V1144.includes(brand)) next[BASES_META_FIELD_V1144][brand] = now;
+  });
+
+  localStorage.setItem(BASES_LS, JSON.stringify(next));
+  persistentBasesCacheV1130 = next;
+  return next;
+}
+
+// Fusion "last write wins" par marque.
+// - une base importée avec un timestamp récent gagne ;
+// - un vieux poste sans timestamp ne peut plus réécrire une base récente ;
+// - en cas d'égalité, Firebase (remote) gagne pour éviter les retours arrière.
+function mergeBasesExcelV1144(remoteBases, localBases) {
+  const remote = remoteBases && typeof remoteBases === 'object' ? remoteBases : {};
+  const local = localBases && typeof localBases === 'object' ? localBases : {};
+  const remoteMeta = basesMetaV1144(remote);
+  const localMeta = basesMetaV1144(local);
+
+  const merged = {
+    Renault: [],
+    Mercedes: [],
+    MAN: [],
+    [BASES_META_FIELD_V1144]: {}
+  };
+
+  BASES_BRANDS_V1144.forEach(brand => {
+    const remoteRows = Array.isArray(remote[brand]) ? remote[brand] : [];
+    const localRows = Array.isArray(local[brand]) ? local[brand] : [];
+    const remoteTime = basesBrandTimestampV1144(remote, brand);
+    const localTime = basesBrandTimestampV1144(local, brand);
+
+    let chooseLocal = false;
+
+    if (localTime > remoteTime) {
+      chooseLocal = true;
+    } else if (remoteTime > localTime) {
+      chooseLocal = false;
+    } else if (!remoteRows.length && localRows.length) {
+      // Migration initiale / première installation sans métadonnées.
+      chooseLocal = true;
+    } else {
+      // Egalité : on garde Firebase, donc un ancien poste ne peut pas écraser
+      // silencieusement le contenu déjà partagé.
+      chooseLocal = false;
+    }
+
+    merged[brand] = JSON.parse(JSON.stringify(chooseLocal ? localRows : remoteRows));
+
+    const winnerStamp = chooseLocal ? localMeta?.[brand] : remoteMeta?.[brand];
+    if (winnerStamp) merged[BASES_META_FIELD_V1144][brand] = winnerStamp;
+  });
+
+  return merged;
 }
 
 function persistentBasesSnapshotV1126() {
@@ -3638,10 +3719,12 @@ function buildOFsForVehicle(brand, includeBase, selectedOptions) {
 // Sauvegarde les bases OF actuellement chargées dans un espace local séparé.
 function savePersistedBases() {
   try {
+    const previousMeta = basesMetaV1144(persistentBasesSnapshotV1126());
     const payload = {
       Renault: state.customTemplates?.Renault || [],
       Mercedes: state.customTemplates?.Mercedes || [],
-      MAN: state.customTemplates?.MAN || []
+      MAN: state.customTemplates?.MAN || [],
+      [BASES_META_FIELD_V1144]: { ...previousMeta }
     };
     localStorage.setItem(BASES_LS, JSON.stringify(payload));
     persistentBasesCacheV1130 = payload;
@@ -8910,16 +8993,23 @@ function openExcelExportV1140() {
   if (!requireAdminV1117('l’export des bases OF')) return;
 
   const brands = ['Renault', 'Mercedes', 'MAN'];
+  const currentBases = persistentBasesSnapshotV1126();
   const rows = brands.map(brand => {
     const count = templateForBrand(brand).length;
     const parts = Array.isArray(state.partsCatalogV8?.[brand])
       ? state.partsCatalogV8[brand].length
       : 0;
+    const stamp = basesMetaV1144(currentBases)?.[brand] || '';
+    const stampDate = stamp ? new Date(stamp) : null;
+    const stampLabel = stampDate && !Number.isNaN(stampDate.getTime())
+      ? stampDate.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })
+      : 'ancienne base (sans version)';
 
     return `<div class="card" style="margin:0;padding:14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center">
       <div>
         <b style="font-size:15px">${escHtml(brand)}</b>
         <div class="muted" style="margin-top:5px">${count} OF chargés${parts ? ` • ${parts} lignes pièces` : ''}</div>
+        <div class="muted" style="margin-top:4px;font-size:11px">Dernière modification base : ${escHtml(stampLabel)}</div>
       </div>
       <button class="good" type="button" ${count ? '' : 'disabled'} onclick="exportBrandBaseExcelV1140('${brand}')">
         ⬇ Télécharger .xlsx
@@ -8971,17 +9061,56 @@ async function importExcelBases() {
       ['Mercedes', document.getElementById('excelMercedes')?.files?.[0]],
       ['MAN', document.getElementById('excelMAN')?.files?.[0]]
     ].filter(item => item[1]);
-    if (!files.length) { alert('Sélectionne au moins un fichier Excel.'); return; }
+
+    if (!files.length) {
+      alert('Sélectionne au moins un fichier Excel.');
+      return;
+    }
+
     const results = [];
-    for (const [brand, file] of files) results.push(await importBrandFile(brand, file));
+    for (const [brand, file] of files) {
+      results.push(await importBrandFile(brand, file));
+    }
+
+    // Sauvegarde locale puis versionne UNIQUEMENT les marques importées.
     savePersistedBases();
+    markImportedBasesV1144(results.map(result => result.brand));
     savePartsCatalog();
-    logAction('Bases OF + pièces chargées', null, null, results.map(result => `${result.brand} : ${result.ofs} OF / ${result.parts} pièces`).join(' • '));
+
+    logAction(
+      'Bases OF + pièces chargées',
+      null,
+      null,
+      results.map(result => `${result.brand} : ${result.ofs} OF / ${result.parts} pièces`).join(' • ')
+    );
+
     closeModal();
-    saveSharedDataV1120();
-    alert('Import terminé :\n' + results.map(result => `${result.brand} : ${result.ofs} OF / ${result.parts} lignes pièces`).join('\n'));
+
+    // Crée la file persistante puis force immédiatement son envoi.
+    // L'utilisateur n'obtient le message "synchronisé" qu'après confirmation Firebase.
+    await saveSharedDataV1120();
+    const firebaseOk = await flushSharedDataV1121();
+
+    const details = results
+      .map(result => `${result.brand} : ${result.ofs} OF / ${result.parts} lignes pièces`)
+      .join('\n');
+
+    if (firebaseOk) {
+      alert(
+        'Import terminé et synchronisé Firebase :\n' +
+        details +
+        '\n\nLes autres postes recevront cette nouvelle base automatiquement.'
+      );
+    } else {
+      alert(
+        'Import enregistré sur ce poste mais Firebase ne l’a pas encore confirmé :\n' +
+        details +
+        '\n\nNe ferme pas ce navigateur : la synchronisation sera retentée automatiquement.'
+      );
+    }
   } catch (e) {
-    alert('Import impossible : ' + e.message);
+    console.error('Import bases OF V11.44 :', e);
+    alert('Import impossible : ' + (e?.message || e));
   }
 }
 
@@ -9845,7 +9974,7 @@ initApp();
     const stable = stableDataFromCurrent();
     return {
       app: 'ELITT Suivi OF Web Firebase',
-      version: 11.43,
+      version: 11.44,
       updatedAt: new Date().toISOString(),
       state: stable.state,
       basesExcel: stable.basesExcel
@@ -10096,7 +10225,12 @@ initApp();
       state: mainStateForFirebaseV1139(localPayload?.state || {})
     };
 
-    if(!remotePayload?.state) return cleanLocalPayload;
+    if(!remotePayload?.state) {
+      return {
+        ...cleanLocalPayload,
+        basesExcel: mergeBasesExcelV1144({}, cleanLocalPayload.basesExcel || {})
+      };
+    }
 
     return {
       ...cleanLocalPayload,
@@ -10104,7 +10238,10 @@ initApp();
         mainStateForFirebaseV1139(remotePayload.state),
         cleanLocalPayload.state
       ),
-      basesExcel: cleanLocalPayload.basesExcel || remotePayload.basesExcel || {}
+      basesExcel: mergeBasesExcelV1144(
+        remotePayload.basesExcel || {},
+        cleanLocalPayload.basesExcel || {}
+      )
     };
   }
 
@@ -10139,7 +10276,7 @@ initApp();
 
       const localPayload = {
         app: 'ELITT Suivi OF Web Firebase',
-        version: 11.40,
+        version: 11.44,
         updatedAt: new Date().toISOString(),
         state: stableSource.state,
         basesExcel: stableSource.basesExcel
@@ -10164,13 +10301,13 @@ initApp();
         );
 
         const mainPayload = mergePayloadForSaveV1118(remotePayload, localPayload);
-        mainPayload.version = 11.39;
+        mainPayload.version = 11.44;
         mainPayload.updatedAt = new Date().toISOString();
         if(mainPayload.state) delete mainPayload.state.progressEventsV6;
 
         const progressPayload = {
           app: 'ELITT Suivi OF Web Firebase',
-          version: 11.39,
+          version: 11.44,
           kind: 'progressEventsV6',
           updatedAt: mainPayload.updatedAt,
           progressEventsV6: mergedProgress
