@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.46 Audit Complet Fiabilité</title>
+<title>ELITT - Suivi OF - V11.47 Gestion des versions Excel</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -3050,7 +3050,7 @@ function normalizeKnownOptionMappingsV1145() {
 
 // Marque uniquement les marques réellement importées comme nouvelles.
 // Les autres marques gardent leur timestamp précédent.
-function markImportedBasesV1144(brands) {
+function markImportedBasesV1144(brands, results = []) {
   const current = persistentBasesSnapshotV1126();
   const next = {
     Renault: Array.isArray(current?.Renault) ? current.Renault : (state.customTemplates?.Renault || []),
@@ -3064,6 +3064,9 @@ function markImportedBasesV1144(brands) {
     if (BASES_BRANDS_V1144.includes(brand)) next[BASES_META_FIELD_V1144][brand] = now;
   });
 
+  for (const result of results) {
+    next[BASES_META_FIELD_V1144][result.brand + '_excelV1147'] = { ...result.versionInfo, importedAt: now };
+  }
   localStorage.setItem(BASES_LS, JSON.stringify(next));
   persistentBasesCacheV1130 = next;
   return next;
@@ -3111,6 +3114,9 @@ function mergeBasesExcelV1144(remoteBases, localBases) {
 
     const winnerStamp = chooseLocal ? localMeta?.[brand] : remoteMeta?.[brand];
     if (winnerStamp) merged[BASES_META_FIELD_V1144][brand] = winnerStamp;
+    const infoKey = brand + '_excelV1147';
+    const info = (chooseLocal ? localMeta : remoteMeta)[infoKey];
+    if (info) merged[BASES_META_FIELD_V1144][infoKey] = info;
   });
 
   return merged;
@@ -8981,16 +8987,38 @@ function readPartsFromWorkbookV1130(workbook) {
 
 // Compatibilité : ces fonctions restent disponibles individuellement.
 // Importe pour une marque la base OF et son catalogue de pièces depuis un seul fichier Excel.
+function excelVersionInfoV1147(brand, bases = persistentBasesSnapshotV1126()) {
+  return basesMetaV1144(bases)[brand + '_excelV1147'] || {};
+}
+function excelVersionCompareV1147(a,b) {
+  const parse = v => /^V?(\d{1,6})\.(\d{1,6})$/i.exec(String(v || '').trim());
+  const x = parse(a), y = parse(b);
+  return x && y ? Number(x[1])-Number(y[1]) || Number(x[2])-Number(y[2]) : null;
+}
+function excelVersionLabelV1147(brand) {
+  const info = excelVersionInfoV1147(brand);
+  const date = info.importedAt ? new Date(info.importedAt).toLocaleString('fr-FR') : 'Non renseignée';
+  return `<div style="margin:8px 0"><b>${escHtml(brand.toUpperCase())} — ${escHtml(info.version || 'VERSION INCONNUE')}</b><div class="muted">Import : ${escHtml(date)} • Fichier : ${escHtml(info.fileName || 'Non renseigné')}</div></div>`;
+}
 async function importBrandFile(brand, file) {
-  if (!file) return null;
   const workbook = await loadWorkbookV1130(file);
   const ofs = readOFsFromWorkbookV1130(workbook);
   const parts = readPartsFromWorkbookV1130(workbook);
   if (!ofs.length) throw new Error('Aucun OF trouvé dans ' + file.name);
-  state.customTemplates[brand] = ofs;
-  state.partsCatalogV8[brand] = parts;
-  if (brand === 'Mercedes') normalizeKnownOptionMappingsV1145();
-  return { brand, ofs: ofs.length, parts: parts.length };
+  const sheetName = workbook.SheetNames.find(n => cleanKey(n) === cleanKey('VERSION'));
+  let version = '';
+  if (sheetName) {
+    const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {header:1, defval:''});
+    const field = key => String(rows.find(r => cleanKey(r[0]) === cleanKey(key))?.[1] || '').trim();
+    version = field('VERSION').toUpperCase();
+    const declaredBrand = field('MARQUE');
+    if (declaredBrand && declaredBrand.toUpperCase() !== brand.toUpperCase()) throw new Error('Marque incorrecte : ' + file.name);
+    if (version && excelVersionCompareV1147(version,version) === null) throw new Error('Version invalide dans ' + file.name + ' (format V1.00)');
+  }
+  const previous = excelVersionInfoV1147(brand).version;
+  if (!version && !confirm(brand + ' : fichier sans version. Continuer ?')) throw new Error('Import annulé');
+  if (version && previous && excelVersionCompareV1147(version,previous) < 0 && !confirm(brand + ' : version ' + version + ' plus ancienne que ' + previous + '. Confirmer le remplacement ?')) throw new Error('Import annulé');
+  return {brand, ofs:ofs.length, parts:parts.length, ofRows:ofs, partRows:parts, versionInfo:{version, fileName:file.name}};
 }
 
 // Retourne les pièces associées à un OF pour une marque donnée.
@@ -9089,6 +9117,10 @@ async function exportBrandBaseExcelV1140(brand) {
       XLSX.utils.book_append_sheet(workbook, partSheet, 'PIECES_OF');
     }
 
+    const versionInfo = excelVersionInfoV1147(brand);
+    const versionSheet = XLSX.utils.aoa_to_sheet([['MARQUE',brand.toUpperCase()],['VERSION',versionInfo.version || ''],['FICHIER SOURCE',versionInfo.fileName || ''],['IMPORT',versionInfo.importedAt || '']]);
+    versionSheet['!cols'] = [{wch:22},{wch:55}];
+    XLSX.utils.book_append_sheet(workbook,versionSheet,'VERSION');
     XLSX.writeFile(workbook, excelExportFileNameV1140(brand), {
       compression: true
     });
@@ -9127,7 +9159,7 @@ function openExcelExportV1140() {
       <div>
         <b style="font-size:15px">${escHtml(brand)}</b>
         <div class="muted" style="margin-top:5px">${count} OF chargés${parts ? ` • ${parts} lignes pièces` : ''}</div>
-        <div class="muted" style="margin-top:4px;font-size:11px">Dernière modification base : ${escHtml(stampLabel)}</div>
+        <div class="muted" style="margin-top:4px;font-size:11px">Dernière modification base : ${escHtml(stampLabel)}</div>${excelVersionLabelV1147(brand)}
       </div>
       <button class="good" type="button" ${count ? '' : 'disabled'} onclick="exportBrandBaseExcelV1140('${brand}')">
         ⬇ Télécharger .xlsx
@@ -9162,7 +9194,7 @@ function openExcelImport() {
   const counts = ['Renault', 'Mercedes', 'MAN'].map(brand => `${brand} : ${templateForBrand(brand).length} OF • ${(state.partsCatalogV8?.[brand] || []).length} lignes pièces`).join('<br>');
   openModal('Bases OF + pièces Excel', `<div class="form">
     <div class="full card" style="margin:0;padding:12px"><b>Feuille PIECES_OF</b><div class="muted" style="margin-top:7px">Chaque Excel peut contenir une deuxième feuille PIECES_OF : OF, Référence pièce, Désignation, Quantité par OF, Commentaire.</div></div>
-    <div class="full card" style="margin:0;padding:12px"><b>Bases actuellement chargées</b><div class="muted" style="margin-top:7px">${counts}</div></div>
+    <div class="full card" style="margin:0;padding:12px"><b>Bases actuellement chargées</b><div class="muted" style="margin-top:7px">${counts}</div>${['Renault','Mercedes','MAN'].map(excelVersionLabelV1147).join('')}</div>
     <label class="full">OF_RENAULT.xlsx<input type="file" id="excelRenault" accept=".xlsx,.xls"></label>
     <label class="full">OF_MERCEDES.xlsx<input type="file" id="excelMercedes" accept=".xlsx,.xls"></label>
     <label class="full">OF_MAN.xlsx<input type="file" id="excelMAN" accept=".xlsx,.xls"></label>
@@ -9189,10 +9221,16 @@ async function importExcelBases() {
     for (const [brand, file] of files) {
       results.push(await importBrandFile(brand, file));
     }
+    // Tous les fichiers sont contrôlés avant toute modification des bases.
+    for (const result of results) {
+      state.customTemplates[result.brand] = result.ofRows;
+      state.partsCatalogV8[result.brand] = result.partRows;
+    }
+    if (results.some(r => r.brand === 'Mercedes')) normalizeKnownOptionMappingsV1145();
 
     // Sauvegarde locale puis versionne UNIQUEMENT les marques importées.
     savePersistedBases();
-    markImportedBasesV1144(results.map(result => result.brand));
+    markImportedBasesV1144(results.map(result => result.brand), results);
     savePartsCatalog();
 
     logAction(
