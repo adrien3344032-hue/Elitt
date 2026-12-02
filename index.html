@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.48 Synchronisation fiable des bases Excel</title>
+<title>ELITT - Suivi OF - V11.49 Fiabilité multi-postes</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -2530,7 +2530,7 @@ function migrateWorkTimesV1112() {
 }
 
 // Enregistre une réalisation chronométrée en ne comptant que le temps réellement travaillé, pauses exclues.
-function addWorkTimeRecordV1112(vehicle, of, session, finishedAt, quantityNumber) {
+function addWorkTimeRecordV1112(vehicle, of, session, finishedAt, quantityNumber, interrupted = false) {
   if (!vehicle || !of || !session?.person || !session?.startedAt) return;
 
   const actualMinutes = workSessionActiveMinutesV1113(session, finishedAt);
@@ -2552,7 +2552,8 @@ function addWorkTimeRecordV1112(vehicle, of, session, finishedAt, quantityNumber
     durationMinutes: actualMinutes,
     pausedMinutes,
     plannedMinutes,
-    quantityNumber: Number(quantityNumber) || 0
+    quantityNumber: Number(quantityNumber) || 0,
+    interruptedV1149: interrupted
   });
 
   if (state.workTimesV1112.length > 10000) {
@@ -2567,6 +2568,7 @@ function deleteWorkTimeV1112(id) {
   if (!item || !confirm(`Supprimer ce temps chronométré ?\n\n${item.person} • ${item.vin} • ${item.ofName}`)) return;
 
   state.workTimesMigrationDoneV1112 = true;
+  state.deletedWorkTimesV1149 = {...(state.deletedWorkTimesV1149 || {}), [id]: true};
   state.workTimesV1112 = state.workTimesV1112.filter(row => row.id !== id);
   saveSharedDataV1120();
 }
@@ -2859,6 +2861,7 @@ function canControlWorkSessionV1116(session, label = 'cet OF') {
 function touchOFV1118(of, at = new Date().toISOString()) {
   if (!of) return '';
   of.syncUpdatedAtV1118 = at;
+  of.actionRevisionV1149 = uid() + '-' + Math.random().toString(36).slice(2);
   return at;
 }
 
@@ -2866,6 +2869,7 @@ function touchOFV1118(of, at = new Date().toISOString()) {
 function touchSAVV1118(vehicle, at = new Date().toISOString()) {
   if (!vehicle) return '';
   vehicle.savSyncUpdatedAtV1118 = at;
+  vehicle.savActionRevisionV1149 = uid() + '-' + Math.random().toString(36).slice(2);
   return at;
 }
 
@@ -2917,8 +2921,76 @@ window.addEventListener('storage', event => {
 // pour éviter de modifier toute la logique métier existante.
 // -----------------------------------------------------------------------------
 
+// V11.49 — contrôles optimistes des actions de production.
+let baselineV1149 = null;
+let progressEpochV1149 = null;
+let conflictV1149 = '';
+let tabBlockedV1149 = false;
+let restoringV1149 = false;
+let releaseTabV1149 = null;
+let updateV1149 = '';
+let volatileSaveV1149 = null;
+function productionKeyV1149(v, of) { return JSON.stringify([v.id, of ? of.id : null]); }
+function productionTokenV1149(v, of) {
+  const normalizeSession = (session) => session?.person && session?.startedAt ? {...session, pausedAt:session.pausedAt||'', pausedTotalMs:Math.max(0,Number(session.pausedTotalMs)||0)} : null;
+  if(!of) return canonicalBaseV1148([v.savSyncUpdatedAtV1118||'',v.savActionRevisionV1149||'',Number(v.savActual)||0,!!v.savDone,v.savDone?null:normalizeSession(v.savWorkSessionV1114)]);
+  const done=qtyDoneV5(of),total=qtyTotalV5(of);
+  const session=done>=total||of.status==='Bloqué'?null:normalizeSession(of.workSessionV1111);
+  const status=done>=total?'Fait':session?(session.pausedAt?'En pause':'En cours'):['Fait','En cours','En pause'].includes(of.status)?'À faire':of.status||'À faire';
+  return canonicalBaseV1148([of.syncUpdatedAtV1118||'',of.actionRevisionV1149||'',done,status,session,of.blockReason||'']);
+}
+function productionBaselineV1149(st) {
+  const tokens = {};
+  for (const v of st?.vehicles || []) {
+    if(v.isSAV) tokens[productionKeyV1149(v)] = productionTokenV1149(v);
+    else for(const of of v.ofs || []) tokens[productionKeyV1149(v,of)] = productionTokenV1149(v,of);
+  }
+  return {epoch: st?.restoreEpochV1146 || '', tokens};
+}
+function conflictErrorV1149(message) {
+  const e = new Error(message); e.elittConflictV1149 = true; return e;
+}
+function saveGateV1149(message = '') {
+  let overlay = document.getElementById('saveGateV1149');
+  const pending = !!window.SUIVI_OF_LOCAL_PENDING_V1118;
+  if (!persistentSaveOwnerV1126() || (!pending && baselineV1149 && !updateV1149 && !conflictV1149 && !tabBlockedV1149 && !restoringV1149)) { overlay?.remove(); return; }
+  if (!overlay) {
+    overlay = document.createElement('div'); overlay.id = 'saveGateV1149';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:20000;background:#071426bb;display:grid;place-items:center;padding:20px';
+    overlay.innerHTML = '<div role="alertdialog" aria-modal="true" style="width:min(520px,100%);background:#102440;border:1px solid #f59e0b;padding:22px;border-radius:16px;box-shadow:0 12px 50px #0009"><h3 id="gateTitleV1149" style="margin:0 0 12px"></h3><p id="gateMessageV1149" style="white-space:pre-wrap"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button id="gateRetryV1149">Réessayer</button><button class="alt" id="gateExportV1149">Copie de secours</button><button class="warn" id="gateReloadV1149">Actualiser</button></div></div>';
+    document.body.appendChild(overlay);
+    overlay.querySelector('#gateRetryV1149').onclick = () => { if(!conflictV1149) flushSharedDataV1121().catch(console.error); };
+    overlay.querySelector('#gateExportV1149').onclick = () => {
+      const record = readPersistentSaveV1126(); if(!record) return;
+      const url = URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+      const a = document.createElement('a'); a.href=url; a.download='ELITT_ACTIONS_NON_CONFIRMEES_'+Date.now()+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+    };
+    overlay.querySelector('#gateReloadV1149').onclick = async () => {
+      if (persistentSaveInFlightV1126 || restoringV1149) return;
+      if (window.SUIVI_OF_LOCAL_PENDING_V1118) {
+        if(!conflictV1149) { if(!await drainBaseSaveV1148(persistentSaveOwnerV1126())) return; }
+        else {
+          if(!confirm('Une action locale est en conflit. Télécharge d’abord la copie de secours. Abandonner explicitement ce lot NON confirmé et recharger les données serveur ?')) return;
+          const record=readPersistentSaveV1126();
+          try { if(record) localStorage.setItem('elitt_conflict_archive_'+Date.now(),JSON.stringify(record)); }
+          catch(e) { alert('Impossible de conserver une copie locale : télécharge la copie de secours et libère de l’espace.'); return; }
+          if(persistentSaveTimerV1126) clearTimeout(persistentSaveTimerV1126);
+          removePersistentSaveV1126(); volatileSaveV1149=null;
+        }
+      }
+      location.reload();
+    };
+  }
+  overlay.querySelector('#gateTitleV1149').textContent = tabBlockedV1149 ? 'SESSION DÉJÀ OUVERTE' : restoringV1149 ? 'RESTAURATION EN COURS' : conflictV1149 ? 'CONFLIT DE SYNCHRONISATION' : updateV1149 ? 'MISE À JOUR DU SITE ELITT' : pending ? 'SAUVEGARDE EN COURS' : 'CHARGEMENT DES DONNÉES FIREBASE';
+  overlay.querySelector('#gateMessageV1149').textContent = tabBlockedV1149 ? 'Ce compte est déjà ouvert dans un autre onglet de ce navigateur. Ferme cet autre onglet, puis actualise. Les autres ordinateurs restent autorisés.' : restoringV1149 ? 'Attente de la confirmation Firebase. Ne ferme pas la page.' : conflictV1149 ? conflictV1149+'\nAucune écriture de ce lot n’a été effectuée. Conserve une copie de secours et vérifie la réalisation avec un administrateur.' : updateV1149 ? 'Version disponible : '+updateV1149+'. Actualise après confirmation des sauvegardes.' : message || (pending ? 'Confirmation du serveur avant de poursuivre.' : 'En attente des données serveur de référence.');
+  overlay.querySelector('#gateRetryV1149').style.display = pending && !conflictV1149 && !tabBlockedV1149 && !restoringV1149 ? '' : 'none';
+  overlay.querySelector('#gateExportV1149').style.display = pending && !tabBlockedV1149 ? '' : 'none';
+  overlay.querySelector('#gateReloadV1149').style.display = !restoringV1149 && (tabBlockedV1149 || conflictV1149 || updateV1149 || !baselineV1149) ? '' : 'none';
+}
+
+document.addEventListener('keydown', e => { const gate=document.getElementById('saveGateV1149'); if(gate && !gate.contains(e.target) && !['F5','Tab'].includes(e.key)) { e.stopImmediatePropagation(); e.preventDefault(); } },true);
 const PERSISTENT_SAVE_PREFIX_V1126 = 'suivi_of_pending_v1126::';
-const PERSISTENT_SAVE_IDLE_DELAY_V1126 = 1200;
+const PERSISTENT_SAVE_IDLE_DELAY_V1126 = 100;
 const PERSISTENT_SAVE_RETRY_MIN_V1126 = 2000;
 const PERSISTENT_SAVE_RETRY_MAX_V1126 = 30000;
 
@@ -3161,6 +3233,7 @@ function persistentBasesSnapshotV1126() {
 function readPersistentSaveV1126(owner = persistentSaveOwnerV1126()) {
   const key = persistentSaveKeyV1126(owner);
   if (!key) return null;
+  if (volatileSaveV1149?.owner === owner) return volatileSaveV1149;
 
   if (persistentRecordCacheV1130.has(owner)) {
     return persistentRecordCacheV1130.get(owner);
@@ -3296,6 +3369,8 @@ function queuePersistentSaveV1126() {
     actionCount: Math.max(0, Number(previous?.actionCount) || 0) + 1,
     createdAt: previous?.createdAt || now,
     updatedAt: now,
+    baselineV1149: previous ? (previous.baselineV1149 || null) : baselineV1149,
+    receiptV1149: uid()+'-'+Math.random().toString(36).slice(2),
     payload: {
       state: JSON.parse(JSON.stringify(sharedStateV1120(state))),
       basesExcel: JSON.parse(JSON.stringify(persistentBasesSnapshotV1126()))
@@ -3303,9 +3378,14 @@ function queuePersistentSaveV1126() {
   };
 
   if (!writePersistentSaveV1126(record)) {
+    volatileSaveV1149 = record;
+    window.SUIVI_OF_LOCAL_PENDING_V1118 = true;
     setPersistentSaveStatusV1126('error', record.actionCount);
+    saveGateV1149('Stockage local indisponible : ne ferme pas la page. Copie de secours disponible.');
+    schedulePersistentSaveV1126(100);
     return record;
   }
+  volatileSaveV1149 = null;
 
   window.SUIVI_OF_PENDING_WRITES_V1120 = record.actionCount;
   window.SUIVI_OF_LOCAL_PENDING_V1118 = true;
@@ -3313,6 +3393,7 @@ function queuePersistentSaveV1126() {
 
   setPersistentSaveStatusV1126('pending', record.actionCount);
   schedulePersistentSaveV1126();
+  saveGateV1149();
 
   return record;
 }
@@ -3322,6 +3403,7 @@ function queuePersistentSaveV1126() {
 // et un second envoi est programmé automatiquement.
 async function flushPersistentSaveV1126() {
   if (persistentSaveInFlightV1126) return persistentSaveInFlightV1126;
+  if (conflictV1149 || tabBlockedV1149 || restoringV1149) return false;
 
   const owner = persistentSaveOwnerV1126();
   if (!owner) return false;
@@ -3351,7 +3433,9 @@ async function flushPersistentSaveV1126() {
         {
           silent: true,
           persistentOwner: owner,
-          persistentVersion: sendingVersion
+          persistentVersion: sendingVersion,
+          baselineV1149: record.baselineV1149 || null,
+          receiptV1149: record.receiptV1149 || ''
         }
       );
 
@@ -3367,10 +3451,12 @@ async function flushPersistentSaveV1126() {
 
       if (latest && Number(latest.version) === sendingVersion) {
         removePersistentSaveV1126(owner);
+        volatileSaveV1149 = null;
         window.SUIVI_OF_PENDING_WRITES_V1120 = 0;
         window.SUIVI_OF_LOCAL_PENDING_V1118 = false;
         persistentSaveRetryAttemptV1126 = 0;
         setPersistentSaveStatusV1126('saved', 0);
+        saveGateV1149();
       } else if (latest) {
         // Des clics ont eu lieu pendant la sauvegarde : on ne supprime surtout
         // pas la nouvelle version.
@@ -3394,6 +3480,11 @@ async function flushPersistentSaveV1126() {
       window.SUIVI_OF_PENDING_WRITES_V1120 = count;
       window.SUIVI_OF_LOCAL_PENDING_V1118 = true;
       setPersistentSaveStatusV1126('error', count);
+      if(error?.elittConflictV1149 || String(error?.message||'').startsWith('ELITT_CONFLIT:')) {
+        conflictV1149 = String(error.message).replace(/^ELITT_CONFLIT:\s*/, '');
+        saveGateV1149(); return false;
+      }
+      saveGateV1149('Firebase ne confirme pas la sauvegarde. Nouvelle tentative automatique. Ne ferme pas la page.');
 
       // Retry exponentiel : 2 s, 4 s, 8 s... jusqu'à 30 s.
       persistentSaveRetryAttemptV1126 += 1;
@@ -3464,6 +3555,7 @@ function recoverPersistentSaveV1126() {
   window.SUIVI_OF_LOCAL_PENDING_V1118 = true;
 
   setPersistentSaveStatusV1126('pending', record.actionCount || 1);
+  saveGateV1149();
   render();
   schedulePersistentSaveV1126(250);
 
@@ -9310,7 +9402,7 @@ async function importExcelBases() {
       alert(
         'Import terminé et synchronisé Firebase :\n' +
         details +
-        '\n\nContenu OF et pièces vérifié sur Firebase. Les autres postes V11.48 recevront une demande d’actualisation.'
+        '\n\nContenu OF et pièces vérifié sur Firebase. Les autres postes V11.48 ou ultérieurs recevront une demande d’actualisation.'
       );
     } else if (verified) {
       alert('Import NON confirmé : le contenu ou la révision sur Firebase ne correspond pas au fichier importé. Une autre session a pu modifier la base. Vérifie la base serveur puis réimporte si nécessaire.');
@@ -9491,7 +9583,7 @@ function confirmSingleBlock() {
   const beforeSnapshot = progressSnapshot(vehicle);
   const activeSession = activeWorkSessionV1111(of);
   const reason = mode === 'piece' ? multiPartsBlockReason(selectedParts, comment) : comment;
-  if (activeSession) delete of.workSessionV1111;
+  if (activeSession) { addWorkTimeRecordV1112(vehicle, of, activeSession, new Date().toISOString(), 0, true); delete of.workSessionV1111; }
   of.status = 'Bloqué';
   of.blockReason = reason;
   of.blockDetailsV8 = mode === 'piece' ? multiPartsBlockDetails(selectedParts, comment) : { type: 'other', comment };
@@ -9625,7 +9717,8 @@ function validateBulkBlock() {
     const of = vehicle ? ofForVehicleV5(vehicle, window._bulkBlockKey) : null;
     if (!vehicle || !of || qtyRemainingV5(of) <= 0 || of.status === 'Bloqué') return;
     const beforeSnapshot = progressSnapshot(vehicle);
-    if (activeWorkSessionV1111(of)) delete of.workSessionV1111;
+    const interruptedSessionV1149 = activeWorkSessionV1111(of);
+    if (interruptedSessionV1149) { addWorkTimeRecordV1112(vehicle, of, interruptedSessionV1149, now, 0, true); delete of.workSessionV1111; }
     of.status = 'Bloqué';
     of.blockReason = reason;
     of.blockDetailsV8 = blockDetails(mode, part, missing, comment);
@@ -10008,6 +10101,8 @@ function restoreAllV37() {
         if (!restored || !Array.isArray(restored.vehicles)) throw new Error('Ce fichier ne ressemble pas à une sauvegarde Suivi OF.');
         if (!confirm('Restaurer cette sauvegarde ?\n\nAttention : cela remplace les données actuellement affichées sur tous les postes.')) return;
 
+        if (!await drainBaseSaveV1148(persistentSaveOwnerV1126())) throw new Error('Une sauvegarde est encore en attente.');
+        restoringV1149=true; saveGateV1149();
         state = restored;
         if (data.basesExcel) localStorage.setItem(BASES_LS, JSON.stringify(data.basesExcel));
         if (data.partsCatalog) state.partsCatalogV8 = data.partsCatalog;
@@ -10025,21 +10120,26 @@ function restoreAllV37() {
         persistLocalStateV1130();
         render();
 
-        if (typeof window.requestFirebaseSave === 'function') {
+        if (typeof window.requestFirebaseSave !== 'function') throw new Error('Firebase indisponible.');
+        {
           const restoredPayload = {
             state: JSON.parse(JSON.stringify(state)),
             basesExcel: JSON.parse(localStorage.getItem(BASES_LS) || '{}')
           };
-          await window.requestFirebaseSave(true, restoredPayload, {
+          const restoredCommitV1149 = await window.requestFirebaseSave(true, restoredPayload, {
             silent: true,
             fullRestoreV1146: true
           });
+          if(!restoredCommitV1149) throw new Error('Restauration non confirmée par Firebase.');
         }
 
+        restoringV1149=false; saveGateV1149();
         alert('Restauration terminée et synchronisée Firebase.');
       } catch (e) {
         console.error('Restauration V11.46 :', e);
-        alert('Impossible de restaurer : ' + (e?.message || e));
+        const failedRestore=restoringV1149; restoringV1149=false;
+        if(failedRestore){baselineV1149=null;saveGateV1149();}
+        alert('Impossible de confirmer la restauration : ' + (e?.message || e) + (failedRestore?'\nActualise pour relire les données serveur.':''));
       }
     };
     reader.readAsText(file, 'utf-8');
@@ -10216,7 +10316,7 @@ initApp();
     const stable = stableDataFromCurrent();
     return {
       app: 'ELITT Suivi OF Web Firebase',
-      version: 11.48,
+      version: 11.49,
       updatedAt: new Date().toISOString(),
       state: stable.state,
       basesExcel: stable.basesExcel
@@ -10353,7 +10453,7 @@ initApp();
   function copyCriticalOFFromV1118(target, source){
     const keys = [
       'completedQty', 'status', 'doneBy', 'doneAt', 'blockReason',
-      'blockDetailsV8', 'workSessionV1111', 'syncUpdatedAtV1118'
+      'blockDetailsV8', 'workSessionV1111', 'syncUpdatedAtV1118', 'actionRevisionV1149'
     ];
     keys.forEach(key => {
       if(Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
@@ -10363,7 +10463,7 @@ initApp();
 
   // Copie les champs de chrono/statut d'un SAV lorsque sa version distante est plus récente.
   function copyCriticalSAVFromV1118(target, source){
-    const keys = ['savActual','savDone','savDoneAt','savWorkSessionV1114','savSyncUpdatedAtV1118'];
+    const keys = ['savActual','savDone','savDoneAt','savWorkSessionV1114','savSyncUpdatedAtV1118','savActionRevisionV1149'];
     keys.forEach(key => {
       if(Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
       else delete target[key];
@@ -10510,6 +10610,10 @@ initApp();
     const localRestoreTime = syncTimeV1118(local.restoreEpochV1146);
     const remoteGenerationNewer = remoteRestoreTime > localRestoreTime;
     const localGenerationNewer = localRestoreTime > remoteRestoreTime;
+    if (remoteGenerationNewer || localGenerationNewer) {
+      const selected = JSON.parse(JSON.stringify(remoteGenerationNewer ? remote : local));
+      delete selected.progressEventsV6; return selected;
+    }
 
     result.restoreEpochV1146 = remoteGenerationNewer
       ? (remote.restoreEpochV1146 || '')
@@ -10586,7 +10690,8 @@ initApp();
       result.history = JSON.parse(JSON.stringify(local.history || []));
     }else{
       result.notificationsV1115 = mergeArrayByIdV1118(remote.notificationsV1115, result.notificationsV1115, 300, 'at');
-      result.workTimesV1112 = mergeArrayByIdV1118(remote.workTimesV1112, result.workTimesV1112, 10000, 'finishedAt');
+      result.deletedWorkTimesV1149 = {...(remote.deletedWorkTimesV1149 || {}), ...(local.deletedWorkTimesV1149 || {})};
+      result.workTimesV1112 = mergeArrayByIdV1118(remote.workTimesV1112, result.workTimesV1112, 10000, 'finishedAt').filter(t => !result.deletedWorkTimesV1149[t.id]);
       result.history = mergeHistoryV1118(remote.history, result.history);
     }
 
@@ -10611,6 +10716,51 @@ initApp();
     return out;
   }
 
+
+  function guardProductionV1149(remote, local, baseline) {
+    if (!remote) return;
+    if (!baseline) throw conflictErrorV1149('ELITT_CONFLIT: État de référence absent. Recharge la page avant de refaire les actions.');
+    if ((remote.restoreEpochV1146 || '') !== baseline.epoch || (local.restoreEpochV1146 || '') !== baseline.epoch)
+      throw conflictErrorV1149('ELITT_CONFLIT: Une restauration a changé la génération des données.');
+    const rt = productionBaselineV1149(remote).tokens;
+    const lt = productionBaselineV1149(local).tokens;
+    const bt = baseline.tokens || {};
+    for (const key of new Set([...Object.keys(bt), ...Object.keys(lt)])) {
+      if (lt[key] === bt[key]) continue;
+      if (rt[key] !== bt[key]) {
+        const [vid, oid] = JSON.parse(key);
+        const v = (remote.vehicles || []).find(x=>x.id===vid) || (local.vehicles||[]).find(x=>x.id===vid);
+        const of = v?.ofs?.find(x=>x.id===oid);
+        throw conflictErrorV1149('ELITT_CONFLIT: '+(v?.vin || vid)+' — '+(of?.name || (oid ? 'OF '+oid : 'SAV'))+' a déjà été modifié sur un autre poste.');
+      }
+    }
+  }
+  function preserveProductionV1149(result, remote, local, baseline) {
+    if(!remote || !baseline) return result;
+    const rt = productionBaselineV1149(remote).tokens;
+    const lt = productionBaselineV1149(local).tokens;
+    const bt = baseline.tokens || {};
+    const rv = new Map((remote.vehicles||[]).map(v=>[v.id,v]));
+    const lv = new Map((local.vehicles||[]).map(v=>[v.id,v]));
+    for(const v of result.vehicles||[]) {
+      if(v.isSAV) {
+        const k=productionKeyV1149(v); const src=lt[k]!==bt[k]?lv.get(v.id):rv.get(v.id);
+        if(src) copyCriticalSAVFromV1118(v,src);
+      } else {
+        const ro=new Map((rv.get(v.id)?.ofs||[]).map(o=>[o.id,o]));
+        const lo=new Map((lv.get(v.id)?.ofs||[]).map(o=>[o.id,o]));
+        for(const of of v.ofs||[]) {
+          const k=productionKeyV1149(v,of); const src=lt[k]!==bt[k]?lo.get(of.id):ro.get(of.id);
+          if(src) copyCriticalOFFromV1118(of,src);
+        }
+      }
+    }
+    // Une action de production ne doit pas disparaître à cause d'une suppression/structure concurrente.
+    const resultTokens=productionBaselineV1149(result).tokens;
+    for(const key of Object.keys(lt)) if(lt[key]!==bt[key] && resultTokens[key]!==lt[key])
+      throw conflictErrorV1149('ELITT_CONFLIT: La structure du véhicule a changé pendant une action de production.');
+    return result;
+  }
 
   // Prépare le document final écrit dans la transaction Firestore.
   function mergePayloadForSaveV1118(remotePayload, localPayload){
@@ -10665,7 +10815,7 @@ initApp();
 
   // Enregistre dans une transaction afin qu'une machine avec un état ancien ne puisse plus annuler une Pause/Reprise récente.
   async function pushFirebaseNow(force = false, payloadOverride = null, options = {}){
-    if(!fbReady || !currentUser || !db) return null;
+    if(!fbReady || !currentUser || !db || tabBlockedV1149) return null;
 
     const saveUserUid = currentUser.uid;
     const saveGeneration = authSessionGenerationV1125;
@@ -10693,7 +10843,7 @@ initApp();
 
       const localPayload = {
         app: 'ELITT Suivi OF Web Firebase',
-        version: 11.48,
+        version: 11.49,
         updatedAt: new Date().toISOString(),
         state: stableSource.state,
         basesExcel: stableSource.basesExcel
@@ -10710,6 +10860,11 @@ initApp();
 
         const remotePayload = mainSnapshot.exists ? mainSnapshot.data() : null;
         const remoteProgressPayload = progressSnapshot.exists ? progressSnapshot.data() : null;
+        const receipt = options.receiptV1149 || '';
+        if (Number(remotePayload?.version) > 11.49) throw conflictErrorV1149('ELITT_CONFLIT: Une version plus récente du site est requise.');
+        if (receipt && (remotePayload?.saveReceiptsV1149 || []).includes(receipt)) return {mainPayload:remotePayload,progressPayload:remoteProgressPayload || {progressEventsV6:[]},removedPublicIdsV1146:[]};
+        const referenceBaseline = payloadOverride ? options.baselineV1149 : baselineV1149;
+        if (!options.fullRestoreV1146) guardProductionV1149(remotePayload?.state, localPayload.state, referenceBaseline);
 
         const remoteRestoreTime = syncTimeV1118(remotePayload?.state?.restoreEpochV1146);
         let localRestoreTime = syncTimeV1118(stableSource.state?.restoreEpochV1146);
@@ -10755,16 +10910,19 @@ initApp();
               basesExcel: JSON.parse(JSON.stringify(stableSource.basesExcel || {}))
             }
           : mergePayloadForSaveV1118(remotePayload, localPayload);
-        mainPayload.version = 11.48;
+        if(!options.fullRestoreV1146) preserveProductionV1149(mainPayload.state,remotePayload?.state,localPayload.state,referenceBaseline);
+        mainPayload.saveReceiptsV1149 = [...(remotePayload?.saveReceiptsV1149 || []).filter(x=>x!==receipt), ...(receipt?[receipt]:[])].slice(-150);
+        mainPayload.version = 11.49;
         mainPayload.updatedAt = new Date().toISOString();
         if(mainPayload.state) delete mainPayload.state.progressEventsV6;
 
         const progressPayload = {
           app: 'ELITT Suivi OF Web Firebase',
-          version: 11.48,
+          version: 11.49,
           kind: 'progressEventsV6',
           updatedAt: mainPayload.updatedAt,
-          progressEventsV6: mergedProgress
+          progressEventsV6: mergedProgress,
+          restoreEpochV1149: mainPayload.state?.restoreEpochV1146 || ''
         };
 
         // Ecriture complète du principal : indispensable pour supprimer réellement
@@ -10780,6 +10938,7 @@ initApp();
       }
 
       remoteProgressEventsV1139 = committed.progressPayload?.progressEventsV6 || [];
+      progressEpochV1149 = committed.progressPayload?.restoreEpochV1149 ?? null;
       lastMainPayloadV1139 = committed.mainPayload || null;
       legacySplitMigrationScheduledV1139 = false;
 
@@ -10845,6 +11004,7 @@ initApp();
   // Expose la sauvegarde Firebase. La file persistante peut fournir le snapshot
   // exact qu'elle veut confirmer, sans dépendre de l'état qui continue d'évoluer à l'écran.
   window.requestFirebaseSave = function requestFirebaseSave(force = false, payloadOverride = null, options = {}){
+    if(!payloadOverride && window.SUIVI_OF_LOCAL_PENDING_V1118) return flushSharedDataV1121();
     if(force || payloadOverride) return pushFirebaseNow(true, payloadOverride, options);
     return pushFirebaseNow(false, null, options);
   };
@@ -10904,7 +11064,7 @@ initApp();
     bar.innerHTML = `
       <div class="fbStatus">
         <span id="fbDot" class="fbDot"></span>
-        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.48</span>
+        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.49</span>
         <span class="connectedPersonBadgeV1116" id="fbConnectedPersonV1116" style="display:none">👤 <strong></strong></span>
         <span class="adminRoleBadgeV1117" id="adminRoleBadgeV1117" style="display:none">👑 ADMIN</span>
       </div>
@@ -10965,7 +11125,7 @@ initApp();
   function applyRemotePayload(data, force = false){
     if(!data || !data.state || !Array.isArray(data.state.vehicles)) return;
 
-    if(!force && window.SUIVI_OF_LOCAL_PENDING_V1118 === true){
+    if(!force && (window.SUIVI_OF_LOCAL_PENDING_V1118 === true || restoringV1149)){
       deferredRemotePayloadV1118 = data;
       setStatus('Sauvegarde locale prioritaire...', '');
       return;
@@ -10974,7 +11134,7 @@ initApp();
     const localUi = captureLocalUiStateV1120(state);
     const incomingEvents = mergedProgressEventsV1139(
       Array.isArray(data.state?.progressEventsV6) ? data.state.progressEventsV6 : [],
-      remoteProgressEventsV1139,
+      progressEpochV1149 !== null && progressEpochV1149 !== (data.state?.restoreEpochV1146 || '') ? [] : remoteProgressEventsV1139,
       Array.isArray(data.progressEventsV6) ? data.progressEventsV6 : []
     );
     const incomingMainState = mainStateForFirebaseV1139(data.state);
@@ -10990,13 +11150,13 @@ initApp();
     const actualBasesMatch = BASES_BRANDS_V1144.every(b =>
       canonicalBaseV1148(state.customTemplates?.[b] || []) === canonicalBaseV1148(serverBases[b] || []) &&
       canonicalBaseV1148(state.partsCatalogV8?.[b] || []) === canonicalBaseV1148(data.state.partsCatalogV8?.[b] || []));
-    if(!force && actualBasesMatch && incomingStableJSON === lastRemoteDataJSON){
+    if(!force && baselineV1149 && actualBasesMatch && incomingStableJSON === lastRemoteDataJSON){
       setStatus('Synchronisé Firebase', 'ok');
       return;
     }
 
     const currentStableJSON = JSON.stringify(stableDataFromCurrent());
-    if(!force && actualBasesMatch && incomingStableJSON === currentStableJSON){
+    if(!force && baselineV1149 && actualBasesMatch && incomingStableJSON === currentStableJSON){
       lastRemoteDataJSON = incomingStableJSON;
       setStatus('Synchronisé Firebase', 'ok');
       return;
@@ -11014,6 +11174,8 @@ initApp();
       if(typeof applyConnectedPersonV1116 === 'function') applyConnectedPersonV1116();
 
       persistLocalStateV1130();
+      baselineV1149 = productionBaselineV1149(state);
+      saveGateV1149();
       lastRemoteDataJSON = incomingStableJSON;
       render();
       applyVehicleDeepLinkV115();
@@ -11047,10 +11209,22 @@ initApp();
     }, 800);
   }
 
+  function acquireTabV1149(uid, generation) {
+    if (!navigator.locks?.request) return Promise.resolve(true);
+    return new Promise(resolve => {
+      navigator.locks.request('elitt-queue-v1149:'+uid,{ifAvailable:true},async lock => {
+        if(!lock || generation!==authSessionGenerationV1125){resolve(false);return;}
+        await new Promise(release => {releaseTabV1149=release;resolve(true);});
+      }).catch(e=>{console.warn('Verrou navigateur ELITT',e);resolve(false);});
+    });
+  }
   // Nettoie tout ce qui appartient à l'ancienne session Firebase.
   // Appelé dès que l'utilisateur Firebase change.
   function resetFirebaseAccountSessionV1125(){
     authSessionGenerationV1125 += 1;
+    if(releaseTabV1149){releaseTabV1149();releaseTabV1149=null;}
+    baselineV1149=null; conflictV1149=''; updateV1149=''; tabBlockedV1149=false; restoringV1149=false;
+    document.getElementById('saveGateV1149')?.remove();
     observedBaseRevisionsV1148 = null;
     ownBaseImportsV1148.clear();
     document.getElementById('baseRefreshV1148')?.remove();
@@ -11069,6 +11243,7 @@ initApp();
     deferredRemotePayloadV1118 = null;
     lastMainPayloadV1139 = null;
     remoteProgressEventsV1139 = [];
+    progressEpochV1149=null;
     legacySplitMigrationScheduledV1139 = false;
 
     // Les caches des QR ne doivent pas empêcher le nouveau compte de republier.
@@ -11150,6 +11325,7 @@ initApp();
       if(snapshot.exists){
         lastMainPayloadV1139 = snapshot.data();
         observeBaseChangesV1148(lastMainPayloadV1139);
+        if(Number(lastMainPayloadV1139.version)>11.49) { updateV1149='V'+lastMainPayloadV1139.version; saveGateV1149(); }
         const legacy = lastMainPayloadV1139?.state?.progressEventsV6;
         if(Array.isArray(legacy) && legacy.length){
           remoteProgressEventsV1139 = mergedProgressEventsV1139(legacy, remoteProgressEventsV1139, []);
@@ -11158,6 +11334,7 @@ initApp();
         scheduleLegacyProgressSplitV1139(lastMainPayloadV1139);
       }else{
         lastMainPayloadV1139 = null;
+        baselineV1149 = productionBaselineV1149(state); saveGateV1149();
         setStatus('Aucune donnée Firebase : restauration ou création possible', '');
       }
     }, error => {
@@ -11171,6 +11348,7 @@ initApp();
       if(generation !== authSessionGenerationV1125) return;
       if(!currentUser || currentUser.uid !== userUid) return;
 
+      progressEpochV1149 = snapshot.exists ? (snapshot.data()?.restoreEpochV1149 ?? null) : null;
       remoteProgressEventsV1139 = snapshot.exists && Array.isArray(snapshot.data()?.progressEventsV6)
         ? snapshot.data().progressEventsV6
         : [];
@@ -11212,7 +11390,7 @@ initApp();
       buildLogin();
       buildTopbar();
       auth = firebase.auth();
-      auth.onAuthStateChanged(user => {
+      auth.onAuthStateChanged(async user => {
         const previousUid = currentUser?.uid || '';
         const nextUid = user?.uid || '';
 
@@ -11240,6 +11418,11 @@ initApp();
           }
 
           login.classList.add('hidden');
+          saveGateV1149();
+          const lockGenerationV1149=authSessionGenerationV1125;
+          const acquiredV1149=await acquireTabV1149(user.uid,lockGenerationV1149);
+          if(lockGenerationV1149!==authSessionGenerationV1125)return;
+          if(!acquiredV1149){tabBlockedV1149=true;saveGateV1149();return;}
           setStatus('Connecté Firebase', 'ok');
 
           const badge = document.getElementById('fbConnectedPersonV1116');
@@ -11262,6 +11445,7 @@ initApp();
 
           if(!recoveredPendingV1126) render();
           startSnapshot();
+          checkSiteVersionV1149();
         }else{
           window.SUIVI_OF_CONNECTED_UID_V1126 = '';
           window.SUIVI_OF_CONNECTED_EMAIL_V1116 = '';
@@ -11312,6 +11496,14 @@ initApp();
     }
   });
 
+  async function checkSiteVersionV1149(){
+    if(!currentUser || location.protocol==='file:') return;
+    try {const response=await fetch(new URL('elitt-version.json',location.href),{cache:'no-store'}); if(!response.ok)return;
+      const manifest=await response.json(); if(Number(manifest.version)>11.49){updateV1149='V'+manifest.version;saveGateV1149();}
+    }catch(e){} // Firebase reste la seconde source de version.
+  }
+  setInterval(checkSiteVersionV1149,120000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkSiteVersionV1149();});
   window.addEventListener('load', initFirebase);
 })();
 
