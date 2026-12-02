@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.49 Fiabilité multi-postes</title>
+<title>ELITT - Suivi OF - V11.51 Administration</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -2038,9 +2038,26 @@ main>header.workshopHeaderV1135{
   .workshopRunningRowV1135 span:nth-child(5){display:none}
 }
 
+
+/* V11.51 — Menu administration, sans changement des droits ni des actions métier. */
+.adminGearV1151{position:relative;display:inline-block;vertical-align:middle;white-space:normal;text-align:left}
+.adminGearV1151>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;padding:7px 12px;border:1px solid #385579;border-radius:10px;background:#28415f;color:#eaf2ff;font-weight:800;font-size:13px;user-select:none}
+.adminGearV1151>summary::-webkit-details-marker{display:none}
+.adminGearV1151>summary:hover,.adminGearV1151[open]>summary{background:#365780;border-color:#60a5fa}
+.adminGearV1151>summary:focus-visible{outline:2px solid #60a5fa;outline-offset:3px}
+.adminGearPanelV1151{display:grid;gap:6px;padding:10px;background:#0d1f38;border:1px solid #385579;border-radius:12px}
+.adminGearGlobalV1151>.adminGearPanelV1151{position:absolute;right:0;top:calc(100% + 8px);width:min(270px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow:auto;box-shadow:0 12px 30px #0008;z-index:9}
+.adminGearHeadingV1151{font-size:10px;font-weight:900;letter-spacing:.08em;color:#9cb2d1;margin:7px 2px 2px}
+.adminGearPanelV1151 button{width:100%;text-align:left;white-space:normal;font-size:12px;margin:0!important}
+.adminGearLocalV1151>summary{min-height:30px;min-width:34px;padding:3px 8px;font-size:18px}
+.adminGearLocalV1151>.adminGearPanelV1151{margin-top:5px;min-width:96px;padding:5px;gap:5px}
+.adminGearLocalV1151 .adminGearPanelV1151 button{display:block!important;min-width:0!important;height:auto!important;padding:7px!important;font-size:11px!important}
+.dashActionsV1134{align-items:flex-start}
+@media(max-width:600px){.adminGearGlobalV1151>summary span{display:none}.adminGearGlobalV1151>summary{font-size:19px;min-width:38px}.adminGearGlobalV1151>.adminGearPanelV1151{position:fixed;top:65px;right:12px;max-height:calc(100dvh - 85px)}}
+
 </style>
 </head>
-<body><div class="app"><aside><div class="brand"><img class="logo" src="logo_elitt.png" alt="Elitt"></div><nav id="nav"></nav></aside><main><header><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="mainHeaderActions"><div class="headerGroup" data-admin-only-v1117><button class="alt" onclick="page='planadmin';render()">📋 Planification</button><button onclick="openVehicle()">+ Véhicule</button><button class="good" onclick="openSAV()">+ SAV</button></div><div class="headerGroup"><button class="alt" data-admin-only-v1117 onclick="openExcelImport()">Bases OF + pièces</button><button class="alt" onclick="openGlobalTrackingQRV117()">▦ QR Suivi global</button></div></div></header><section id="view"></section></main></div>
+<body><div class="app"><aside><div class="brand"><img class="logo" src="logo_elitt.png" alt="Elitt"></div><nav id="nav"></nav></aside><main><header><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="mainHeaderActions"><div class="headerGroup"><button class="alt" onclick="openGlobalTrackingQRV117()">▦ QR Suivi global</button></div></div></header><section id="view"></section></main></div>
 <div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
 <script>
 /*
@@ -2242,7 +2259,7 @@ function loadOptionalScriptV1130(src, globalName) {
 
 function ensureSheetJSV1130() {
   return loadOptionalScriptV1130(
-    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+    'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
     'XLSX'
   );
 }
@@ -2664,7 +2681,7 @@ function timesPageV1112() {
           </td>
           <td>${escHtml(deltaDisplay)}</td>
           <td>${workPerformanceBadgeV1112(item.durationMinutes, item.plannedMinutes)}</td>
-          <td>${isAdminV1117() ? `<button class="small bad" onclick="deleteWorkTimeV1112('${item.id}')">Suppr.</button>` : '<span class="muted">—</span>'}</td>
+          <td>${isAdminV1117() ? adminGearActionsV1151(`<button class="small bad" onclick="deleteWorkTimeV1112('${item.id}')">Suppr.</button>`) : '<span class="muted">—</span>'}</td>
         </tr>`;
       }).join('')}</tbody></table></div>`
     : '<div class="card">Aucun temps chronométré avec ces filtres. Les validations faites uniquement avec « Fait +1 » n’ont pas de durée.</div>';
@@ -2807,6 +2824,7 @@ function applyRoleUiV1117() {
 
   document.querySelectorAll('[data-admin-only-v1117]').forEach(element => {
     element.style.display = admin ? '' : 'none';
+    if (!admin && element.matches('details')) element.open = false;
   });
 
   const badge = document.getElementById('adminRoleBadgeV1117');
@@ -2921,7 +2939,7 @@ window.addEventListener('storage', event => {
 // pour éviter de modifier toute la logique métier existante.
 // -----------------------------------------------------------------------------
 
-// V11.49 — contrôles optimistes des actions de production.
+// V11.51 — contrôles optimistes des actions de production.
 let baselineV1149 = null;
 let progressEpochV1149 = null;
 let conflictV1149 = '';
@@ -4388,7 +4406,7 @@ function renderSAVRealizationV1114() {
       <td><b>${fmtHoursMinutesV11122(actual)}</b></td>
       <td>${savWorkStatusHtmlV1114(vehicle)}</td>
       <td>${worker}</td>
-      <td class="actions">${savWorkButtonsV1114(vehicle)}${isAdminV1117() ? `<button class="small alt" onclick="openVehicleDetail('${vehicle.id}')">Ouvrir</button>` : ''}</td>
+      <td class="actions">${savWorkButtonsV1114(vehicle)}${adminGearActionsV1151(`<button class="small alt" onclick="openVehicleDetail('${vehicle.id}')">Ouvrir</button>`)}</td>
     </tr>`;
   }).join('');
 
@@ -4471,12 +4489,34 @@ function navIconV1131(key) {
   return icons[key] || '';
 }
 
+// Les actions contextuelles restent attachées à leur véhicule ou leur enregistrement.
+function adminGearActionsV1151(actions, label = 'Actions administrateur') {
+  if (!isAdminV1117()) return '';
+  return `<details class="adminGearV1151 adminGearLocalV1151" data-admin-only-v1117>
+    <summary title="${escHtml(label)}" aria-label="${escHtml(label)}">⚙</summary>
+    <div class="adminGearPanelV1151">${actions}</div>
+  </details>`;
+}
+// Fermer les menus après sélection, clic extérieur ou Échap, sans modifier les callbacks.
+document.addEventListener('click', event => {
+  document.querySelectorAll('details.adminGearV1151[open]').forEach(menu => {
+    if (!menu.contains(event.target) || event.target.closest('button')) menu.open = false;
+  });
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll('details.adminGearV1151[open]').forEach(menu => {
+    const hadFocus = menu.contains(document.activeElement);
+    menu.open = false;
+    if (hadFocus) menu.querySelector('summary')?.focus();
+  });
+});
+
 // Construit les boutons du menu latéral avec icônes et met en évidence la page active.
 function renderNav() {
   const nav = document.getElementById('nav');
-  const visiblePages = isAdminV1117()
-    ? pages
-    : pages.filter(([key]) => !['people', 'archives'].includes(key));
+  // Les pages d'administration sont accessibles depuis l'engrenage général.
+  const visiblePages = pages.filter(([key]) => !adminOnlyPageV1117(key));
 
   nav.innerHTML = visiblePages.map(([key, label]) =>
     `<button class="${page === key ? 'active' : ''}" onclick="page='${key}';render()" title="${escHtml(label)}">
@@ -5118,6 +5158,7 @@ function buildPublicVinPayloadV116(vehicle, estimatedEnd) {
   });
   return {
     publicVersion: 1,
+    siteVersion: 11.51,
     publicId: vehicle.publicIdV116 || '',
     vin: String(vehicle.vin || ''),
     phases,
@@ -5215,6 +5256,7 @@ function buildPublicGlobalPayloadV117(estimates = {}) {
     });
   return {
     publicVersion: 2,
+    siteVersion: 11.51,
     vehicles,
     inProgressTotal: vehicles.reduce((sum, vehicle) => sum + (Number(vehicle.inProgressCount) || 0), 0),
     updatedAt: new Date().toISOString()
@@ -5710,10 +5752,10 @@ function vehicleTable(list, estimates = null, isArchive = false, alreadyNormaliz
     const actions = !isAdminV1117()
       ? `${noteButton}<span class="adminRestrictedHintV1117">🔒 Gestion admin</span>`
       : isArchive
-        ? `<button class="small good" onclick="openVehicleDetail('${vehicle.id}')">Ouvrir</button><button class="small alt" onclick="restoreVehicle('${vehicle.id}')">Restaurer</button><button class="small bad" onclick="delVehicle('${vehicle.id}')">Suppr.</button>`
+        ? adminGearActionsV1151(`<button class="small good" onclick="openVehicleDetail('${vehicle.id}')">Ouvrir</button><button class="small alt" onclick="restoreVehicle('${vehicle.id}')">Restaurer</button><button class="small bad" onclick="delVehicle('${vehicle.id}')">Suppr.</button>`)
         : sav
-          ? `<button class="small good" onclick="openVehicleDetail('${vehicle.id}')">Ouvrir</button><button class="small alt" onclick="openSAV('${vehicle.id}')">Modifier SAV</button><button class="small warn" onclick="archiveVehicle('${vehicle.id}')">Archiver</button><button class="small bad" onclick="delVehicle('${vehicle.id}')">Suppr.</button>`
-          : `${noteButton}<button class="small good" onclick="openVehicleDetail('${vehicle.id}')">Ouvrir</button><button class="small alt" onclick="openVehicle('${vehicle.id}')">Modifier</button><button class="small warn" onclick="archiveVehicle('${vehicle.id}')">Archiver</button><button class="small bad" onclick="delVehicle('${vehicle.id}')">Suppr.</button>`;
+          ? adminGearActionsV1151(`<button class="small good" onclick="openVehicleDetail('${vehicle.id}')">Ouvrir</button><button class="small alt" onclick="openSAV('${vehicle.id}')">Modifier SAV</button><button class="small warn" onclick="archiveVehicle('${vehicle.id}')">Archiver</button><button class="small bad" onclick="delVehicle('${vehicle.id}')">Suppr.</button>`)
+          : `${noteButton}${adminGearActionsV1151(`<button class="small good" onclick="openVehicleDetail('${vehicle.id}')">Ouvrir</button><button class="small alt" onclick="openVehicle('${vehicle.id}')">Modifier</button><button class="small warn" onclick="archiveVehicle('${vehicle.id}')">Archiver</button><button class="small bad" onclick="delVehicle('${vehicle.id}')">Suppr.</button>`)}`;
     const savStatus = sav ? savWorkStatusV1114(vehicle) : null;
     const options = sav
       ? `<span class="savbadge ${vehicle.savDone ? 'savdone' : ''}">SAV • ${escHtml(savStatus.label)}</span>${savStatus.person ? `<div class="muted" style="margin-top:5px">${escHtml(savStatus.person)}</div>` : ''}`
@@ -6334,9 +6376,6 @@ function planningPageV1124() {
   }).join('') : `<div class="planningEmptyV1124">Aucune tâche ne t’a encore été attribuée.</div>`;
 
   document.getElementById('view').innerHTML = `
-    ${isAdminV1117() ? `<div class="toolbar" style="justify-content:flex-end;margin-bottom:12px">
-      <button onclick="page='planadmin';render()">⚙ Gérer la planification</button>
-    </div>` : ''}
 
     <div class="myPlanningKpisV1124">
       <div class="card"><b>À faire</b><div class="kpi">${pendingItems.length}</div><div class="muted">${doneItems.length} terminé${doneItems.length > 1 ? 's' : ''}</div></div>
@@ -7413,7 +7452,7 @@ function dashboardVehicleTableV1134(vehicles, estimates) {
     const noteButton = `<button class="${vehicleHasNoteV1122(vehicle) ? 'warn' : 'alt'}" onclick="openVehicleNoteV1122('${vehicle.id}')">Note</button>`;
 
     const actions = isAdminV1117()
-      ? `${noteButton}<button class="good" onclick="openVehicleDetail('${vehicle.id}')">Ouvrir</button><button class="alt" onclick="openVehicle('${vehicle.id}')">Modifier</button>`
+      ? `${noteButton}${adminGearActionsV1151(`<button class="good" onclick="openVehicleDetail('${vehicle.id}')">Ouvrir</button><button class="alt" onclick="openVehicle('${vehicle.id}')">Modifier</button>`)}`
       : `${noteButton}<span class="adminRestrictedHintV1117">🔒</span>`;
 
     const searchable = [
@@ -10316,7 +10355,7 @@ initApp();
     const stable = stableDataFromCurrent();
     return {
       app: 'ELITT Suivi OF Web Firebase',
-      version: 11.49,
+      version: 11.51,
       updatedAt: new Date().toISOString(),
       state: stable.state,
       basesExcel: stable.basesExcel
@@ -10762,6 +10801,26 @@ initApp();
     return result;
   }
 
+  // V11.51 : les opérateurs ne réécrivent jamais les champs réservés à l'administration.
+  // Les règles Firestore contrôlent indépendamment la même frontière.
+  function preserveAdminFieldsV1150(mainPayload, remotePayload, userEmail){
+    const admin = String(userEmail || '').trim().toLowerCase() === 'olivier@elitt.com';
+    if(admin) return mainPayload;
+    if(!remotePayload || !remotePayload.state) throw conflictErrorV1149('ELITT_CONFLIT: Initialisation de la base réservée à Olivier.');
+    const operational = ['vehicles','history','notificationsV1115','workTimesV1112'];
+    const merged = mainPayload.state || {};
+    const original = JSON.parse(JSON.stringify(remotePayload.state));
+    for(const key of operational) {
+      if(Object.prototype.hasOwnProperty.call(merged,key)) original[key] = merged[key];
+    }
+    if((original.vehicles || []).length !== (remotePayload.state.vehicles || []).length)
+      throw conflictErrorV1149('ELITT_CONFLIT: Création ou suppression de véhicule réservée à Olivier.');
+    delete original.progressEventsV6;
+    mainPayload.state = original;
+    mainPayload.basesExcel = JSON.parse(JSON.stringify(remotePayload.basesExcel || {}));
+    return mainPayload;
+  }
+
   // Prépare le document final écrit dans la transaction Firestore.
   function mergePayloadForSaveV1118(remotePayload, localPayload){
     const cleanLocalPayload = {
@@ -10843,7 +10902,7 @@ initApp();
 
       const localPayload = {
         app: 'ELITT Suivi OF Web Firebase',
-        version: 11.49,
+        version: 11.51,
         updatedAt: new Date().toISOString(),
         state: stableSource.state,
         basesExcel: stableSource.basesExcel
@@ -10861,7 +10920,9 @@ initApp();
         const remotePayload = mainSnapshot.exists ? mainSnapshot.data() : null;
         const remoteProgressPayload = progressSnapshot.exists ? progressSnapshot.data() : null;
         const receipt = options.receiptV1149 || '';
-        if (Number(remotePayload?.version) > 11.49) throw conflictErrorV1149('ELITT_CONFLIT: Une version plus récente du site est requise.');
+        if(options.fullRestoreV1146 && String(currentUser.email || '').trim().toLowerCase() !== 'olivier@elitt.com')
+          throw conflictErrorV1149('ELITT_CONFLIT: Restauration réservée à Olivier.');
+        if (Number(remotePayload?.version) > 11.51) throw conflictErrorV1149('ELITT_CONFLIT: Une version plus récente du site est requise.');
         if (receipt && (remotePayload?.saveReceiptsV1149 || []).includes(receipt)) return {mainPayload:remotePayload,progressPayload:remoteProgressPayload || {progressEventsV6:[]},removedPublicIdsV1146:[]};
         const referenceBaseline = payloadOverride ? options.baselineV1149 : baselineV1149;
         if (!options.fullRestoreV1146) guardProductionV1149(remotePayload?.state, localPayload.state, referenceBaseline);
@@ -10911,14 +10972,15 @@ initApp();
             }
           : mergePayloadForSaveV1118(remotePayload, localPayload);
         if(!options.fullRestoreV1146) preserveProductionV1149(mainPayload.state,remotePayload?.state,localPayload.state,referenceBaseline);
+        preserveAdminFieldsV1150(mainPayload, remotePayload, currentUser.email);
         mainPayload.saveReceiptsV1149 = [...(remotePayload?.saveReceiptsV1149 || []).filter(x=>x!==receipt), ...(receipt?[receipt]:[])].slice(-150);
-        mainPayload.version = 11.49;
+        mainPayload.version = 11.51;
         mainPayload.updatedAt = new Date().toISOString();
         if(mainPayload.state) delete mainPayload.state.progressEventsV6;
 
         const progressPayload = {
           app: 'ELITT Suivi OF Web Firebase',
-          version: 11.49,
+          version: 11.51,
           kind: 'progressEventsV6',
           updatedAt: mainPayload.updatedAt,
           progressEventsV6: mergedProgress,
@@ -10996,6 +11058,9 @@ initApp();
     }catch(e){
       console.error(e);
       setStatus('Erreur sauvegarde Firebase', 'bad');
+      if(e?.code === 'permission-denied' || e?.code === 'firestore/permission-denied') {
+        throw conflictErrorV1149('ELITT_CONFLIT: Firebase a refusé la sauvegarde. Vérifie les droits du compte et la version du site avec Olivier.');
+      }
       if(!options?.silent) alert('Erreur sauvegarde Firebase : ' + e.message);
       throw e;
     }
@@ -11064,7 +11129,7 @@ initApp();
     bar.innerHTML = `
       <div class="fbStatus">
         <span id="fbDot" class="fbDot"></span>
-        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.49</span>
+        <span id="fbStatusText">Connexion Firebase...</span><span class="muted">V11.51</span>
         <span class="connectedPersonBadgeV1116" id="fbConnectedPersonV1116" style="display:none">👤 <strong></strong></span>
         <span class="adminRoleBadgeV1117" id="adminRoleBadgeV1117" style="display:none">👑 ADMIN</span>
       </div>
@@ -11074,10 +11139,24 @@ initApp();
           <span class="notificationBellLabelV1115">Notifications</span>
           <span class="notificationBadgeV1115 empty" id="notificationBadgeV1115">0</span>
         </button>
-        <button class="small alt" id="fbExportBasesV1140" data-admin-only-v1117 title="Télécharger les bases OF réellement utilisées par le site">⬇ Exporter bases OF</button>
-        <button class="small alt" id="fbForceSave" data-admin-only-v1117>Forcer sauvegarde</button>
-        <button class="small alt" id="fbBackupData" data-admin-only-v1117>Sauvegarder données</button>
-        <button class="small alt" id="fbRestoreData" data-admin-only-v1117>Restaurer données</button>
+        <details id="adminGearV1151" class="adminGearV1151 adminGearGlobalV1151" data-admin-only-v1117 style="display:none">
+          <summary title="Administration" aria-label="Administration">⚙ <span>Administration</span></summary>
+          <div class="adminGearPanelV1151">
+            <div class="adminGearHeadingV1151">PRODUCTION</div>
+            <button type="button" class="alt" onclick="page='planadmin';render()">Planification</button>
+            <button type="button" onclick="openVehicle()">+ Véhicule</button>
+            <button type="button" class="good" onclick="openSAV()">+ SAV</button>
+            <button type="button" class="alt" onclick="page='people';render()">Personnes et horaires</button>
+            <button type="button" class="alt" onclick="page='archives';render()">Archives</button>
+            <div class="adminGearHeadingV1151">BASES EXCEL</div>
+            <button type="button" class="alt" onclick="openExcelImport()">Bases OF + pièces</button>
+            <button type="button" class="alt" id="fbExportBasesV1140" title="Télécharger les bases OF réellement utilisées par le site">Exporter bases OF</button>
+            <div class="adminGearHeadingV1151">SAUVEGARDES</div>
+            <button type="button" class="alt" id="fbForceSave">Forcer sauvegarde</button>
+            <button type="button" class="alt" id="fbBackupData">Sauvegarder données</button>
+            <button type="button" class="warn" id="fbRestoreData">Restaurer données</button>
+          </div>
+        </details>
         <button class="small bad" id="fbLogout">Déconnexion</button>
       </div>`;
     main.prepend(bar);
@@ -11325,7 +11404,7 @@ initApp();
       if(snapshot.exists){
         lastMainPayloadV1139 = snapshot.data();
         observeBaseChangesV1148(lastMainPayloadV1139);
-        if(Number(lastMainPayloadV1139.version)>11.49) { updateV1149='V'+lastMainPayloadV1139.version; saveGateV1149(); }
+        if(Number(lastMainPayloadV1139.version)>11.51) { updateV1149='V'+Number(lastMainPayloadV1139.version).toFixed(2); saveGateV1149(); }
         const legacy = lastMainPayloadV1139?.state?.progressEventsV6;
         if(Array.isArray(legacy) && legacy.length){
           remoteProgressEventsV1139 = mergedProgressEventsV1139(legacy, remoteProgressEventsV1139, []);
@@ -11499,7 +11578,7 @@ initApp();
   async function checkSiteVersionV1149(){
     if(!currentUser || location.protocol==='file:') return;
     try {const response=await fetch(new URL('elitt-version.json',location.href),{cache:'no-store'}); if(!response.ok)return;
-      const manifest=await response.json(); if(Number(manifest.version)>11.49){updateV1149='V'+manifest.version;saveGateV1149();}
+      const manifest=await response.json(); if(Number(manifest.version)>11.51){updateV1149='V'+Number(manifest.version).toFixed(2);saveGateV1149();}
     }catch(e){} // Firebase reste la seconde source de version.
   }
   setInterval(checkSiteVersionV1149,120000);
