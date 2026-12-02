@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELITT - Suivi OF - V11.44 Synchro Bases OF Multi-Postes</title>
+<title>ELITT - Suivi OF - V11.46 Audit Complet Fiabilité</title>
 <style>
 :root{--bg:#071426;--panel:#0e1e35;--panel2:#122743;--text:#eaf2ff;--muted:#9cb2d1;--line:#284262;--blue:#3b82f6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--pill:#18375f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:var(--blue);cursor:pointer}button.alt{background:#28415f}button.good{background:var(--green)}button.warn{background:var(--orange);color:#071426}button.bad{background:var(--red)}button.small{padding:8px 10px;font-size:13px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}aside{background:#081830;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:170px;height:auto;border-radius:0;background:transparent;display:block;object-fit:contain}.brand{align-items:flex-start}nav button{width:100%;text-align:left;background:transparent;margin:4px 0;color:var(--text)}nav button.active,nav button:hover{background:#1b2f51}main{padding:20px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}h1{margin:0 0 6px;font-size:28px}p{color:var(--muted);margin:0}.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}.kpi{font-size:30px;font-weight:900;margin-top:6px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}table{width:100%;border-collapse:separate;border-spacing:0;min-width:1000px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bcd2f2;background:#0b1b33}td.desc{white-space:normal;min-width:280px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:var(--pill);font-weight:800;font-size:12px;color:#cfe2ff}.progress{height:10px;background:#203654;border-radius:999px;overflow:hidden;min-width:140px}.bar{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.dialog{background:#0d1f38;border:1px solid var(--line);border-radius:20px;padding:18px;width:min(720px,96vw);max-height:92vh;overflow:auto}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:6px;font-weight:700;color:#dceaff}input,select,textarea{background:#081830;color:#fff;border:1px solid #385579;border-radius:12px;padding:10px}textarea{min-height:90px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-start}.actions.wrap{flex-wrap:wrap}td.actions{min-width:290px}.actions button{min-width:74px;text-align:center}.checkrow{display:flex!important;align-items:center;gap:10px;background:#081830;border:1px solid #385579;border-radius:12px;padding:10px}.checkrow input{width:18px;height:18px}.actions{align-items:center!important}.tablewrap td.actions{vertical-align:middle!important}td,th{line-height:1.25}.tablewrap table td{vertical-align:middle}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar label{display:flex;align-items:center;gap:8px;font-weight:800;color:#dceaff}.toolbar select{min-width:180px}.searchbox{width:min(520px,100%);font-size:16px}@media(max-width:900px){.app{grid-template-columns:1fr}aside{height:auto;position:relative}.cards{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
@@ -2948,8 +2948,104 @@ function basesMetaV1144(bases) {
   return meta && typeof meta === 'object' ? meta : {};
 }
 
+function syncTimeV1145(value) {
+  const time = new Date(value || 0).getTime();
+  return Number.isFinite(time) ? time : 0;
+}
+
+
+// V11.46 - Une restauration JSON complète crée une nouvelle génération logique.
+// Ainsi, un poste resté ouvert avant la restauration ne peut pas réinjecter
+// ensuite des véhicules, temps, historiques ou paramètres volontairement retirés.
+function stampFullRestoreV1146() {
+  const now = new Date().toISOString();
+  state.restoreEpochV1146 = now;
+  state.peopleSyncUpdatedAtV1145 = now;
+  state.planningSyncUpdatedAtV1124 = now;
+  state.deletedVehiclesV1145 = state.deletedVehiclesV1145 && typeof state.deletedVehiclesV1145 === 'object'
+    ? state.deletedVehiclesV1145
+    : {};
+
+  (state.vehicles || []).forEach(vehicle => {
+    vehicle.vehicleSyncUpdatedAtV1145 = now;
+    vehicle.archiveSyncUpdatedAtV1145 = now;
+    if (vehicle.isSAV) {
+      vehicle.savSyncUpdatedAtV1118 = now;
+      vehicle.ofs = [];
+    } else {
+      vehicle.ofStructureSyncUpdatedAtV1145 = now;
+      (vehicle.ofs || []).forEach(of => {
+        of.syncUpdatedAtV1118 = now;
+      });
+    }
+  });
+
+  // Les trois bases restaurées deviennent explicitement la nouvelle référence.
+  const current = persistentBasesSnapshotV1126();
+  const stampedBases = {
+    Renault: Array.isArray(current?.Renault) ? current.Renault : [],
+    Mercedes: Array.isArray(current?.Mercedes) ? current.Mercedes : [],
+    MAN: Array.isArray(current?.MAN) ? current.MAN : [],
+    [BASES_META_FIELD_V1144]: {
+      ...basesMetaV1144(current),
+      Renault: now,
+      Mercedes: now,
+      MAN: now
+    }
+  };
+  localStorage.setItem(BASES_LS, JSON.stringify(stampedBases));
+  persistentBasesCacheV1130 = stampedBases;
+  return now;
+}
+
 function basesBrandTimestampV1144(bases, brand) {
-  return syncTimeV1118(basesMetaV1144(bases)?.[brand]);
+  return syncTimeV1145(basesMetaV1144(bases)?.[brand]);
+}
+
+// V11.45 - Horodatages structurels pour protéger les modifications multi-postes.
+function touchVehicleMetaV1145(vehicle, at = new Date().toISOString()) {
+  if (!vehicle) return '';
+  vehicle.vehicleSyncUpdatedAtV1145 = at;
+  return at;
+}
+
+function touchVehicleOFStructureV1145(vehicle, at = new Date().toISOString()) {
+  if (!vehicle) return '';
+  vehicle.ofStructureSyncUpdatedAtV1145 = at;
+  return at;
+}
+
+function touchVehicleArchiveV1145(vehicle, at = new Date().toISOString()) {
+  if (!vehicle) return '';
+  vehicle.archiveSyncUpdatedAtV1145 = at;
+  return at;
+}
+
+function touchPeopleV1145(at = new Date().toISOString()) {
+  state.peopleSyncUpdatedAtV1145 = at;
+  return at;
+}
+
+function markVehicleDeletedV1145(id, at = new Date().toISOString()) {
+  if (!id) return '';
+  if (!state.deletedVehiclesV1145 || typeof state.deletedVehiclesV1145 !== 'object' || Array.isArray(state.deletedVehiclesV1145)) {
+    state.deletedVehiclesV1145 = {};
+  }
+  state.deletedVehiclesV1145[id] = at;
+  return at;
+}
+
+// Corrige les mappings métier connus sans modifier les quantités ni l'avancement.
+function normalizeKnownOptionMappingsV1145() {
+  const fix = of => {
+    const name = String(of?.name || '').trim().toUpperCase();
+    const desc = String(of?.desc || '').trim().toUpperCase();
+    if (name === 'U40-SE3' && desc.includes('BOUTONS TRIO')) {
+      of.option = 'OPTION TRIOCEROS';
+    }
+  };
+  (state.customTemplates?.Mercedes || []).forEach(fix);
+  (state.vehicles || []).filter(v => String(v?.brand || '').toUpperCase() === 'MERCEDES').forEach(v => (v.ofs || []).forEach(fix));
 }
 
 // Marque uniquement les marques réellement importées comme nouvelles.
@@ -3806,6 +3902,7 @@ function normalizePeople() {
   // V11.29 : comptes atelier ajoutés au code.
   // Sur une base Firebase déjà existante, on ajoute automatiquement les personnes
   // si elles ne sont pas encore présentes, sans toucher aux autres personnes.
+  let peopleAutoChangedV1145 = false;
   ['Maël', 'Lucas'].forEach(requiredName => {
     const exists = state.people.some(person =>
       String(personName(person) || '').trim().toLocaleLowerCase('fr-FR') ===
@@ -3820,8 +3917,10 @@ function normalizePeople() {
         schedule: defaultSchedule('39h'),
         vacations: []
       });
+      peopleAutoChangedV1145 = true;
     }
   });
+  if (peopleAutoChangedV1145) touchPeopleV1145();
 
   const connected = typeof connectedPersonV1116 === 'function' ? connectedPersonV1116() : '';
   if (connected) {
@@ -3845,6 +3944,9 @@ function normalizeAll() {
   state.workTimesV1112 = Array.isArray(state.workTimesV1112) ? state.workTimesV1112 : [];
   state.notificationsV1115 = Array.isArray(state.notificationsV1115) ? state.notificationsV1115 : [];
   state.planningV1124 = Array.isArray(state.planningV1124) ? state.planningV1124 : [];
+  state.deletedVehiclesV1145 = (state.deletedVehiclesV1145 && typeof state.deletedVehiclesV1145 === 'object' && !Array.isArray(state.deletedVehiclesV1145))
+    ? state.deletedVehiclesV1145
+    : {};
   normalizePlanningV1124();
   // On garde les 300 notifications les plus récentes afin de ne pas alourdir le document Firebase.
   state.notificationsV1115 = state.notificationsV1115
@@ -3860,6 +3962,7 @@ function normalizeAll() {
   });
   normalizePeople();
   normalizeQtyAllV5();
+  normalizeKnownOptionMappingsV1145();
   normalizeSAVWorkV1114();
   migrateWorkTimesV1112();
   ['Renault', 'Mercedes', 'MAN', 'Autre'].forEach(brand => {
@@ -4854,7 +4957,10 @@ function generatePublicVinIdV116() {
 // Garantit qu'un camion possède un identifiant public stable ; cet identifiant ne change plus ensuite.
 function ensureVehiclePublicIdV116(vehicle) {
   if (!vehicle || isSAV(vehicle)) return '';
-  if (!vehicle.publicIdV116) vehicle.publicIdV116 = generatePublicVinIdV116();
+  if (!vehicle.publicIdV116) {
+    vehicle.publicIdV116 = generatePublicVinIdV116();
+    touchVehicleMetaV1145(vehicle);
+  }
   return vehicle.publicIdV116;
 }
 
@@ -7537,6 +7643,7 @@ function saveVehicle(id) {
   const oldBrand = vehicle.brand;
   const oldBase = vehicle.selectedBase !== false;
   const oldOptions = Array.isArray(vehicle.selectedOptions) ? vehicle.selectedOptions.slice() : [];
+  let structureChangedV1145 = isNew;
   Object.assign(vehicle, {
     vin: document.getElementById('vin').value.trim(),
     brand: document.getElementById('brand').value,
@@ -7551,6 +7658,7 @@ function saveVehicle(id) {
     const includeBase = !!document.getElementById('createBase')?.checked;
     const options = selectedOptionValues();
     const changed = isNew || oldBrand !== vehicle.brand || oldBase !== includeBase || !sameOptions(oldOptions, options);
+    structureChangedV1145 = structureChangedV1145 || changed;
     vehicle.selectedBase = includeBase;
     vehicle.selectedOptions = options;
     if (isNew) {
@@ -7563,6 +7671,8 @@ function saveVehicle(id) {
     vehicle.selectedBase = false;
     vehicle.selectedOptions = [];
   }
+  touchVehicleMetaV1145(vehicle);
+  if (structureChangedV1145) touchVehicleOFStructureV1145(vehicle);
   logAction(isNew ? 'Véhicule créé' : 'Véhicule modifié', vehicle, null, '');
   state.realVin = vehicle.id;
   closeModal();
@@ -7575,6 +7685,7 @@ function delVehicle(id) {
   const vehicle = state.vehicles.find(item => item.id === id);
   if (!vehicle || !confirm('Supprimer ce véhicule ?')) return;
   const publicId = vehicle.publicIdV116 || '';
+  markVehicleDeletedV1145(id);
   logAction(isSAV(vehicle) ? 'SAV supprimé' : 'Véhicule supprimé', vehicle, null, '');
   state.vehicles = state.vehicles.filter(item => item.id !== id);
   if (state.detailVin === id) state.detailVin = '';
@@ -7648,6 +7759,7 @@ function saveSAV(id) {
     delete vehicle.savWorkSessionV1114;
   }
 
+  touchVehicleMetaV1145(vehicle);
   logAction(isNew ? 'SAV créé' : 'SAV modifié', vehicle, null, `Prévu ${fmt(vehicle.savEstimated)} • Réel ${fmt(vehicle.savActual)}`);
   closeModal();
   saveSharedDataV1120();
@@ -7728,6 +7840,8 @@ function saveOF(ofId) {
     normalizeOrders(oldVehicle);
   }
   insertOrMoveOF(destination, of, Number(document.getElementById('oo').value) || 1, isNew || movedVehicle);
+  touchVehicleOFStructureV1145(destination);
+  if (movedVehicle && oldVehicle) touchVehicleOFStructureV1145(oldVehicle);
   logAction(isNew ? 'OF ajouté' : 'OF modifié', destination, of, `Quantité ${qtyTotalV5(of)} • ordre ${of.order}`);
   closeModal();
   saveSharedDataV1120();
@@ -7742,6 +7856,7 @@ function delOF(vehicleId, ofId) {
   logAction('OF supprimé', vehicle, of, '');
   vehicle.ofs = vehicle.ofs.filter(item => item.id !== ofId);
   normalizeOrders(vehicle);
+  touchVehicleOFStructureV1145(vehicle);
   saveSharedDataV1120();
 }
 
@@ -8818,6 +8933,8 @@ function readOFsFromWorkbookV1130(workbook) {
     const category = normalizeCat(val(row, ['Filtre', 'Catégorie', 'Categorie', 'Phase']));
     const optionRaw = String(val(row, ['Options', 'Option']) || '').trim();
     const rule = String(val(row, ['Règle option', 'Regle option', 'Règle', 'Regle']) || '').trim();
+    const activeRaw = String(val(row, ['Actif', 'Active', 'Enabled']) || '').trim().toLowerCase();
+    if (['non', 'no', 'false', '0', 'inactif', 'inactive'].includes(activeRaw)) return null;
     if (!name && !desc) return null;
 
     const of = {
@@ -8872,6 +8989,7 @@ async function importBrandFile(brand, file) {
   if (!ofs.length) throw new Error('Aucun OF trouvé dans ' + file.name);
   state.customTemplates[brand] = ofs;
   state.partsCatalogV8[brand] = parts;
+  if (brand === 'Mercedes') normalizeKnownOptionMappingsV1145();
   return { brand, ofs: ofs.length, parts: parts.length };
 }
 
@@ -9587,6 +9705,7 @@ function archiveVehicle(id) {
   if (!confirm(message)) return;
   vehicle.archived = true;
   vehicle.archivedAt = new Date().toISOString();
+  touchVehicleArchiveV1145(vehicle, vehicle.archivedAt);
   logAction(isSAV(vehicle) ? 'SAV archivé' : 'Véhicule archivé', vehicle, null, '');
   if (state.realVin === id) state.realVin = '';
   saveSharedDataV1120();
@@ -9600,6 +9719,7 @@ function restoreVehicle(id) {
   if (!confirm(isSAV(vehicle) ? 'Restaurer ce SAV dans le tableau de bord ?' : 'Restaurer ce véhicule dans le tableau de bord ?')) return;
   vehicle.archived = false;
   vehicle.archivedAt = '';
+  touchVehicleArchiveV1145(vehicle);
   logAction(isSAV(vehicle) ? 'SAV restauré' : 'Véhicule restauré', vehicle, null, '');
   saveSharedDataV1120();
 }
@@ -9631,6 +9751,7 @@ function addPerson() {
   const name = input?.value.trim() || '';
   if (!name || state.people.some(person => personName(person) === name)) return;
   state.people.push({ id: uid(), name, mode: '39h', schedule: defaultSchedule('39h'), vacations: [] });
+  touchPeopleV1145();
   saveSharedDataV1120();
 }
 
@@ -9642,6 +9763,7 @@ function removePerson(id) {
 
   const removedName = personName(person);
   state.people = state.people.filter(item => item.id !== id);
+  touchPeopleV1145();
 
   if (state.realPerson === removedName) {
     state.realPerson = state.people[0] ? personName(state.people[0]) : '';
@@ -9703,6 +9825,7 @@ function savePersonSchedule(id) {
   });
 
   if (state.realPerson === oldName) state.realPerson = newName;
+  touchPeopleV1145();
 
   closeModal();
   saveSharedDataV1120();
@@ -9726,6 +9849,7 @@ function addVacation(id) {
   if (!start || !end) { alert('Choisis une date de début et une date de fin.'); return; }
   if (end < start) { alert('La date de fin doit être après la date de début.'); return; }
   personVacations(person).push({ id: uid(), start, end });
+  touchPeopleV1145();
   logAction('Congé ajouté', null, null, personName(person) + ' : ' + new Date(start).toLocaleDateString('fr-FR') + ' → ' + new Date(end).toLocaleDateString('fr-FR'));
   closeModal();
   page = 'people';
@@ -9738,6 +9862,7 @@ function removeVacation(personId, vacationId) {
   const person = state.people.find(item => item.id === personId);
   if (!person) return;
   person.vacations = personVacations(person).filter(vacation => vacation.id !== vacationId);
+  touchPeopleV1145();
   logAction('Congé supprimé', null, null, personName(person));
   closeModal();
   page = 'people';
@@ -9781,25 +9906,45 @@ function restoreAllV37() {
     const file = input.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const data = JSON.parse(reader.result);
         const restored = data.state || data.appState || data;
         if (!restored || !Array.isArray(restored.vehicles)) throw new Error('Ce fichier ne ressemble pas à une sauvegarde Suivi OF.');
-        if (!confirm('Restaurer cette sauvegarde ?\n\nAttention : cela remplace les données actuellement affichées.')) return;
+        if (!confirm('Restaurer cette sauvegarde ?\n\nAttention : cela remplace les données actuellement affichées sur tous les postes.')) return;
+
         state = restored;
         if (data.basesExcel) localStorage.setItem(BASES_LS, JSON.stringify(data.basesExcel));
         if (data.partsCatalog) state.partsCatalogV8 = data.partsCatalog;
+
         loadPersistedBases();
         loadPartsCatalog();
         invalidateDerivedCachesV1130();
         migrateStateV10();
+        normalizeAll();
+
+        // Nouvelle génération de restauration : l'état restauré devient la référence
+        // et les postes encore ouverts sur l'ancienne génération ne peuvent plus le polluer.
+        stampFullRestoreV1146();
         savePersistedBases();
-        alert('Restauration terminée.');
+        persistLocalStateV1130();
         render();
-        if (typeof window.requestFirebaseSave === 'function') window.requestFirebaseSave(true);
+
+        if (typeof window.requestFirebaseSave === 'function') {
+          const restoredPayload = {
+            state: JSON.parse(JSON.stringify(state)),
+            basesExcel: JSON.parse(localStorage.getItem(BASES_LS) || '{}')
+          };
+          await window.requestFirebaseSave(true, restoredPayload, {
+            silent: true,
+            fullRestoreV1146: true
+          });
+        }
+
+        alert('Restauration terminée et synchronisée Firebase.');
       } catch (e) {
-        alert('Impossible de restaurer : ' + e.message);
+        console.error('Restauration V11.46 :', e);
+        alert('Impossible de restaurer : ' + (e?.message || e));
       }
     };
     reader.readAsText(file, 'utf-8');
@@ -9858,7 +10003,7 @@ initApp();
   ============================================================================
   FIREBASE - synchronisation du site GitHub Pages avec Firestore
   ============================================================================
-  V11.39 : les données métier restent dans `donnees_principales`, tandis que
+  V11.45 : les données métier restent dans `donnees_principales`, tandis que
   `progressEventsV6` est stocké dans un second document Firestore afin de rester
   largement sous la limite stricte de 1 MiB par document.
   ============================================================================
@@ -9974,7 +10119,7 @@ initApp();
     const stable = stableDataFromCurrent();
     return {
       app: 'ELITT Suivi OF Web Firebase',
-      version: 11.44,
+      version: 11.46,
       updatedAt: new Date().toISOString(),
       state: stable.state,
       basesExcel: stable.basesExcel
@@ -10164,59 +10309,215 @@ initApp();
       .map(row => row.item);
   }
 
-  // Fusionne la dernière donnée Firestore avec l'état local en donnant priorité à l'OF/SAV modifié le plus récemment.
-  function mergeCriticalStateV1118(remoteState, localState){
-    const result = JSON.parse(JSON.stringify(localState || {}));
-    const remote = remoteState || {};
-    const remoteVehicles = new Map((remote.vehicles || []).map(vehicle => [vehicle.id, vehicle]));
+  // V11.45 - Fusionne les suppressions de véhicules (tombstones) afin qu'un ancien poste
+  // ne puisse jamais ressusciter un véhicule supprimé depuis un autre poste.
+  function mergeDeletedVehiclesV1145(remoteDeleted, localDeleted){
+    const out = {};
+    const ids = new Set([
+      ...Object.keys(remoteDeleted && typeof remoteDeleted === 'object' ? remoteDeleted : {}),
+      ...Object.keys(localDeleted && typeof localDeleted === 'object' ? localDeleted : {})
+    ]);
+    ids.forEach(id => {
+      const r = remoteDeleted?.[id] || '';
+      const l = localDeleted?.[id] || '';
+      out[id] = syncTimeV1118(r) >= syncTimeV1118(l) ? r : l;
+    });
+    return out;
+  }
 
-    (result.vehicles || []).forEach(localVehicle => {
-      const remoteVehicle = remoteVehicles.get(localVehicle.id);
-      if(!remoteVehicle) return;
+  function mergeLegacyPeopleV1145(remotePeople, localPeople){
+    const out = [];
+    const seen = new Set();
+    [...(localPeople || []), ...(remotePeople || [])].forEach(person => {
+      if(!person) return;
+      const key = String(person.id || person.name || '').trim().toLocaleLowerCase('fr-FR');
+      if(!key || seen.has(key)) return;
+      seen.add(key);
+      out.push(JSON.parse(JSON.stringify(person)));
+    });
+    return out;
+  }
 
-      // V11.22 : protège aussi les notes contre un poste qui posséderait
-      // encore une ancienne version du véhicule.
-      const localNoteTime = syncTimeV1118(localVehicle.noteUpdatedAtV1122);
-      const remoteNoteTime = syncTimeV1118(remoteVehicle.noteUpdatedAtV1122);
+  function applyNewestNoteV1145(target, remoteVehicle, localVehicle){
+    const remoteTime = syncTimeV1118(remoteVehicle?.noteUpdatedAtV1122);
+    const localTime = syncTimeV1118(localVehicle?.noteUpdatedAtV1122);
+    const source = remoteTime > localTime ? remoteVehicle : localVehicle;
+    if(!source) return;
+    target.noteTextV1122 = source.noteTextV1122 || '';
+    target.noteUpdatedAtV1122 = source.noteUpdatedAtV1122 || '';
+    target.noteUpdatedByV1122 = source.noteUpdatedByV1122 || '';
+  }
 
-      if(remoteNoteTime > localNoteTime){
-        localVehicle.noteTextV1122 = remoteVehicle.noteTextV1122 || '';
-        localVehicle.noteUpdatedAtV1122 = remoteVehicle.noteUpdatedAtV1122 || '';
-        localVehicle.noteUpdatedByV1122 = remoteVehicle.noteUpdatedByV1122 || '';
-      }
+  function applyNewestArchiveV1145(target, remoteVehicle, localVehicle){
+    const remoteTime = syncTimeV1118(remoteVehicle?.archiveSyncUpdatedAtV1145);
+    const localTime = syncTimeV1118(localVehicle?.archiveSyncUpdatedAtV1145);
+    if(!remoteTime && !localTime) return;
+    const source = remoteTime > localTime ? remoteVehicle : localVehicle;
+    target.archived = !!source?.archived;
+    target.archivedAt = source?.archivedAt || '';
+    target.archiveSyncUpdatedAtV1145 = source?.archiveSyncUpdatedAtV1145 || '';
+  }
 
-      if(localVehicle.isSAV === true || remoteVehicle.isSAV === true){
-        if(syncTimeV1118(remoteVehicle.savSyncUpdatedAtV1118) > syncTimeV1118(localVehicle.savSyncUpdatedAtV1118)){
-          copyCriticalSAVFromV1118(localVehicle, remoteVehicle);
-        }
-        return;
-      }
+  function mergeOneVehicleV1145(remoteVehicle, localVehicle){
+    if(!remoteVehicle) return JSON.parse(JSON.stringify(localVehicle));
+    if(!localVehicle) return JSON.parse(JSON.stringify(remoteVehicle));
 
-      const remoteOFs = new Map((remoteVehicle.ofs || []).map(of => [of.id, of]));
-      (localVehicle.ofs || []).forEach(localOF => {
-        const remoteOF = remoteOFs.get(localOF.id);
-        if(!remoteOF) return;
-        if(syncTimeV1118(remoteOF.syncUpdatedAtV1118) > syncTimeV1118(localOF.syncUpdatedAtV1118)){
-          copyCriticalOFFromV1118(localOF, remoteOF);
-        }
-      });
+    const remoteMetaTime = syncTimeV1118(remoteVehicle.vehicleSyncUpdatedAtV1145);
+    const localMetaTime = syncTimeV1118(localVehicle.vehicleSyncUpdatedAtV1145);
+    // Compatibilité legacy : à égalité, le poste qui sauvegarde reste la base,
+    // mais les éléments distants absents sont désormais préservés au niveau de la liste globale.
+    const metaWinner = remoteMetaTime > localMetaTime ? remoteVehicle : localVehicle;
+    const result = JSON.parse(JSON.stringify(metaWinner));
+
+    applyNewestNoteV1145(result, remoteVehicle, localVehicle);
+    applyNewestArchiveV1145(result, remoteVehicle, localVehicle);
+
+    if(remoteVehicle.isSAV === true || localVehicle.isSAV === true){
+      const remoteSavTime = syncTimeV1118(remoteVehicle.savSyncUpdatedAtV1118);
+      const localSavTime = syncTimeV1118(localVehicle.savSyncUpdatedAtV1118);
+      const savSource = remoteSavTime > localSavTime ? remoteVehicle : localVehicle;
+      if(savSource) copyCriticalSAVFromV1118(result, savSource);
+      result.ofs = [];
+      return result;
+    }
+
+    const remoteStructureTime = syncTimeV1118(remoteVehicle.ofStructureSyncUpdatedAtV1145);
+    const localStructureTime = syncTimeV1118(localVehicle.ofStructureSyncUpdatedAtV1145);
+    const structureWinner = remoteStructureTime > localStructureTime ? remoteVehicle : localVehicle;
+    result.ofs = JSON.parse(JSON.stringify(structureWinner.ofs || []));
+    result.ofStructureSyncUpdatedAtV1145 = structureWinner.ofStructureSyncUpdatedAtV1145 || '';
+
+    const remoteOFs = new Map((remoteVehicle.ofs || []).map(of => [of.id, of]));
+    const localOFs = new Map((localVehicle.ofs || []).map(of => [of.id, of]));
+    result.ofs.forEach(of => {
+      const remoteOF = remoteOFs.get(of.id);
+      const localOF = localOFs.get(of.id);
+      if(!remoteOF && !localOF) return;
+      const source = syncTimeV1118(remoteOF?.syncUpdatedAtV1118) > syncTimeV1118(localOF?.syncUpdatedAtV1118)
+        ? remoteOF
+        : localOF;
+      if(source) copyCriticalOFFromV1118(of, source);
     });
 
-    // V11.24 : le planning est une donnée partagée administrée séparément.
-    // La version ayant le timestamp de planification le plus récent gagne.
-    if(syncTimeV1118(remote.planningSyncUpdatedAtV1124) > syncTimeV1118(result.planningSyncUpdatedAtV1124)){
+    return result;
+  }
+
+  // Fusion multi-postes V11.45 : véhicules ajoutés, supprimés, archivés, métadonnées,
+  // structure des OF, personnes, planning et historiques sont protégés indépendamment.
+  function mergeCriticalStateV1118(remoteState, localState){
+    const local = localState || {};
+    const remote = remoteState || {};
+    const result = JSON.parse(JSON.stringify(local));
+
+    const remoteRestoreTime = syncTimeV1118(remote.restoreEpochV1146);
+    const localRestoreTime = syncTimeV1118(local.restoreEpochV1146);
+    const remoteGenerationNewer = remoteRestoreTime > localRestoreTime;
+    const localGenerationNewer = localRestoreTime > remoteRestoreTime;
+
+    result.restoreEpochV1146 = remoteGenerationNewer
+      ? (remote.restoreEpochV1146 || '')
+      : (local.restoreEpochV1146 || remote.restoreEpochV1146 || '');
+
+    // Une génération de restauration plus récente est une frontière logique :
+    // les tombstones et la liste des véhicules de l'ancienne génération ne sont
+    // pas fusionnés avec la nouvelle sauvegarde de référence.
+    const deleted = remoteGenerationNewer
+      ? JSON.parse(JSON.stringify(remote.deletedVehiclesV1145 || {}))
+      : localGenerationNewer
+        ? JSON.parse(JSON.stringify(local.deletedVehiclesV1145 || {}))
+        : mergeDeletedVehiclesV1145(remote.deletedVehiclesV1145, local.deletedVehiclesV1145);
+    result.deletedVehiclesV1145 = deleted;
+
+    const remoteVehicles = new Map((remote.vehicles || []).filter(v => v?.id).map(vehicle => [vehicle.id, vehicle]));
+    const localVehicles = new Map((local.vehicles || []).filter(v => v?.id).map(vehicle => [vehicle.id, vehicle]));
+    const vehicleIds = remoteGenerationNewer
+      ? new Set(remoteVehicles.keys())
+      : localGenerationNewer
+        ? new Set(localVehicles.keys())
+        : new Set([...remoteVehicles.keys(), ...localVehicles.keys()]);
+    result.vehicles = [];
+
+    vehicleIds.forEach(id => {
+      const remoteVehicle = remoteVehicles.get(id);
+      const localVehicle = localVehicles.get(id);
+      const deletedTime = syncTimeV1118(deleted[id]);
+      const newestKnownVehicleTime = Math.max(
+        syncTimeV1118(remoteVehicle?.vehicleSyncUpdatedAtV1145),
+        syncTimeV1118(localVehicle?.vehicleSyncUpdatedAtV1145),
+        syncTimeV1118(remoteVehicle?.ofStructureSyncUpdatedAtV1145),
+        syncTimeV1118(localVehicle?.ofStructureSyncUpdatedAtV1145),
+        syncTimeV1118(remoteVehicle?.archiveSyncUpdatedAtV1145),
+        syncTimeV1118(localVehicle?.archiveSyncUpdatedAtV1145),
+        syncTimeV1118(remoteVehicle?.savSyncUpdatedAtV1118),
+        syncTimeV1118(localVehicle?.savSyncUpdatedAtV1118)
+      );
+
+      if(deletedTime && deletedTime >= newestKnownVehicleTime) return;
+      result.vehicles.push(mergeOneVehicleV1145(remoteVehicle, localVehicle));
+    });
+
+    const remotePeopleTime = syncTimeV1118(remote.peopleSyncUpdatedAtV1145);
+    const localPeopleTime = syncTimeV1118(local.peopleSyncUpdatedAtV1145);
+    if(remoteGenerationNewer){
+      result.people = JSON.parse(JSON.stringify(remote.people || []));
+      result.peopleSyncUpdatedAtV1145 = remote.peopleSyncUpdatedAtV1145 || '';
+    }else if(!localGenerationNewer){
+      if(remotePeopleTime > localPeopleTime){
+        result.people = JSON.parse(JSON.stringify(remote.people || []));
+        result.peopleSyncUpdatedAtV1145 = remote.peopleSyncUpdatedAtV1145 || '';
+      }else if(!remotePeopleTime && !localPeopleTime){
+        result.people = mergeLegacyPeopleV1145(remote.people, local.people);
+      }
+    }
+
+    if(remoteGenerationNewer){
+      result.planningV1124 = JSON.parse(JSON.stringify(remote.planningV1124 || []));
+      result.planningSyncUpdatedAtV1124 = remote.planningSyncUpdatedAtV1124 || '';
+    }else if(!localGenerationNewer && syncTimeV1118(remote.planningSyncUpdatedAtV1124) > syncTimeV1118(result.planningSyncUpdatedAtV1124)){
       result.planningV1124 = JSON.parse(JSON.stringify(remote.planningV1124 || []));
       result.planningSyncUpdatedAtV1124 = remote.planningSyncUpdatedAtV1124 || '';
     }
 
-    // V11.39 : progressEventsV6 est fusionné dans son document dédié.
     delete result.progressEventsV6;
-    result.notificationsV1115 = mergeArrayByIdV1118(remote.notificationsV1115, result.notificationsV1115, 300, 'at');
-    result.workTimesV1112 = mergeArrayByIdV1118(remote.workTimesV1112, result.workTimesV1112, 10000, 'finishedAt');
-    result.history = mergeHistoryV1118(remote.history, result.history);
+    if(remoteGenerationNewer){
+      result.notificationsV1115 = JSON.parse(JSON.stringify(remote.notificationsV1115 || []));
+      result.workTimesV1112 = JSON.parse(JSON.stringify(remote.workTimesV1112 || []));
+      result.history = JSON.parse(JSON.stringify(remote.history || []));
+    }else if(localGenerationNewer){
+      result.notificationsV1115 = JSON.parse(JSON.stringify(local.notificationsV1115 || []));
+      result.workTimesV1112 = JSON.parse(JSON.stringify(local.workTimesV1112 || []));
+      result.history = JSON.parse(JSON.stringify(local.history || []));
+    }else{
+      result.notificationsV1115 = mergeArrayByIdV1118(remote.notificationsV1115, result.notificationsV1115, 300, 'at');
+      result.workTimesV1112 = mergeArrayByIdV1118(remote.workTimesV1112, result.workTimesV1112, 10000, 'finishedAt');
+      result.history = mergeHistoryV1118(remote.history, result.history);
+    }
 
     return result;
   }
+
+  function mergePartsCatalogV1145(remoteParts, localParts, remoteBases, localBases){
+    const out = { Renault: [], Mercedes: [], MAN: [], Autre: [] };
+    ['Renault','Mercedes','MAN'].forEach(brand => {
+      const rt = basesBrandTimestampV1144(remoteBases || {}, brand);
+      const lt = basesBrandTimestampV1144(localBases || {}, brand);
+      if(lt > rt) out[brand] = JSON.parse(JSON.stringify(localParts?.[brand] || []));
+      else if(rt > lt) out[brand] = JSON.parse(JSON.stringify(remoteParts?.[brand] || []));
+      else if((remoteParts?.[brand] || []).length) out[brand] = JSON.parse(JSON.stringify(remoteParts?.[brand] || []));
+      else out[brand] = JSON.parse(JSON.stringify(localParts?.[brand] || []));
+    });
+
+    const seen = new Set();
+    [...(localParts?.Autre || []), ...(remoteParts?.Autre || [])].forEach(part => {
+      if(!part) return;
+      const key = [part.of||'',part.ref||'',part.name||'',part.quantity||1,part.comment||''].join('||');
+      if(seen.has(key)) return;
+      seen.add(key);
+      out.Autre.push(JSON.parse(JSON.stringify(part)));
+    });
+    return out;
+  }
+
 
   // Prépare le document final écrit dans la transaction Firestore.
   function mergePayloadForSaveV1118(remotePayload, localPayload){
@@ -10232,16 +10533,39 @@ initApp();
       };
     }
 
+    const remoteBases = remotePayload.basesExcel || {};
+    const localBases = cleanLocalPayload.basesExcel || {};
+    const remoteRestoreTime = syncTimeV1118(remotePayload.state?.restoreEpochV1146);
+    const localRestoreTime = syncTimeV1118(cleanLocalPayload.state?.restoreEpochV1146);
+    const remoteGenerationNewer = remoteRestoreTime > localRestoreTime;
+    const localGenerationNewer = localRestoreTime > remoteRestoreTime;
+
+    const mergedBases = remoteGenerationNewer
+      ? JSON.parse(JSON.stringify(remoteBases))
+      : localGenerationNewer
+        ? JSON.parse(JSON.stringify(localBases))
+        : mergeBasesExcelV1144(remoteBases, localBases);
+
+    const mergedState = mergeCriticalStateV1118(
+      mainStateForFirebaseV1139(remotePayload.state),
+      cleanLocalPayload.state
+    );
+
+    mergedState.partsCatalogV8 = remoteGenerationNewer
+      ? JSON.parse(JSON.stringify(remotePayload.state?.partsCatalogV8 || { Renault: [], Mercedes: [], MAN: [], Autre: [] }))
+      : localGenerationNewer
+        ? JSON.parse(JSON.stringify(cleanLocalPayload.state?.partsCatalogV8 || { Renault: [], Mercedes: [], MAN: [], Autre: [] }))
+        : mergePartsCatalogV1145(
+            remotePayload.state?.partsCatalogV8 || {},
+            cleanLocalPayload.state?.partsCatalogV8 || {},
+            remoteBases,
+            localBases
+          );
+
     return {
       ...cleanLocalPayload,
-      state: mergeCriticalStateV1118(
-        mainStateForFirebaseV1139(remotePayload.state),
-        cleanLocalPayload.state
-      ),
-      basesExcel: mergeBasesExcelV1144(
-        remotePayload.basesExcel || {},
-        cleanLocalPayload.basesExcel || {}
-      )
+      state: mergedState,
+      basesExcel: mergedBases
     };
   }
 
@@ -10276,7 +10600,7 @@ initApp();
 
       const localPayload = {
         app: 'ELITT Suivi OF Web Firebase',
-        version: 11.44,
+        version: 11.46,
         updatedAt: new Date().toISOString(),
         state: stableSource.state,
         basesExcel: stableSource.basesExcel
@@ -10294,20 +10618,57 @@ initApp();
         const remotePayload = mainSnapshot.exists ? mainSnapshot.data() : null;
         const remoteProgressPayload = progressSnapshot.exists ? progressSnapshot.data() : null;
 
-        const mergedProgress = mergedProgressEventsV1139(
-          remotePayload?.state?.progressEventsV6 || [],
-          remoteProgressPayload?.progressEventsV6 || [],
-          stableSource.progressEventsV6
-        );
+        const remoteRestoreTime = syncTimeV1118(remotePayload?.state?.restoreEpochV1146);
+        let localRestoreTime = syncTimeV1118(stableSource.state?.restoreEpochV1146);
 
-        const mainPayload = mergePayloadForSaveV1118(remotePayload, localPayload);
-        mainPayload.version = 11.44;
+        // Une restauration explicitement confirmée est toujours autoritaire, même si
+        // un autre poste a une horloge système incorrecte ou un timestamp futur.
+        if (options?.fullRestoreV1146) {
+          const authoritativeMs = Math.max(Date.now(), remoteRestoreTime + 1, localRestoreTime + 1);
+          const authoritativeIso = new Date(authoritativeMs).toISOString();
+          stableSource.state.restoreEpochV1146 = authoritativeIso;
+          localPayload.state.restoreEpochV1146 = authoritativeIso;
+          localRestoreTime = authoritativeMs;
+        }
+
+        const remoteGenerationNewer = !options?.fullRestoreV1146 && remoteRestoreTime > localRestoreTime;
+        const localGenerationNewer = !!options?.fullRestoreV1146 || localRestoreTime > remoteRestoreTime;
+
+        const mergedProgress = remoteGenerationNewer
+          ? mergedProgressEventsV1139(
+              remotePayload?.state?.progressEventsV6 || [],
+              remoteProgressPayload?.progressEventsV6 || [],
+              []
+            )
+          : localGenerationNewer
+            ? mergedProgressEventsV1139([], [], stableSource.progressEventsV6)
+            : mergedProgressEventsV1139(
+                remotePayload?.state?.progressEventsV6 || [],
+                remoteProgressPayload?.progressEventsV6 || [],
+                stableSource.progressEventsV6
+              );
+
+        const restoredVehicleIds = new Set((stableSource.state?.vehicles || []).map(vehicle => vehicle?.id).filter(Boolean));
+        const removedPublicIdsV1146 = localGenerationNewer
+          ? (remotePayload?.state?.vehicles || [])
+              .filter(vehicle => vehicle?.id && !restoredVehicleIds.has(vehicle.id) && vehicle.publicIdV116)
+              .map(vehicle => vehicle.publicIdV116)
+          : [];
+
+        const mainPayload = options?.fullRestoreV1146
+          ? {
+              ...localPayload,
+              state: mainStateForFirebaseV1139(localPayload.state || {}),
+              basesExcel: JSON.parse(JSON.stringify(stableSource.basesExcel || {}))
+            }
+          : mergePayloadForSaveV1118(remotePayload, localPayload);
+        mainPayload.version = 11.46;
         mainPayload.updatedAt = new Date().toISOString();
         if(mainPayload.state) delete mainPayload.state.progressEventsV6;
 
         const progressPayload = {
           app: 'ELITT Suivi OF Web Firebase',
-          version: 11.44,
+          version: 11.46,
           kind: 'progressEventsV6',
           updatedAt: mainPayload.updatedAt,
           progressEventsV6: mergedProgress
@@ -10318,7 +10679,7 @@ initApp();
         transaction.set(reference, mainPayload);
         transaction.set(progressReference, progressPayload);
 
-        return { mainPayload, progressPayload };
+        return { mainPayload, progressPayload, removedPublicIdsV1146 };
       });
 
       if(saveGeneration !== authSessionGenerationV1125 || !currentUser || currentUser.uid !== saveUserUid){
@@ -10351,6 +10712,11 @@ initApp();
 
       if(!newerPersistentVersion) {
         try {
+          if (Array.isArray(committed.removedPublicIdsV1146) && committed.removedPublicIdsV1146.length) {
+            await Promise.all(committed.removedPublicIdsV1146.map(publicId =>
+              db.collection(FIREBASE_PUBLIC_VINS_COLLECTION).doc(publicId).delete()
+            ));
+          }
           await syncPublicVinDocumentsV116();
         } catch (publicSyncError) {
           console.warn('Sauvegarde principale OK, synchronisation QR publique impossible :', publicSyncError);
